@@ -92,6 +92,7 @@ button{font:inherit;color:inherit}
 .label{font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
 .mono{font-family:var(--mono);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
 main{flex:1 0 auto;width:100%}
+main:focus,main:focus-visible{outline:none}   /* focused by the skip link only; a ring here draws a line under the masthead */
 
 /* ---------------- masthead: role line and navigation on one ruled rail ---------------- */
 .skip{position:absolute;left:-9999px;top:8px;z-index:200;padding:10px 14px;background:var(--ink);color:var(--paper);font-weight:700}

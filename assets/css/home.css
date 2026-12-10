@@ -10,8 +10,8 @@ body.home{padding-bottom:var(--dock)}
 /* ---------- hero: the poster ---------- */
 .fn-hero{padding:0 0 clamp(48px,8vh,96px);overflow-x:clip}
 .marquee{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(8px,1.6vh,22px) 0 clamp(6px,1.4vh,16px);border-bottom:4px solid var(--ink)}
-.name{display:block;font-family:var(--poster);font-weight:400;font-size:clamp(110px,min(25.5vw,40vh),372px);line-height:.8;letter-spacing:-.012em;text-transform:uppercase;text-shadow:.016em .016em 0 var(--fn-red);padding-top:.04em;white-space:nowrap}
-.stamp{flex:none;display:block;width:clamp(118px,16.5vw,228px);margin:0 clamp(0px,2vw,30px) clamp(12px,2.4vw,34px) 0;color:var(--accent);transform:rotate(-9deg);transition:transform .25s var(--pop)}
+.name{display:block;font-family:var(--poster);font-weight:400;font-size:clamp(84px,min(17vw,27vh),248px);line-height:.8;letter-spacing:-.012em;text-transform:uppercase;text-shadow:.016em .016em 0 var(--fn-red);padding-top:.04em;white-space:nowrap}
+.stamp{flex:none;display:block;width:clamp(96px,11.5vw,160px);margin:0 clamp(0px,2vw,30px) clamp(12px,2.4vw,34px) 0;color:var(--accent);transform:rotate(-9deg);transition:transform .25s var(--pop)}
 .stamp:hover,.stamp:focus-visible{transform:rotate(-4deg) scale(1.05)}
 .stamp svg{display:block;width:100%;height:auto;overflow:visible}
 .stamp .ring{font-family:var(--sans);font-weight:800;font-size:11.5px;letter-spacing:.06em}
@@ -292,8 +292,8 @@ html.plain .fn-btn:hover{background:var(--ink)}
   .parts{margin-top:10px;padding-top:8px}
   .part{font-size:14.5px}
   .marquee{gap:12px}
-  .name{font-size:23vw}
-  .stamp{width:24vw;margin:0 0 3vw}
+  .name{font-size:17vw}
+  .stamp{width:20vw;margin:0 0 2vw}
   .cols{grid-template-columns:1fr}
   .card-tiles{grid-template-columns:1fr;padding-right:7px}
   .fightcard a{grid-template-columns:1fr;gap:4px}
