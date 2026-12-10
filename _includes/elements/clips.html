@@ -1,0 +1,13 @@
+<div class="clip-grid">
+  {%- assign files = include.files | split: ',' -%}
+  {%- assign names = include.names | split: ',' -%}
+  {%- for f in files %}
+  <figure>
+    <video muted loop playsinline controls preload="metadata" src="{{ '/assets/video/dcko-mechanics/' | append: f | append: '.webm' | relative_url }}"></video>
+    <figcaption>{{ names[forloop.index0] | strip }}</figcaption>
+  </figure>
+  {%- endfor %}
+</div>
+{%- if include.caption %}
+<p class="media-note">{{ include.caption }}</p>
+{%- endif %}

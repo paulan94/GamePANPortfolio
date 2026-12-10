@@ -3,9 +3,9 @@ name: "Mortal Kombat: Onslaught"
 role: Game Designer · NetherRealm
 year: 2023 to 2024
 category: pro
-blurb: "Built and tuned playable characters in Unreal for a mobile fighter that launched at number one."
+blurb: "Designed and built playable characters in Unreal Engine 5 for a mobile Mortal Kombat that debuted at number one on Google Play."
 tools: [Unreal, Character abilities, AAA]
-image: https://assetsio.reedpopcdn.com/mortal-kombat-onslaught-cyrax.jpg?width=1200&height=1200&fit=bounds&quality=70&format=jpg&auto=webp
+image: /assets/img/mko/keyart.jpg
 description: "<p><strong>Role:</strong> Associate Game Designer</p><p>Designed and implemented characters and character abilities using UE5 Blueprints for Mortal Kombat: Onslaught. Worked with engineers, animators, artists, and producers to create a AAA mobile experience.</p>"
 case_study: /blog/mko-portfolio
 order: 2

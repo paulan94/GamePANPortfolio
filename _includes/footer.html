@@ -1,17 +1,12 @@
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <h3>Let&rsquo;s talk game design.</h3>
-      <div class="foot-links">
-        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-        <a href="{{ site.resume_url | relative_url }}" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
-      </div>
+<footer class="foot">
+  <div class="wrap"><div class="foot-in">
+    <p class="label">Bookings</p>
+    <h2>Let&rsquo;s talk game design.</h2>
+    <div class="links">
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="{{ site.resume_url | relative_url }}" target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
     </div>
-    <div class="colophon">
-      <span>© {{ site.time | date: '%Y' }} {{ site.author.name }}</span>
-      <span>Knight &amp; effect sprites by Kin Ng</span>
-      <span class="mono" style="letter-spacing:.1em">Designed &amp; built from scratch</span>
-    </div>
-  </div>
+    <small>© {{ site.time | date: '%Y' }} {{ site.author.name }}. DCKO and all related characters and elements © &amp; ™ DC. Mortal Kombat: Onslaught © Warner Bros. Entertainment Inc. Game art and trailers belong to their owners and are shown here to illustrate my work on these titles.</small>
+  </div></div>
 </footer>

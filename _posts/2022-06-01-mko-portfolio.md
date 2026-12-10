@@ -1,10 +1,14 @@
 ---
-title: Netherrealm Studios
+title: NetherRealm Studios
 tags: [Mortal Kombat, Netherrealm, Fighting Game]
 style: fill
 color: info
 description: My contributions to Mortal Kombat Onslaught
 ---
+
+{% include elements/figure.html image="/assets/img/mko/keyart.jpg" caption="Mortal Kombat: Onslaught" %}
+
+{% include elements/glance.html rows="Role=Game Designer, combat team|Studio=NetherRealm Studios (WB Games)|Engine=Unreal Engine 5|Dates=2023 to 2024|Status=Debuted #1 free on Google Play; closed October 2024" %}
 
 ## The Game : Mortal Kombat: Onslaught (#1 on Google Play Store)
 
@@ -15,12 +19,16 @@ Mortal Kombat: Onslaught is a game that has been in the makings for 4+ years! MK
 This was my first foray into the world of AAA gaming and it was an exceptional professional experience for me and I will forever cherish my memories from that time.
 I was a game designer working on the combat team. I spent most of my time (~70%) implementing character kits and abilities in Unreal Engine 5 using their Blueprint system. I spent the first few months working closely with veteran Designer Mick Pack- who showed me the ropes and gave me an amazing onboarding experience. (Thank you Mick for interviewing me and taking the time to patiently onboard me!) My other work involved collaborating with other team members, playtests, creating internal and player facing documentation, and more.
 
-Some of my favorite characters that I helped design and implement include:
+Of the characters I helped design and implement, these are seven of my favorites:
+
+{% include elements/roster.html %}
 
 - Cyrax
-- MK1 Kenshi
 - Cyber Smoke
+- Cyber Sub-Zero
 - Klassic Kabal
+- MK1 Scorpion
+- MK1 Kenshi
 - Peacemaker (Can't see me!)
 
 I also may have accidentally leaked some unreleased characters in my time there. Whoops.

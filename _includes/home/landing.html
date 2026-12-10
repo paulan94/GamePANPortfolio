@@ -1,0 +1,255 @@
+  <section class="fn-hero" data-sec="top">
+    <div class="wrap">
+      <div class="marquee">
+        <h1 class="name">Paul An</h1>
+        <a class="stamp" href="#dcko" aria-label="Shipped: DCKO, Mortal Kombat: Onslaught and Windwalker. Jump to the work.">
+          <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="stamp-top" d="M31,100 a69,69 0 0,1 138,0"/>
+              <path id="stamp-bottom" d="M21,100 a79,79 0 0,0 158,0"/>
+            </defs>
+            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="5"/>
+            <circle cx="100" cy="100" r="88.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <text class="ring" fill="currentColor" text-anchor="middle"><textPath href="#stamp-top" startOffset="50%">DCKO ★ WINDWALKER</textPath></text>
+            <text class="ring" fill="currentColor" text-anchor="middle"><textPath href="#stamp-bottom" startOffset="50%">MORTAL KOMBAT: ONSLAUGHT</textPath></text>
+            <text class="ring" x="26" y="104" text-anchor="middle" fill="currentColor">★</text>
+            <text class="ring" x="174" y="104" text-anchor="middle" fill="currentColor">★</text>
+            <text class="word" x="100" y="110" text-anchor="middle" fill="currentColor">Shipped</text>
+            <text class="sub" x="100" y="129" text-anchor="middle" fill="currentColor">3 titles</text>
+          </svg>
+        </a>
+      </div>
+      <div class="cols">
+        <p class="fn-intro">I design game systems, with a specialty in combat. I cover the whole feature: combat, progression, economy and onboarding on the design side, and scripting, tools and data on the technical side. I started as a software engineer at Meta and Boeing, then moved into design on Mortal Kombat and DC fighters.</p>
+        <table class="tape">
+          <caption class="label">Tale of the tape</caption>
+          <tr><td>5+</td><th scope="row">years in game design</th></tr>
+          <tr><td>3</td><th scope="row">years shipping real-time PvP fighters</th></tr>
+          <tr><td>1M+</td><th scope="row">players across DCKO and Mortal Kombat: Onslaught</th></tr>
+          <tr><td>20+</td><th scope="row">characters designed across both games</th></tr>
+        </table>
+      </div>
+
+      <div class="card-tiles">
+        <a class="tile dcko" href="#dcko">
+          <img src="{{ '/assets/img/dcko-splash.webp' | relative_url }}" alt="">
+          <span class="chip">Main event</span>
+          <span class="tile-t"><b>DCKO</b><i>Senior Game Designer, Combat · Drop Fake · 2024–present</i></span>
+        </a>
+        <a class="tile mko" href="#mko">
+          <img src="{{ '/assets/img/mko/keyart.jpg' | relative_url }}" alt="">
+          <span class="chip">Co-main event</span>
+          <span class="tile-t"><b>Mortal Kombat: Onslaught</b><i>Game Designer · NetherRealm Studios · 2023–2024</i></span>
+        </a>
+      </div>
+      <ol class="fightcard">
+        <li><a href="#undercard"><span class="label">Undercard</span><span class="t">Windwalker and five more</span><span class="r">Designer and programmer</span><span class="y">2020–2023</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MAIN EVENT · DCKO -->
+  <section class="round dcko" id="dcko" data-sec="dcko" aria-label="DCKO">
+    <div class="stage">
+      <div class="hud">
+        <div class="who"><span>Main event</span>DCKO</div>
+        <div class="right"><span class="keys" aria-hidden="true">← → round · ↑ ↓ section</span><span class="count" aria-hidden="true"></span><button class="skip-sec" type="button">Skip section ↓</button></div>
+        <div class="segs"></div>
+      </div>
+      <div class="arena">
+        <div class="media">
+          <div class="screen">
+            <div class="shot plain-pick" data-a="0" data-b="0" data-label="Key art">
+              <img class="cam" src="{{ '/assets/img/dcko-splash.webp' | relative_url }}" alt="DCKO key art: Blue Beetle, Cyborg, Batman and Harley Quinn around the DCKO logo" data-cam="[[0,0.5,0.5,1],[0.6,0.5,0.46,1.16]]">
+            </div>
+            <div class="shot sheet" data-a="1" data-b="1" data-nochip data-label="Core mechanics" data-cap="Official clips; the work of the whole team. My part is the rules behind them, built and tuned in Unity." data-watch="ohvIXdu1tuA" data-watch-label="Full PvP match">
+              <p class="gh" data-g="0">Tag and assist rules</p>
+              <figure data-g="0"><video muted loop playsinline preload="none" src="{{ '/assets/video/dcko-mechanics/tag-ins.webm' | relative_url }}" aria-label="Tag-ins gameplay clip"></video><figcaption><b>Tag-ins</b><span>the bench joins the combo</span></figcaption></figure>
+              <figure data-g="0"><video muted loop playsinline preload="none" src="{{ '/assets/video/dcko-mechanics/assists.webm' | relative_url }}" aria-label="Assists gameplay clip"></video><figcaption><b>Assists</b><span>automatic support from the bench</span></figcaption></figure>
+              <p class="gh" data-g="1">Meter economy</p>
+              <figure data-g="1"><video muted loop playsinline preload="none" src="{{ '/assets/video/dcko-mechanics/specials.webm' | relative_url }}" aria-label="Super Moves gameplay clip"></video><figcaption><b>Super Moves</b><span>meter spent on one big hit</span></figcaption></figure>
+              <figure data-g="1"><video muted loop playsinline preload="none" src="{{ '/assets/video/dcko-mechanics/tag-team-supers.webm' | relative_url }}" aria-label="Tag-team Supers gameplay clip"></video><figcaption><b>Tag-team Supers</b><span>both fighters at once</span></figcaption></figure>
+              <p class="gh" data-g="2">Frame data</p>
+              <figure data-g="2"><video muted loop playsinline preload="none" src="{{ '/assets/video/dcko-mechanics/combos.webm' | relative_url }}" aria-label="Combos gameplay clip"></video><figcaption><b>Combos</b><span>light taps, heavier swipes</span></figcaption></figure>
+              <figure data-g="2"><video muted loop playsinline preload="none" src="{{ '/assets/video/dcko-mechanics/throws.webm' | relative_url }}" aria-label="Throws and techs gameplay clip"></video><figcaption><b>Throws and techs</b><span>beat a block, or tech out</span></figcaption></figure>
+            </div>
+            <div class="shot" data-a="2" data-b="2" data-yt="2YC7nGcrUKI" data-start="8" data-label="Announcement trailer">
+              <img class="poster" src="https://i.ytimg.com/vi/2YC7nGcrUKI/maxresdefault.jpg" alt="DCKO official announcement trailer" loading="lazy">
+              <a class="watch" href="https://www.youtube.com/watch?v=2YC7nGcrUKI" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+            <div class="shot" data-a="3" data-b="4" data-yt="kiZbekoQ3Pk" data-start="8" data-label="Legend Spotlight: The Flash">
+              <img class="poster" src="https://i.ytimg.com/vi/kiZbekoQ3Pk/maxresdefault.jpg" alt="The Flash in DCKO" loading="lazy">
+              <a class="watch" href="https://www.youtube.com/watch?v=kiZbekoQ3Pk" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+            <button class="pp" type="button" aria-pressed="false">Pause</button>
+            <div class="edge"></div>
+            <div class="chip"></div>
+          </div>
+          <p class="cap"></p>
+        </div>
+        <div class="beats">
+          <article class="beat" data-seg="Overview">
+            <p class="label">Soft launch now · Worldwide February 25, 2027</p>
+            <h2>DCKO</h2>
+            <p class="meta">Senior Game Designer, Combat · Drop Fake · Unity · 2024–present</p>
+            <p class="body">A 2v2 tag-team PvP fighter on the DC Comics license. I lead combat design, from the first pitch through live tuning.</p>
+            <p class="meta">Public footage only. Unreleased characters and mechanics are under NDA.</p>
+            <a class="more" href="{{ '/blog/dropfake-portfolio' | relative_url }}">Read the DCKO case study →</a>
+          </article>
+          <article class="beat" data-hold="3" data-seg="Combat model">
+            <p class="label">The combat model</p>
+            <p class="stat">2v2</p>
+            <h3>The rules every character plays by</h3>
+            <p class="body">I own the combat model: <span data-g="0">tag and assist rules</span>, <span data-g="1">the meter economy</span>, and <span data-g="2">the frame-data standards each kit is built to</span>.</p>
+            <div class="parts">
+              <p class="part" data-g="0"><b>One call:</b> assists are automatic, so the trigger condition is the whole design.</p>
+              <p class="part" data-g="1"><b>One call:</b> an energy-gain pass across every attack type overshot and hit attackers harder than defenders. I caught it auditing the totals and made the remaining calls row by row.</p>
+              <div class="part" data-g="2">
+                <p><b>One call:</b> a blocked light ender is punishable by a light, but not a medium.</p>
+                <div class="fd" role="img" aria-label="Schematic timeline on block. The attacker's recovery outlasts the defender's blockstun. A light attack started after blockstun lands before recovery ends, so it punishes. A medium lands after recovery ends, so it does not.">
+                  <span class="fd-k">Attacker</span><span class="fd-t"><i class="rec" style="width:100%">recovery</i></span>
+                  <span class="fd-k">Light</span><span class="fd-t"><i class="stun" style="width:44%">blockstun</i><i class="hit" style="width:34%">startup</i><em class="ok">punishes</em></span>
+                  <span class="fd-k">Medium</span><span class="fd-t"><i class="stun" style="width:44%">blockstun</i><i class="miss" style="width:72%">startup</i><em class="no">too slow</em></span>
+                  <span class="fd-n">Schematic of the rule, not to scale.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="beat" data-seg="Character kits">
+            <p class="label">Character kits</p>
+            <p class="stat">10+</p>
+            <h3>Kits and Super Moves</h3>
+            <p class="body">Each kit is built around a defined role and a readable counter, and I carry it from a blank page to live.</p>
+          </article>
+          <article class="beat" data-seg="The Flash">
+            <p class="label">Featured kit</p>
+            <p class="stat long">The Flash</p>
+            <h3>Led the kit design</h3>
+            <p class="body">I led The Flash's design, with help from my peers. This is his official Legend Spotlight trailer.</p>
+          </article>
+          <article class="beat" data-seg="Live cadence">
+            <p class="label">Live cadence</p>
+            <p class="stat long">1 / month</p>
+            <h3>A new character every month</h3>
+            <p class="body">I prototype and implement kits myself in Unity's visual scripting pipeline, using AI tools to cut idea-to-playable time by 75%.</p>
+            <a class="fn-btn" href="{{ '/blog/dropfake-portfolio' | relative_url }}">Read the DCKO case study →</a>
+          </article>
+        </div>
+      </div>
+      <div class="announce" aria-hidden="true"><div class="band"><b>Main event</b></div></div>
+    </div>
+  </section>
+
+  <!-- CO-MAIN EVENT · MORTAL KOMBAT: ONSLAUGHT -->
+  <section class="round mko" id="mko" data-sec="mko" aria-label="Mortal Kombat: Onslaught">
+    <div class="stage">
+      <div class="hud">
+        <div class="who"><span>Co-main event</span>Mortal Kombat: Onslaught</div>
+        <div class="right"><span class="keys" aria-hidden="true">← → round · ↑ ↓ section</span><span class="count" aria-hidden="true"></span><button class="skip-sec" type="button">Skip section ↓</button></div>
+        <div class="segs"></div>
+      </div>
+      <div class="arena">
+        <div class="media">
+          <div class="screen">
+            <div class="shot" data-a="0" data-b="0" data-label="Key art">
+              <img class="cam" src="{{ '/assets/img/mko/keyart.jpg' | relative_url }}" alt="Mortal Kombat: Onslaught key art with Sub-Zero, Scorpion, Kitana, Shao Kahn, Raiden and others" data-cam="[[0,0.5,0.5,1],[0.6,0.52,0.48,1.1]]">
+            </div>
+            <div class="shot lineup plain-pick" data-a="1" data-b="1" data-nochip data-label="Seven of my favorites" data-cap="Seven of my favorites among the characters I worked on, in-game.">
+              <figure><img src="{{ '/assets/img/mko/cyrax.jpg' | relative_url }}" alt="Cyrax in Mortal Kombat: Onslaught" loading="lazy"><figcaption>Cyrax</figcaption></figure>
+              <figure><img src="{{ '/assets/img/mko/cyber-smoke.jpg' | relative_url }}" alt="Cyber Smoke in Mortal Kombat: Onslaught" loading="lazy"><figcaption>Cyber Smoke</figcaption></figure>
+              <figure><img src="{{ '/assets/img/mko/cyber-sub-zero.jpg' | relative_url }}" alt="Cyber Sub-Zero in Mortal Kombat: Onslaught" loading="lazy"><figcaption>Cyber Sub-Zero</figcaption></figure>
+              <figure><img src="{{ '/assets/img/mko/klassic-kabal.jpg' | relative_url }}" alt="Klassic Kabal in Mortal Kombat: Onslaught" loading="lazy"><figcaption>Klassic Kabal</figcaption></figure>
+              <figure><img src="{{ '/assets/img/mko/mk1-scorpion.jpg' | relative_url }}" alt="MK1 Scorpion in Mortal Kombat: Onslaught" loading="lazy"><figcaption>MK1 Scorpion</figcaption></figure>
+              <figure><img src="{{ '/assets/img/mko/mk1-kenshi.jpg' | relative_url }}" alt="MK1 Kenshi in Mortal Kombat: Onslaught" loading="lazy"><figcaption>MK1 Kenshi</figcaption></figure>
+              <figure><img src="{{ '/assets/img/mko/peacemaker.jpg' | relative_url }}" alt="Peacemaker in Mortal Kombat: Onslaught" loading="lazy"><figcaption>Peacemaker</figcaption></figure>
+            </div>
+            <div class="shot moves" data-a="2" data-b="2" data-nochip data-label="Ability icons" data-cap="In-game ability icons for Cyrax and Cyber Smoke.">
+              <div class="mv"><img class="mv-p" src="{{ '/assets/img/mko/cyrax.jpg' | relative_url }}" alt="" loading="lazy"><div class="mv-b"><b>Cyrax</b><div class="mv-i"><img src="{{ '/assets/img/mko/abilities/cyrax-a.png' | relative_url }}" alt="Cyrax ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyrax-b.png' | relative_url }}" alt="Cyrax ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyrax-c.png' | relative_url }}" alt="Cyrax ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyrax-d.png' | relative_url }}" alt="Cyrax ability icon" loading="lazy"></div></div></div>
+              <div class="mv"><img class="mv-p" src="{{ '/assets/img/mko/cyber-smoke.jpg' | relative_url }}" alt="" loading="lazy"><div class="mv-b"><b>Cyber Smoke</b><div class="mv-i"><img src="{{ '/assets/img/mko/abilities/cyber-smoke-a.png' | relative_url }}" alt="Cyber Smoke ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyber-smoke-b.png' | relative_url }}" alt="Cyber Smoke ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyber-smoke-c.png' | relative_url }}" alt="Cyber Smoke ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyber-smoke-d.png' | relative_url }}" alt="Cyber Smoke ability icon" loading="lazy"></div></div></div>
+            </div>
+            <div class="shot" data-a="3" data-b="3" data-yt="iFtSZtcX7IU" data-start="10" data-label="Launch trailer" style="--zoom:1.2">
+              <img class="poster" src="https://i.ytimg.com/vi/iFtSZtcX7IU/maxresdefault.jpg" alt="Mortal Kombat: Onslaught launch trailer" loading="lazy">
+              <a class="watch" href="https://www.youtube.com/watch?v=iFtSZtcX7IU" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+            </div>
+            <button class="pp" type="button" aria-pressed="false">Pause</button>
+            <div class="edge"></div>
+            <div class="chip"></div>
+          </div>
+          <p class="cap"></p>
+        </div>
+        <div class="beats">
+          <article class="beat" data-seg="Overview">
+            <p class="label">Debuted #1 free game on Google Play</p>
+            <h2>Mortal Kombat: Onslaught</h2>
+            <p class="meta">Game Designer · NetherRealm Studios (WB Games) · Unreal Engine 5 · 2023–2024</p>
+            <p class="body">Mortal Kombat on mobile: collect a roster, build a team, and fight in real-time PvE and PvP. I worked on the combat team, building playable characters.</p>
+            <a class="more" href="{{ '/blog/mko-portfolio' | relative_url }}">Read the MK: Onslaught case study →</a>
+          </article>
+          <article class="beat" data-seg="Characters">
+            <p class="label">Characters</p>
+            <p class="stat">10+</p>
+            <h3>Playable characters</h3>
+            <p class="body">Designed and built in Unreal Engine 5 with the Gameplay Ability System. Of the ones I worked on, these are seven of my favorites.</p>
+          </article>
+          <article class="beat" data-seg="Readability">
+            <p class="label">Readability</p>
+            <p class="stat long">Touch-first</p>
+            <h3>Counterplay you can read</h3>
+            <p class="body">I set readability and counterplay targets per character, such as telegraphs and punish windows, for touch input and small screens.</p>
+          </article>
+          <article class="beat" data-seg="Live balance">
+            <p class="label">Live balance</p>
+            <p class="stat long">Patch notes</p>
+            <h3>Docs players and devs both read</h3>
+            <p class="body">I wrote the design documentation and the player-facing patch notes for live balance updates.</p>
+            <a class="fn-btn" href="{{ '/blog/mko-portfolio' | relative_url }}">Read the MK: Onslaught case study →</a>
+          </article>
+        </div>
+      </div>
+      <div class="announce" aria-hidden="true"><div class="band"><b>Co-main event</b></div></div>
+    </div>
+  </section>
+
+  <!-- UNDERCARD -->
+  <section class="under" id="undercard" data-sec="undercard">
+    <div class="wrap">
+      <div class="head">
+        <h2>Undercard</h2>
+        <p class="sub">Games I designed and programmed myself or with a small team.</p>
+      </div>
+      {%- assign under = site.projects | where_exp: "p", "p.category != 'pro'" | sort: 'order' -%}
+      {%- assign n = 0 -%}
+      {%- for project in under -%}
+      {%- if project.early -%}{%- continue -%}{%- endif -%}
+      {%- assign n = n | plus: 1 -%}
+      {%- if project.case_study -%}{%- assign url = project.case_study | relative_url -%}{%- else -%}{%- assign url = project.url | relative_url -%}{%- endif -%}
+      {%- assign img = project.image -%}{%- unless img contains '://' -%}{%- assign img = img | relative_url -%}{%- endunless %}
+      <a class="bout" href="{{ url }}">
+        <span class="no">0{{ n }}</span>
+        <span class="ph">{% if project.image %}<img src="{{ img }}" alt="" loading="lazy">{% endif %}</span>
+        <span class="ti"><b>{{ project.name }}</b><i>{{ project.role }}{% if project.platform %} · {{ project.platform }}{% endif %} · {{ project.year | replace: ' to ', '–' }}</i></span>
+        <span class="de">{{ project.blurb }}</span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      {%- endfor %}
+      <p class="early">
+        <span class="label">Earlier</span>
+        {%- for project in under -%}
+        {%- unless project.early -%}{%- continue -%}{%- endunless -%}
+        {%- if project.case_study -%}{%- assign url = project.case_study | relative_url -%}{%- else -%}{%- assign url = project.url | relative_url -%}{%- endif %}
+        <a href="{{ url }}">{{ project.name }} <i>{{ project.year | replace: ' to ', '–' }}</i></a>
+        {%- endfor %}
+      </p>
+    </div>
+  </section>
+
+<nav class="dock" aria-label="Jump to section">
+  <a href="#dcko" data-to="dcko"><b>1</b><span>Main event</span></a>
+  <a href="#mko" data-to="mko"><b>2</b><span>Co-main</span></a>
+  <a href="#undercard" data-to="undercard"><b>+6</b><span>Undercard</span></a>
+  <div class="mode" role="group" aria-label="Site style">
+    <button type="button" data-mode="arcade">Fight night</button>
+    <button type="button" data-mode="plain">Plain</button>
+  </div>
+</nav>

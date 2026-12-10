@@ -1,0 +1,7 @@
+<dl class="glance">
+  {%- assign rows = include.rows | split: '|' -%}
+  {%- for row in rows -%}
+  {%- assign kv = row | split: '=' %}
+  <div><dt>{{ kv[0] | strip }}</dt><dd>{{ kv[1] | strip }}</dd></div>
+  {%- endfor %}
+</dl>

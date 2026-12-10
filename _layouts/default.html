@@ -3,21 +3,22 @@
 
 {% include head.html %}
 
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body{% if page.url == '/' %} class="home"{% endif %}>
+  <a class="skip" href="#main-content">Skip to content</a>
 
-  {% include navbar.html %}
+  {% include masthead.html %}
 
   <main id="main-content" tabindex="-1">
     {{ content }}
   </main>
 
   {% include footer.html %}
-  {% include avatar.html %}
-  {% include controls.html %}
-  {% include scripts.html %}
+
   {%- assign asset_ver = site.github.build_revision | default: site.time | date: '%s' -%}
-  <script src="{{ '/assets/js/avatar.js' | relative_url }}?v={{ asset_ver }}" defer></script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ asset_ver }}" defer></script>
+  {%- if page.url == '/' %}
+  <script src="{{ '/assets/js/home.js' | relative_url }}?v={{ asset_ver }}" defer></script>
+  {%- endif %}
 </body>
 
 </html>

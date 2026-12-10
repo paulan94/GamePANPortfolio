@@ -3,4 +3,4 @@ layout: default
 permalink: /
 ---
 
-{% include landing.html %}
+{% include home/landing.html %}
