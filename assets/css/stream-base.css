@@ -1,0 +1,132 @@
+/* Stream look: the site-wide part.
+   The site has three looks, chosen by a class on <html> (set in _includes/head.html):
+     html.stream  the default: a streaming-service layout (this file, plus stream.css on the homepage)
+     html.arcade  "fight night"
+     html.plain   the quiet editorial version
+   This file holds the stream look's tokens, its top bar, its buttons, and how the shared inner
+   pages (work, writing, about, case studies) and the footer appear in it.
+   It is plain CSS, not Sass, because the site's old Sass cannot parse min()/max() with mixed units. */
+
+/* ---------- which pieces each look shows ---------- */
+html:not(.stream) .top,html:not(.stream) .st-home,html:not(.stream) .st-only{display:none}
+html.stream .masthead,html.stream .fn-home{display:none}
+
+/* ---------- tokens ----------
+   Colour defers to the artwork: neutral blacks, white for emphasis, no brand accent.
+   Surfaces are tonal steps, not outlines. Glass is one recipe, for controls that float over artwork. */
+html.stream{
+  color-scheme:dark;
+  --bg:#070708; --s1:#131315; --s2:#1C1C1F; --s3:#29292D;
+  --ink:#F5F5F7; --ink2:#B6B6BC; --ink3:#8F8F96;
+  --rule:rgba(255,255,255,.09);
+  --stpad:max(clamp(20px,4.4vw,76px),calc((100vw - 1640px) / 2));
+  --g:clamp(14px,1.5vw,22px);
+  --nav:64px;
+  --font:"Google Sans Flex",system-ui,-apple-system,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --spring:cubic-bezier(.2,.9,.25,1.1);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  /* the tokens the shared pages are written against */
+  --paper:#070708; --surface:#131315; --muted:#B6B6BC; --faint:#8F8F96;
+  --hair:rgba(255,255,255,.14); --hair-soft:rgba(255,255,255,.08);
+  --accent:#FFFFFF; --accent-soft:rgba(255,255,255,.34);
+  --prose:#DEDEE3; --code-bg:rgba(255,255,255,.09);
+  --serif:var(--font); --sans:var(--font); --mono:var(--font); --poster:var(--font);
+}
+html.stream body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5}
+html.stream{scroll-padding-top:calc(var(--nav) + 24px)}
+
+/* focus: one treatment everywhere in this look */
+html.stream :focus{outline:none}
+html.stream :focus-visible,html.stream[data-input="keys"] :focus,html.stream[data-input="pad"] :focus{outline:3px solid #fff;outline-offset:3px}
+html.stream .skip{background:#fff;color:#000;border-radius:999px;padding:10px 16px}
+
+/* ---------- glass: floating controls only ---------- */
+.glass{background:rgba(34,34,38,.5);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.2),0 8px 26px rgba(0,0,0,.32)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(36,36,40,.96)}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:999px;font-weight:600;font-size:16.5px;color:var(--ink);text-decoration:none;white-space:nowrap;background:var(--s3);cursor:pointer;transition:background .18s,transform .18s var(--spring)}
+.btn:hover{background:#34343A}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:#fff;color:#000}
+.btn.primary:hover{background:#E4E4E8}
+.btn.sm{min-height:40px;padding:0 18px;font-size:15px}
+.icon{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:50%;font-size:18px;color:var(--ink);background:var(--s3);cursor:pointer}
+.icon:hover{background:#34343A}
+.icon.sm{width:32px;height:32px;font-size:14px}
+.icon.glass{background:rgba(34,34,38,.5)}
+
+/* ---------- top bar ----------
+   On the homepage it floats clear over the hero and frosts once content scrolls under it.
+   On the inner pages it is a solid bar lined up with the page column. */
+.top{position:sticky;top:0;z-index:30;height:var(--nav);display:flex;align-items:center;gap:clamp(14px,2.4vw,36px);flex-shrink:0;
+  padding:0 max(var(--pad),calc((100% - var(--maxw)) / 2 + var(--pad)));background:var(--bg);transition:background .25s}
+body.home .top{position:fixed;inset:0 0 auto;padding:0 var(--stpad);background:none}
+body.home .top.scrolled{background:rgba(14,14,16,.72);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.mark{font-weight:700;font-size:21px;letter-spacing:.05em;text-decoration:none}
+.top nav{display:flex;gap:clamp(12px,2vw,30px);margin-right:auto}
+.top nav a{font-size:15.5px;font-weight:500;color:var(--ink2);text-decoration:none;padding:8px 0}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.looks{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08)}
+.looks button,.looks span{font:inherit;font-size:14px;font-weight:500;padding:6px 13px;border:0;border-radius:999px;background:none;color:var(--ink2);white-space:nowrap}
+.looks button{cursor:pointer}
+.looks [aria-current]{background:rgba(255,255,255,.16);color:var(--ink)}
+.looks button:hover{color:var(--ink)}
+@media (max-width:900px){
+  .top .sec-link,.looks{display:none}
+  .top nav{gap:16px}
+}
+
+/* ---------- the shared inner pages in this look ---------- */
+html.stream .label{text-transform:none;letter-spacing:0;font-weight:600;font-size:15px}
+html.stream .mono,html.stream .tag,html.stream .role-pill,html.stream .post-back,html.stream .work-card-year,
+html.stream .index-row .num,html.stream .index-row.writing .date,html.stream .timeline-item .when,
+html.stream .figure-caption,html.stream .prose th,html.stream .glance dt,html.stream .clip-grid figcaption,
+html.stream .roster figcaption,html.stream .fdp{font-family:var(--font);text-transform:none;letter-spacing:0;font-weight:500}
+html.stream .page-head h1,html.stream .post-head h1{font-weight:560;letter-spacing:-.025em;line-height:1.04}
+html.stream .prose h1,html.stream .prose h2,html.stream .prose h3,html.stream .prose h4,
+html.stream .work-card-title,html.stream .index-row .title,html.stream .timeline-item h3{font-weight:600;letter-spacing:-.015em}
+html.stream .prose h2{border-bottom-color:var(--rule)}
+html.stream .kicker,html.stream .timeline-item .when{color:var(--ink2)}
+html.stream .kicker{font-size:15px}
+html.stream .post-back{font-size:15px}
+html.stream .post-back:hover,html.stream .work-card:hover .work-card-title{color:var(--ink)}
+html.stream .work-card-media,html.stream .prose img,html.stream .figure-img,html.stream .prose pre{border:0;border-radius:14px}
+html.stream .prose .roster img{border-radius:10px}
+html.stream .tag{border-radius:999px;border-color:var(--hair);padding:3px 11px;font-size:13px}
+html.stream .role-pill{border-radius:999px;background:var(--s3);color:var(--ink);font-size:13px;padding:3px 11px}
+html.stream .work-card-year,html.stream .index-row .num,html.stream .index-row.writing .date,html.stream .figure-caption{font-size:14px}
+html.stream .index{border-top-color:var(--rule)}
+html.stream .index-row,html.stream .timeline-item{border-bottom-color:var(--rule)}
+html.stream .index-row:hover{background:var(--s1)}
+html.stream .prose a{color:var(--ink);border-bottom-color:rgba(255,255,255,.6)}
+html.stream .prose a:hover{border-bottom-color:#fff}
+html.stream .prose blockquote{border-left-color:var(--ink3);font-style:normal}
+html.stream .glance{border-top:1px solid var(--rule);border-bottom-color:var(--rule)}
+html.stream .glance dt,html.stream .clip-grid figcaption{font-size:14px}
+html.stream .clip-grid video,html.stream .embed{border:0;border-radius:14px;overflow:hidden}
+html.stream .fdp{border:0;border-radius:14px;font-size:13px}
+/* in this look "hit" and "miss" would both be white, so the miss is drawn as an outline */
+html.stream .fdp-t .miss{background:none;box-shadow:inset 0 0 0 2px var(--ink3);color:var(--ink)}
+html.stream .fdp-t em.no{color:var(--ink2)}
+
+/* ---------- footer ---------- */
+html.stream .foot{padding-bottom:96px}
+html.stream body.home .foot{margin-top:clamp(56px,9vh,110px)}
+html.stream body.home .foot .wrap{max-width:none;padding-left:var(--stpad);padding-right:var(--stpad)}
+html.stream .foot-in{border-top:1px solid var(--rule)}
+html.stream .foot .label{display:none}
+html.stream .foot h2{margin-top:0;font-size:clamp(26px,2.6vw,36px);font-weight:560;letter-spacing:-.02em;text-transform:none;line-height:1.1}
+html.stream .foot .links{font-weight:500;font-size:17px;align-items:center}
+html.stream .foot .links a:hover{color:var(--ink2)}
+.foot .other{font-weight:500;font-size:15.5px;color:var(--muted)}
+.foot .other button{font:inherit;color:var(--ink);background:none;border:0;padding:3px 0;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+
+@media (prefers-reduced-transparency:reduce){
+  .glass,.icon.glass{background:#222226;-webkit-backdrop-filter:none;backdrop-filter:none}
+  body.home .top.scrolled{background:#0E0E10;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  .glass,.icon.glass{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 2px #fff}
+  html.stream{--ink2:#DADADF;--ink3:#C2C2C8;--muted:#DADADF;--faint:#C2C2C8}
+}

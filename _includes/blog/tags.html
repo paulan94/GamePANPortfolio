@@ -8,10 +8,13 @@
 {%- endfor -%}
 {%- assign tags = tags | split:'|' | uniq | sort -%}
 
+<h1>Tags</h1>
+
 <!-- List tags & related posts -->
 {% for tag in tags %}
 <div class="py-3">
-  <h4 id="{{ tag | slugify }}">{{ tag }}</h4>
+  {%- assign tid = tag | slugify -%}{%- if tid == '' -%}{%- assign tid = 'tag-' | append: forloop.index -%}{%- endif %}
+  <h4 id="{{ tid }}">{{ tag }}</h4>
   <ol>
   {% for post in site.posts %}
     {%- if post.tags contains tag -%}

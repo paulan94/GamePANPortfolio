@@ -10,3 +10,5 @@ Gemfile.lock
 
 # Log Files
 *.log
+# Raw source photos and videos (not for publishing)
+Photos-1-001*/

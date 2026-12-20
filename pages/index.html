@@ -1,0 +1,12 @@
+---
+layout: default
+permalink: /
+---
+{%- comment -%}
+  The homepage carries two versions of itself. The stream look shows home/stream.html; the
+  fight-night and plain looks show home/landing.html. CSS in stream-base.css hides the other.
+{%- endcomment -%}
+{% include home/stream.html %}
+<div class="fn-home">
+{% include home/landing.html %}
+</div>

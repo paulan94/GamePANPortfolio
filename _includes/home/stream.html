@@ -1,0 +1,81 @@
+{%- comment -%}
+  The stream look's homepage. Shown only when <html> has the class "stream"; the fight-night
+  and plain looks use home/landing.html. Cards, sheets and the timeline are filled in by
+  assets/js/stream.js from the content defined there.
+{%- endcomment -%}
+<div class="st-home" data-assets="{{ '/assets/' | relative_url }}" data-base="{{ '/' | relative_url }}" data-resume="{{ site.resume_url | relative_url }}">
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="backdrop">
+      <video id="attract" class="live show" muted playsinline preload="metadata" poster="{{ '/assets/' | relative_url }}img/dcko-splash.webp" aria-label="DCKO gameplay clips"></video>
+      <img id="still" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+    </div>
+    <div class="hero-in">
+      <h1>Paul An</h1>
+      <p class="role">Senior Game Designer, combat and characters</p>
+      <p class="intro">I design combat and characters for fighting games, most recently on DC and Mortal Kombat mobile titles, and I build what I design in Unity and Unreal. I started out as a software engineer.</p>
+      <div class="cta">
+        <a class="btn primary" href="#/watch/dcko/1" data-play>Watch the DCKO breakdown</a>
+        <a class="btn" href="{{ site.resume_url | relative_url }}" target="_blank" rel="noopener">Résumé</a>
+      </div>
+      <p class="contact"><a href="mailto:paulan94@gmail.com">paulan94@gmail.com</a><a href="https://www.linkedin.com/in/cspaulan" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+    <div class="shelf" id="titles">
+      <h2>Shipped titles</h2>
+      <div class="strip picks" data-row="titles"></div>
+      <div class="under">
+        <p class="cap"><button class="icon sm" id="motion" type="button" aria-label="Pause clips" aria-pressed="false"></button><span><b id="s-tag"></b> <span id="s-credit"></span></span></p>
+        <p class="hint" id="hint"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="breakdowns" aria-labelledby="h-eps">
+    <div class="sec-h"><h2 id="h-eps">Design breakdowns</h2><p class="sub">One decision or system each</p></div>
+    <div id="groups"></div>
+  </section>
+
+  <section class="sec" id="call" aria-labelledby="h-call">
+    <div class="yc-home">
+      <div>
+        <p class="name" id="h-call">Your call</p>
+        <h2 id="yc-q"></h2>
+        <p class="ctx" id="yc-ctx"></p>
+        <p class="how">Pick an answer to see what shipped. Three calls from DCKO, about two minutes. <a href="#/call/all">Read all three answers</a></p>
+      </div>
+      <div class="opts" id="yc-opts"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="ai" aria-labelledby="h-ai">
+    <div class="duo">
+      <h2 id="h-ai">Prototyping with AI tools</h2>
+      <dl>
+        <div><dt>Kits, abilities and docs</dt><dd>On DCKO I use LLMs to help prototype kits, abilities, status effects and progression flows, and to draft design docs.</dd></div>
+        <div><dt>God sim prototype</dt><dd>A side project: RimWorld-style villages that look for food and warmth and advance technologically over time. Built with Claude to learn AI-driven development workflows.</dd></div>
+        <div><dt>Automated YouTube Shorts</dt><dd>Started at a 2026 hackathon: video generation pipelines that turn trending keywords into short informational videos, reaching 100k+ views.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="built" aria-labelledby="h-built">
+    <div class="sec-h"><h2 id="h-built">Solo and small-team games</h2><p class="sub">Designed and programmed myself or with a small team</p></div>
+    <div class="strip six" data-row="built"></div>
+  </section>
+
+  <section class="sec" id="timeline" aria-labelledby="h-tl">
+    <div class="sec-h"><h2 id="h-tl">Timeline</h2><p class="sub">The résumé has the detail</p></div>
+    <div class="tl" id="tl"></div>
+    <ul class="tl-list" id="tl-list"></ul>
+  </section>
+<div class="legend glass" aria-hidden="true">
+  <span class="k"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> Browse</span>
+  <span class="k"><kbd>Enter</kbd> Open</span>
+  <span class="k in-sheet"><kbd>Esc</kbd> Back</span>
+  <span class="p"><kbd>D-pad</kbd> Browse</span>
+  <span class="p"><kbd class="rnd">A</kbd> Open</span>
+  <span class="p in-sheet"><kbd class="rnd">B</kbd> Back</span>
+  <span class="p in-player"><kbd>LB</kbd><kbd>RB</kbd> Episode</span>
+</div>
+
+<dialog id="sheet" aria-label="Details" tabindex="-1"></dialog>
+</div>

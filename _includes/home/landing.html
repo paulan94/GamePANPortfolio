@@ -54,7 +54,7 @@
     <div class="stage">
       <div class="hud">
         <div class="who"><span>Main event</span>DCKO</div>
-        <div class="right"><span class="keys" aria-hidden="true">← → round · ↑ ↓ section</span><span class="count" aria-hidden="true"></span><button class="skip-sec" type="button">Skip section ↓</button></div>
+        <div class="right"><span class="keys" aria-hidden="true">← → round</span><span class="count" aria-hidden="true"></span><span class="skips"><span class="skips-l" aria-hidden="true">Skip to</span><button class="skip-sec back" type="button" data-skip="back" aria-label="Skip back to the top of the page" aria-keyshortcuts="ArrowUp" title="Up arrow key">↑ Top</button><button class="skip-sec" type="button" data-skip="next" aria-label="Skip ahead to the co-main event, Mortal Kombat: Onslaught" aria-keyshortcuts="ArrowDown" title="Down arrow key">Co-main ↓</button></span></div>
         <div class="segs"></div>
       </div>
       <div class="arena">
@@ -120,7 +120,7 @@
             <p class="label">Character kits</p>
             <p class="stat">10+</p>
             <h3>Kits and Super Moves</h3>
-            <p class="body">Each kit is built around a defined role and a readable counter, and I carry it from a blank page to live.</p>
+            <p class="body">Each kit is built around a defined role and a readable counter, and I carry it from a blank page to live. Kits I designed include Batman, Green Lantern, Constantine, Catwoman, Zatanna and Blue Beetle.</p>
           </article>
           <article class="beat" data-seg="The Flash">
             <p class="label">Featured kit</p>
@@ -146,7 +146,7 @@
     <div class="stage">
       <div class="hud">
         <div class="who"><span>Co-main event</span>Mortal Kombat: Onslaught</div>
-        <div class="right"><span class="keys" aria-hidden="true">← → round · ↑ ↓ section</span><span class="count" aria-hidden="true"></span><button class="skip-sec" type="button">Skip section ↓</button></div>
+        <div class="right"><span class="keys" aria-hidden="true">← → round</span><span class="count" aria-hidden="true"></span><span class="skips"><span class="skips-l" aria-hidden="true">Skip to</span><button class="skip-sec back" type="button" data-skip="back" aria-label="Skip back to the main event, DCKO" aria-keyshortcuts="ArrowUp" title="Up arrow key">↑ Main event</button><button class="skip-sec" type="button" data-skip="next" aria-label="Skip ahead to the undercard" aria-keyshortcuts="ArrowDown" title="Down arrow key">Undercard ↓</button></span></div>
         <div class="segs"></div>
       </div>
       <div class="arena">
@@ -164,11 +164,23 @@
               <figure><img src="{{ '/assets/img/mko/mk1-kenshi.jpg' | relative_url }}" alt="MK1 Kenshi in Mortal Kombat: Onslaught" loading="lazy"><figcaption>MK1 Kenshi</figcaption></figure>
               <figure><img src="{{ '/assets/img/mko/peacemaker.jpg' | relative_url }}" alt="Peacemaker in Mortal Kombat: Onslaught" loading="lazy"><figcaption>Peacemaker</figcaption></figure>
             </div>
-            <div class="shot moves" data-a="2" data-b="2" data-nochip data-label="Ability icons" data-cap="In-game ability icons for Cyrax and Cyber Smoke.">
+            <div class="shot team" data-a="2" data-b="2" data-nochip data-label="The Klassic team" data-cap="Klassic Kabal, in-game, and the four roles of the Klassic team.">
+              <img class="team-p" src="{{ '/assets/img/mko/klassic-kabal.jpg' | relative_url }}" alt="Klassic Kabal in Mortal Kombat: Onslaught" loading="lazy">
+              <ul class="team-l">
+                <li><b>Kabal</b><span>applies and stacks</span></li>
+                <li><b>Kitana</b><span>spreads</span></li>
+                <li><b>Sub-Zero</b><span>amplifies</span></li>
+                <li><b>Sonya</b><span>detonates</span></li>
+              </ul>
+            </div>
+            <div class="shot" data-a="3" data-b="3" data-label="MK1 Kenshi" data-cap="From the in-game event screen announcing MK1 Kenshi.">
+              <img class="cam" src="{{ '/assets/img/mko/shots/mk1-kenshi-crop.webp' | relative_url }}" alt="MK1 Kenshi drawing his sword, from the in-game event screen that announced him" loading="lazy" style="object-position:40% 22%" data-cam="[[3,0.42,0.36,1],[3.7,0.4,0.3,1.07]]">
+            </div>
+            <div class="shot moves" data-a="4" data-b="4" data-nochip data-label="Ability icons" data-cap="In-game ability icons for Cyrax and Cyber Smoke.">
               <div class="mv"><img class="mv-p" src="{{ '/assets/img/mko/cyrax.jpg' | relative_url }}" alt="" loading="lazy"><div class="mv-b"><b>Cyrax</b><div class="mv-i"><img src="{{ '/assets/img/mko/abilities/cyrax-a.png' | relative_url }}" alt="Cyrax ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyrax-b.png' | relative_url }}" alt="Cyrax ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyrax-c.png' | relative_url }}" alt="Cyrax ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyrax-d.png' | relative_url }}" alt="Cyrax ability icon" loading="lazy"></div></div></div>
               <div class="mv"><img class="mv-p" src="{{ '/assets/img/mko/cyber-smoke.jpg' | relative_url }}" alt="" loading="lazy"><div class="mv-b"><b>Cyber Smoke</b><div class="mv-i"><img src="{{ '/assets/img/mko/abilities/cyber-smoke-a.png' | relative_url }}" alt="Cyber Smoke ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyber-smoke-b.png' | relative_url }}" alt="Cyber Smoke ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyber-smoke-c.png' | relative_url }}" alt="Cyber Smoke ability icon" loading="lazy"><img src="{{ '/assets/img/mko/abilities/cyber-smoke-d.png' | relative_url }}" alt="Cyber Smoke ability icon" loading="lazy"></div></div></div>
             </div>
-            <div class="shot" data-a="3" data-b="3" data-yt="iFtSZtcX7IU" data-start="10" data-label="Launch trailer" style="--zoom:1.2">
+            <div class="shot" data-a="5" data-b="5" data-yt="iFtSZtcX7IU" data-start="10" data-label="Launch trailer" style="--zoom:1.2">
               <img class="poster" src="https://i.ytimg.com/vi/iFtSZtcX7IU/maxresdefault.jpg" alt="Mortal Kombat: Onslaught launch trailer" loading="lazy">
               <a class="watch" href="https://www.youtube.com/watch?v=iFtSZtcX7IU" target="_blank" rel="noopener">Watch on YouTube ↗</a>
             </div>
@@ -192,6 +204,18 @@
             <h3>Playable characters</h3>
             <p class="body">Designed and built in Unreal Engine 5 with the Gameplay Ability System. Of the ones I worked on, these are seven of my favorites.</p>
           </article>
+          <article class="beat" data-seg="Klassic Kabal">
+            <p class="label">Team rework &middot; Klassic Kabal</p>
+            <p class="stat long">Kabal</p>
+            <h3>A team that was too slow</h3>
+            <p class="body">The Klassic team wins through damage over time, but in Arena it could not apply it fast enough to matter. For the rerelease I worked on all four kits and handled most of Kabal myself.</p>
+          </article>
+          <article class="beat" data-seg="MK1 Kenshi">
+            <p class="label">Featured character</p>
+            <p class="stat long">MK1 Kenshi</p>
+            <h3>One kit, pass by pass</h3>
+            <p class="body">I implemented his kit in Unreal Engine 5: basic attacks, an auto special, two passives, an ultimate, and two kombos with a Kung Lao kameo. One rule from it: damage from Sento, his spirit sword, counts as Kenshi&rsquo;s own, so the kameo cannot trigger it.</p>
+          </article>
           <article class="beat" data-seg="Readability">
             <p class="label">Readability</p>
             <p class="stat long">Touch-first</p>
@@ -202,7 +226,7 @@
             <p class="label">Live balance</p>
             <p class="stat long">Patch notes</p>
             <h3>Docs players and devs both read</h3>
-            <p class="body">I wrote the design documentation and the player-facing patch notes for live balance updates.</p>
+            <p class="body">I maintained internal design docs and contributed to the player-facing patch notes for live balance updates.</p>
             <a class="fn-btn" href="{{ '/blog/mko-portfolio' | relative_url }}">Read the MK: Onslaught case study →</a>
           </article>
         </div>
@@ -252,4 +276,5 @@
     <button type="button" data-mode="arcade">Fight night</button>
     <button type="button" data-mode="plain">Plain</button>
   </div>
+  <button class="to-stream" type="button" data-look="stream">Stream</button>
 </nav>

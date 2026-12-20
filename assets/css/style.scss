@@ -1,8 +1,9 @@
 ---
-# Site styles. Two looks share every page:
+# Site styles. Three looks share every page:
+#   html.stream  the default: a streaming-service layout (see stream-base.css and stream.css)
 #   html.arcade  "fight night": a printed fight programme (paper, ink, one red, poster type)
 #   html.plain   the quieter editorial version, with an optional dark theme
-# The homepage adds assets/css/home.css on top of this file.
+# The homepage adds assets/css/home.css (fight night, plain) or assets/css/stream.css (stream).
 ---
 
 :root{
@@ -43,7 +44,7 @@ html.plain{
   --surface:#FFFFFF;
   --ink:#17150F;
   --muted:#6A655A;
-  --faint:#77726A;
+  --faint:#6E6962;
   --hair:rgba(23,21,15,.14);
   --hair-soft:rgba(23,21,15,.08);
   --accent:#1857D6;
@@ -109,8 +110,12 @@ main:focus,main:focus-visible{outline:none}   /* focused by the skip link only; 
 .rail nav a.active{text-decoration-color:var(--accent)}
 .rail nav a.cta{background:var(--ink);color:var(--paper);padding:6px 12px}
 .rail nav a.cta:hover{background:var(--accent);color:var(--paper);text-decoration:none}
-.swap{border:0;background:none;padding:4px 0;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:5px}
-.swap:hover{color:var(--ink)}
+.swap,.swap-look{border:0;background:none;padding:4px 0;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:5px}
+.swap:hover,.swap-look:hover{color:var(--ink)}
+.look-l{color:var(--muted);font-weight:500}
+html.arcade .look-l{color:rgba(237,230,214,.6)}
+.rail nav .swap{margin-left:-8px}
+@media(max-width:760px){body.home .rail .look-l,body.home .rail .swap,body.home .rail .swap-look{display:none}}   /* the dock has all three looks there */
 .nav-theme{background:none;border:0;padding:4px;margin:0;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;line-height:0}
 .nav-theme:hover{color:var(--ink)}
 .nav-theme svg{width:18px;height:18px;display:block}
@@ -123,8 +128,8 @@ html.arcade .rail .brand .label{color:rgba(237,230,214,.72)}
 html.arcade .rail nav a.active{text-decoration-color:var(--fn-yellow)}
 html.arcade .rail nav a.cta{background:var(--fn-yellow);color:var(--fn-ink)}
 html.arcade .rail nav a.cta:hover{background:var(--fn-paper);color:var(--fn-ink)}
-html.arcade .swap{color:rgba(237,230,214,.76)}
-html.arcade .swap:hover{color:var(--fn-paper)}
+html.arcade .swap,html.arcade .swap-look{color:rgba(237,230,214,.76)}
+html.arcade .swap:hover,html.arcade .swap-look:hover{color:var(--fn-paper)}
 html.arcade .rail :focus-visible{outline-color:var(--fn-yellow)}
 html.plain .rail{border-bottom:1px solid var(--hair)}
 html.plain .rail .bill{color:var(--muted)}
@@ -244,7 +249,8 @@ html.plain[data-theme="dark"] .work-card[data-cat="solo"] .role-pill,html.plain[
 .fdp-t .miss{background:var(--accent);color:var(--paper)}
 .fdp-t em{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font-style:normal;white-space:nowrap;color:var(--ink)}
 .fdp-t em.no{left:calc(116% + 8px);color:var(--accent)}
-@media(max-width:560px){.clip-grid{grid-template-columns:1fr}.roster{grid-template-columns:repeat(4,1fr)}.fdp-t{margin-right:34%}}
+@media(max-width:560px){.clip-grid{grid-template-columns:1fr}.roster{grid-template-columns:repeat(4,1fr)}.fdp-t{margin-right:34%}
+  .fdp{padding:14px 12px;font-size:10.5px;letter-spacing:0;text-transform:none}.fdp-t i{padding-left:5px}}
 
 /* ---------------- post header ---------------- */
 .post-head{max-width:720px;margin-bottom:clamp(28px,4vw,44px)}
@@ -262,6 +268,8 @@ html.plain[data-theme="dark"] .work-card[data-cat="solo"] .role-pill,html.plain[
 .timeline-item h3{font-family:var(--serif);font-weight:440;font-size:21px;letter-spacing:-.01em;margin-bottom:8px}
 .timeline-item p{color:var(--muted);font-size:15.5px;line-height:1.62;max-width:64ch}
 @media(max-width:680px){.timeline-item{grid-template-columns:1fr;gap:8px;padding:24px 0}.timeline-item .when{padding-top:0}}
+.prose .timeline-item h3{margin-top:0}
+html .prose h2+.timeline{border-top:0;margin-top:0}
 
 /* ---------------- fight night on the inner pages ---------------- */
 html.arcade .mono,html.arcade .tag,html.arcade .role-pill,html.arcade .post-back,html.arcade .work-card-year,

@@ -1,10 +1,11 @@
 /* Homepage scroll engine: pinned bouts, rounds, footage, and the fight-night / plain switch. */
 (function () {
   var root = document.documentElement;
+  if (root.classList.contains('stream')) return;                      // the stream look has its own script (stream.js)
   var pref = root.classList.contains('plain') ? 'plain' : 'arcade';   // what the visitor chose
   var mode = pref;                                                    // how the script behaves: 'arcade' (pinned) or 'plain' (static)
   var look = pref;                                                    // what is showing: 'arcade', 'stack' (phones) or 'plain'
-  var PER = 0.45, HOLD = 0.25, MIN_H = 520;                           // scroll per round and end hold, in stage heights
+  var PER = 0.45, HOLD = 0.1, MIN_H = 520;                            // scroll per round and end hold, in stage heights
   var vh = window.innerHeight, per = vh * PER, ticking = false;
   var lastY = window.scrollY, lastW = window.innerWidth, dir = 1, idle = null, touching = false;
   var motion = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -13,6 +14,7 @@
   var halted = reduce, touchy = false;      // footage paused by the visitor; a touch screen is in use
   var YT = 'https://www.youtube-nocookie.com';
   var wheelAcc = 0, wheelAt = 0, coolUntil = 0, held = null;      // wheel stepping state (see onWheel)
+  var padAt = -1e4, aimR = null, aimK = 0, aimAt = 0;             // last trackpad-like event; the stop a glide is heading for
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function smooth(t) { return t * t * (3 - 2 * t); }
@@ -74,7 +76,9 @@
       beat.addEventListener('focusin', function () { if (mode === 'arcade' && r.idx !== i) window.scrollTo(0, Math.round(r.top + r.at[i] * per)); });
       return b.querySelector('i');
     });
-    el.querySelector('.skip-sec').addEventListener('click', function () { skipFrom(r, true); });
+    each(el.querySelectorAll('.skip-sec'), function (b) {
+      b.addEventListener('click', function () { skipFrom(r, b.getAttribute('data-skip') !== 'back'); });
+    });
     r.announce.addEventListener('animationend', function (e) { if (e.animationName === 'band') r.announce.classList.remove('go'); });
     return r;
   });
@@ -105,7 +109,7 @@
     var bi = r ? Math.round(beatAt(r, p.stop)) : 0;
     if (r && mode === 'arcade') top = r.top + p.stop * per;
     else if (r) top = bi ? topOf(r.beats[bi]) - 90 : top;
-    else top += Math.max(0, p.off);
+    else top = Math.max(0, top + p.off);        // above the first section too: keep the reader exactly where they were
     window.scrollTo(0, Math.round(top));
   }
 
@@ -120,7 +124,7 @@
   // Leave a bout in one move: on to whatever follows it, or back to the start of what came before.
   function skipFrom(r, forward) {
     var i = rounds.indexOf(r);
-    held = null; wheelAcc = 0;
+    held = null; wheelAcc = 0; aimR = null;
     if (forward) window.scrollTo({ top: Math.round(r.top + r.h), behavior: GLIDE });
     else if (i > 0) goStop(rounds[i - 1], 0);
     else window.scrollTo({ top: 0, behavior: GLIDE });
@@ -304,27 +308,53 @@
   }
   // Wheel and trackpad inside a pinned bout: one gesture moves exactly one round, however hard
   // it was flung. Arriving at a bout mid-scroll stops on its first (or last) round instead of
-  // sailing through. Leaving from either end is ordinary scrolling.
+  // sailing through. Leaving a bout is one step as well: past its last round the stage only has
+  // to slide away, so a single push carries on to whatever follows, and a push back up from
+  // there returns to the last round. Only the way up out of the first bout is ordinary scrolling.
+  function leave(r) {                                   // on to whatever follows this bout
+    var next = rounds[rounds.indexOf(r) + 1], foot = Math.round(r.top + r.h);
+    held = next && Math.abs(next.top - foot) < 8 ? next : null;
+    aimR = held; aimK = 0; aimAt = performance.now();
+    window.scrollTo({ top: foot, behavior: GLIDE });
+  }
   function onWheel(e) {
     var now = performance.now(), flowing = now - wheelAt < 260;
     wheelAt = now;
     if (mode !== 'arcade' || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     var dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? vh : 1);
     if (!dy) return;
-    var y = window.scrollY, r = null;
-    rounds.forEach(function (x) { var s = y - x.top; if (s > -6 && s < (x.stops - 1) * per + 6) r = x; });
+    // A notched mouse wheel sends whole clicks and no momentum, so it needs far less settling time
+    // than a trackpad. (wheelDeltaY is 120 a click whatever the display scaling.)
+    var click = e.deltaMode === 1 || (e.wheelDeltaY && Math.abs(e.wheelDeltaY) % 120 === 0);
+    if (!click) padAt = now;
+    var notched = click && now - padAt > 400;
+    var y = window.scrollY, r = null, exit = null, settleFor = notched ? 340 : 520;
+    rounds.forEach(function (x) {
+      var s = y - x.top, end = (x.stops - 1) * per;
+      if (s > -6 && s < end + 6) r = x;
+      else if (s >= end + 6 && s < x.h - 6) exit = x;        // past its last round, stage on its way out
+    });
+    if (exit && !r) {
+      e.preventDefault();
+      if (now < coolUntil) return;
+      wheelAcc = 0; coolUntil = now + settleFor;
+      if (dy > 0) leave(exit);
+      else { held = exit; aimR = exit; aimK = exit.stops - 1; aimAt = now; goStop(exit, aimK); }
+      return;
+    }
     if (!r) {
       // Not in a bout yet, but this scroll would carry into one: stop on its first (or last) round.
       var into = null, at = 0;
       rounds.forEach(function (x) {
-        var end = x.top + (x.stops - 1) * per;
+        var foot = x.top + x.h;
         if (dy > 0 && y < x.top && y + dy > x.top - 6) { into = x; at = 0; }
-        if (dy < 0 && y > end && y + dy < end + 6) { into = x; at = x.stops - 1; }
+        if (dy < 0 && y >= foot - 6 && y + dy < foot - 6) { into = x; at = x.stops - 1; }
       });
       held = into; wheelAcc = 0;
       if (!into) return;
       e.preventDefault();
-      coolUntil = now + 520;
+      coolUntil = now + settleFor;
+      aimR = into; aimK = at; aimAt = now;
       goStop(into, at);
       return;
     }
@@ -333,20 +363,33 @@
       held = r;
       if (flowing || !atStop) {                         // still carrying momentum, or landed between rounds: stop here
         e.preventDefault();
-        wheelAcc = 0; coolUntil = now + 520;
+        wheelAcc = 0; coolUntil = now + settleFor;
+        aimR = r; aimK = k; aimAt = now;
         goStop(r, k);
         return;
       }
     }
-    if (atStop && ((down && k === r.stops - 1) || (!down && k === 0))) { wheelAcc = 0; held = null; return; }   // out the end
+    var prev = rounds[rounds.indexOf(r) - 1], out = atStop && (down ? k === r.stops - 1 : k === 0);
+    if (prev && Math.abs(prev.top + prev.h - r.top) > 8) prev = null;        // only a bout that sits directly above
+    if (out && !down && !prev) { wheelAcc = 0; held = null; return; }         // up out of the first bout: plain scrolling
     e.preventDefault();
     if (now < coolUntil) return;
     if ((wheelAcc > 0) !== down) wheelAcc = 0;
     wheelAcc += dy;
     if (Math.abs(wheelAcc) < 36) return;
     wheelAcc = 0;
-    coolUntil = now + (Math.abs(dy) < 50 ? 760 : 430);  // trackpads keep sending momentum for longer than a wheel
-    goStop(r, clamp((atStop ? k : (down ? Math.floor(q) : Math.ceil(q))) + (down ? 1 : -1), 0, r.stops - 1));
+    if (out) {
+      coolUntil = now + settleFor;
+      if (down) leave(r);
+      else { held = prev; aimR = prev; aimK = prev.stops - 1; aimAt = now; goStop(prev, aimK); }
+      return;
+    }
+    coolUntil = now + (notched ? 230 : Math.abs(dy) < 50 ? 760 : 430);  // trackpads keep sending momentum for longer than a wheel
+    // Step from where the glide in progress is heading, not from where the page happens to be:
+    // otherwise a second push mid-glide asks for the same round again and nothing seems to happen.
+    var from = atStop ? k : (aimR === r && now - aimAt < 1200) ? aimK : (down ? Math.floor(q) : Math.ceil(q));
+    aimR = r; aimK = clamp(from + (down ? 1 : -1), 0, r.stops - 1); aimAt = now;
+    goStop(r, aimK);
   }
 
   function onScroll() {
@@ -400,8 +443,16 @@
     if (on === r.stacked) return;
     r.stacked = on;
     r.shots.forEach(function (sh) {
-      if (on) r.beats[sh.a].insertBefore(sh.el, r.beats[sh.a].firstChild);
-      else r.screen.insertBefore(sh.el, r.pp);
+      if (on) {
+        r.beats[sh.a].insertBefore(sh.el, r.beats[sh.a].firstChild);
+        // The pinned caption is hidden in this layout, so each shot carries its own credit.
+        var text = sh.yt ? 'Official footage; the work of the whole team.' : sh.cap;
+        if (text && !sh.note) { sh.note = document.createElement('p'); sh.note.className = 'shot-cap'; sh.note.textContent = text; }
+        if (sh.note) sh.el.parentNode.insertBefore(sh.note, sh.el.nextSibling);
+      } else {
+        r.screen.insertBefore(sh.el, r.pp);
+        if (sh.note && sh.note.parentNode) sh.note.parentNode.removeChild(sh.note);
+      }
     });
   }
 
@@ -413,7 +464,7 @@
     each(document.querySelectorAll('.mode button'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-mode') === (next === 'plain' ? 'plain' : 'arcade') ? 'true' : 'false');
     });
-    each(document.querySelectorAll('.swap'), function (b) { b.textContent = next === 'plain' ? 'Fight night version' : 'Plain version'; });
+    each(document.querySelectorAll('.swap'), function (b) { b.textContent = next === 'plain' ? 'Fight night' : 'Plain'; });
     rounds.forEach(function (r) {
       r.idx = -1; r.cur = -1; r.stop = -1; r.armed = true;
       restack(r, next === 'stack');
@@ -421,7 +472,11 @@
       r.announce.classList.remove('go');
       each(r.el.querySelectorAll('[data-g]'), function (el) { el.classList.remove('lit'); });
       r.beats.forEach(function (b) { b.classList.remove('on'); b.style.opacity = ''; b.style.transform = ''; });
-      r.shots.forEach(function (sh) { rest(sh); sh.el.style.clipPath = ''; sh.el.style.visibility = ''; if (sh.cam) sh.cam.removeAttribute('style'); });
+      r.shots.forEach(function (sh) {
+        rest(sh); sh.el.style.clipPath = ''; sh.el.style.visibility = '';
+        // Clear only what the camera set: a still's own crop (object-position) has to survive.
+        if (sh.cam) { sh.cam.style.width = ''; sh.cam.style.height = ''; sh.cam.style.transform = ''; }
+      });
       // Plain mode shows one still and links to every piece of footage the bout uses.
       var pick = r.el.querySelector('.plain-pick'), seen = {}, links = [];
       r.shots.forEach(function (sh) {

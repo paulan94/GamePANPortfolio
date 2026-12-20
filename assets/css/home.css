@@ -90,6 +90,11 @@ html.arcade .round{background:var(--fn-ink)}
 .hud .keys{border:1px solid rgba(237,230,214,.4);padding:2px 8px;letter-spacing:.2em}
 .skip-sec{border:1px solid rgba(237,230,214,.55);background:none;color:var(--fn-paper);padding:5px 10px;font:800 12px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 .skip-sec:hover,.skip-sec:focus-visible{background:var(--fn-paper);color:var(--fn-ink)}
+.skips{display:flex;align-items:center;gap:6px}
+.skips-l{margin-right:2px}
+@media (max-width:1180px){.hud .keys{display:none}}   /* keep the bout's name on one line */
+.skip-sec:not(.back){background:var(--fn-paper);border-color:var(--fn-paper);color:var(--fn-ink)}
+.skip-sec:not(.back):hover,.skip-sec:not(.back):focus-visible{background:var(--accent);border-color:var(--accent)}
 .segs{grid-column:1/-1;display:flex;gap:5px}
 .segs button{flex:1;min-width:0;padding:9px 0 2px;border:0;background:none;cursor:pointer;text-align:left}
 .segs em{display:block;margin-top:6px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;color:rgba(237,230,214,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s}
@@ -97,6 +102,16 @@ html.arcade .round{background:var(--fn-ink)}
 .segs button span{display:block;height:8px;background:rgba(237,230,214,.4);overflow:hidden}
 .segs button i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);will-change:transform}
 .segs button:hover span{background:rgba(237,230,214,.6)}
+/* Short screens: the pinned stage leaves room for the dock, and the big type scales with the height. */
+@media (min-width:901px) and (max-height:760px){
+  html.arcade .stage{--sw:min(calc(100vw - 16px - 2 * var(--pad) - var(--gap) - var(--txt) - 14px),calc((100svh - 330px) * 16 / 9))}
+  html.arcade .arena{padding-bottom:64px}
+  html.arcade .beat h2,html.arcade .beat .stat.long{font-size:clamp(52px,11vh,96px)}
+  html.arcade .beat .stat{font-size:clamp(76px,17vh,140px)}
+  html.arcade .beat h3{font-size:clamp(24px,4.4vh,34px);margin-top:8px}
+  html.arcade .beat p.body{margin-top:8px;font-size:16.5px;line-height:1.45}
+  html.arcade .fn-btn{margin-top:12px;padding:9px 14px}
+}
 .arena{position:relative;display:grid;grid-template-columns:var(--sw) var(--txt);gap:var(--gap);align-items:center;width:var(--cw);margin:0 auto;padding:12px 0 10px;min-height:0}
 .media{min-width:0;display:grid;justify-items:start;gap:16px}
 .screen{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:#000;outline:3px solid var(--fn-paper);box-shadow:11px 11px 0 -2px var(--fn-ink),11px 11px 0 0 var(--accent)}
@@ -139,6 +154,14 @@ html.arcade .beat [data-g].lit{color:var(--accent);box-shadow:inset 0 -2px 0 var
 .lineup figure{position:relative;margin:0;min-width:0;overflow:hidden;background:#000}
 .lineup img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
 .lineup figcaption{position:absolute;left:0;right:0;bottom:0;padding:5cqw .8cqw .9cqw;background:linear-gradient(transparent,rgba(20,18,16,.92) 62%);font-family:var(--poster);font-size:clamp(13px,2.5cqw,32px);line-height:.92;text-transform:uppercase;color:var(--fn-paper)}
+.team{display:grid;grid-template-columns:30cqw 1fr;background:#1C1A17}
+.team-p{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 5%}
+.team-l{display:grid;align-content:center;gap:2cqw;padding:0 5cqw;min-width:0;list-style:none}
+.team-l li{display:grid;grid-template-columns:21cqw 1fr;align-items:baseline;gap:2cqw;padding-top:1.8cqw;border-top:2px solid rgba(237,230,214,.25)}
+.team-l li:first-child{padding-top:0;border-top:0}
+.team-l b{font-family:var(--poster);font-weight:400;font-size:clamp(20px,5.2cqw,66px);line-height:.9;text-transform:uppercase;color:var(--fn-paper)}
+.team-l li:first-child b{color:var(--accent)}
+.team-l span{font-size:clamp(12px,1.9cqw,22px);font-weight:600;color:rgba(237,230,214,.82)}
 .moves{display:grid;grid-template-rows:1fr 1fr;gap:.45cqw;background:var(--fn-ink)}
 .mv{display:grid;grid-template-columns:22cqw 1fr;min-height:0;overflow:hidden;background:#1C1A17}
 .mv-p{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 4%}
@@ -259,6 +282,7 @@ html.plain .hud{padding:0 var(--pad);width:100%}
 html.plain .hud .who{font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:.07em;color:var(--muted)}
 html.plain .arena{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;width:100%;padding:22px var(--pad) 0}
 html.plain .screen{outline:1px solid var(--hair);box-shadow:none}
+html.plain .media{position:sticky;top:24px}
 html.arcade .shot.plain-only{display:none}
 html.plain .shot{display:none}
 html.plain .shot.plain-pick{display:block}
@@ -287,7 +311,7 @@ html.plain .fn-btn:hover{background:var(--ink)}
   html.arcade .screen{width:min(100%,calc((100svh - 400px) * 16 / 9));box-shadow:7px 7px 0 -2px var(--fn-ink),7px 7px 0 0 var(--accent)}
   .beat .stat{font-size:clamp(84px,24vw,132px)}
   .beat .stat.long,.beat h2{font-size:clamp(58px,15.5vw,96px)}
-  .hud .keys,.segs em{display:none}
+  .hud .keys,.segs em,.skips-l{display:none}
   .fd{display:none}
   .parts{margin-top:10px;padding-top:8px}
   .part{font-size:14.5px}
@@ -305,6 +329,7 @@ html.plain .fn-btn:hover{background:var(--ink)}
   .dock a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .dock a,.dock button{padding:11px 11px}
   html.plain .arena{grid-template-columns:1fr}
+  html.plain .media{position:static}
   .under .head{display:block}
   .under .sub{margin-top:12px;max-width:40ch}
 }
@@ -350,3 +375,5 @@ html.stack .beats .beat .part{opacity:1;visibility:visible;margin-top:10px}
 html.stack .fd{display:grid}
 html.stack .fd-t{margin-right:40%}
 html.stack .lineup figure{animation:none}
+html.stack .lineup figcaption{font-size:11.5px;letter-spacing:0;padding-left:.5cqw;padding-right:.3cqw}
+html.stack .shot-cap{margin:-8px 0 16px;font-size:13px;line-height:1.4;color:rgba(237,230,214,.72)}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="plain">
 
 {% include head.html %}
 
@@ -18,6 +18,7 @@
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ asset_ver }}" defer></script>
   {%- if page.url == '/' %}
   <script src="{{ '/assets/js/home.js' | relative_url }}?v={{ asset_ver }}" defer></script>
+  <script src="{{ '/assets/js/stream.js' | relative_url }}?v={{ asset_ver }}" defer></script>
   {%- endif %}
 </body>
 

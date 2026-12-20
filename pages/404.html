@@ -1,6 +1,14 @@
 ---
-layout: null
+layout: default
+title: Page not found
 permalink: /404.html
 ---
-
-{% include 404.html %}
+<div class="wrap page">
+  <header class="page-head">
+    <h1>Page not found</h1>
+    <p class="lede">That address does not lead anywhere on this site.</p>
+  </header>
+  <div class="prose">
+    <p><a href="{{ '/' | relative_url }}">Home</a> &nbsp; <a href="{{ '/projects/' | relative_url }}">Work</a> &nbsp; <a href="{{ '/blog/' | relative_url }}">Writing</a></p>
+  </div>
+</div>

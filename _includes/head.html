@@ -14,9 +14,11 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Apply the saved look (fight night or plain) and theme before paint, so nothing flashes.
-       ?mode=plain or ?mode=arcade in the URL forces a look for that visit. -->
-  <script>(function(){var d=document.documentElement,m,t;try{m=new URLSearchParams(location.search).get('mode')||localStorage.getItem('pf-mode');t=localStorage.getItem('theme')}catch(e){}if(!m&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)m='plain';d.className=(m==='plain')?'plain':'arcade';d.setAttribute('data-theme',t==='dark'?'dark':'light');})();</script>
+  <!-- Apply the look and theme before paint, so nothing flashes. The looks are "stream" (the
+       default), "arcade" (fight night) and "plain". A visitor's choice is saved as pf-mode;
+       ?mode=stream, ?mode=arcade or ?mode=plain in the URL forces a look for that visit.
+       Without JavaScript the page keeps the class written in the layout, which is "plain". -->
+  <script>(function(){var d=document.documentElement,m,t;try{m=new URLSearchParams(location.search).get('mode')||localStorage.getItem('pf-mode');t=localStorage.getItem('theme')}catch(e){}d.className=(m==='plain'||m==='arcade')?m:'stream';d.setAttribute('data-theme',t==='dark'?'dark':'light');d.setAttribute('data-input','mouse');})();</script>
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ title }}">
@@ -31,13 +33,18 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Styles (version-stamped to bust caches on each deploy) -->
   {%- assign asset_ver = site.github.build_revision | default: site.time | date: '%s' -%}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ asset_ver }}">
+  <link rel="stylesheet" href="{{ '/assets/css/stream-base.css' | relative_url }}?v={{ asset_ver }}">
   {%- if page.url == '/' %}
-  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ asset_ver }}">
+  <!-- The homepage has one stylesheet per engine. Only the active look's sheet is switched on,
+       so the two sets of class names never meet. -->
+  <link id="css-fn" rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ asset_ver }}">
+  <link id="css-st" rel="stylesheet" href="{{ '/assets/css/stream.css' | relative_url }}?v={{ asset_ver }}" media="not all">
+  <script>(function(){if(document.documentElement.className==='stream'){document.getElementById('css-st').media='all';document.getElementById('css-fn').media='not all'}})();</script>
   {%- endif %}
 
 </head>
