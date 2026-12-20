@@ -3,16 +3,16 @@ title: DCKO
 tags: [Dropfake]
 style: fill
 color: info
-description: Senior Combat Designer on DCKO at Drop Fake
+description: Senior Game Designer, Combat, on DCKO at Drop Fake
 date: 2026-01-15
 permalink: /blog/dropfake-portfolio
 ---
 
-##### Last Updated on 12/9/26
+##### Last updated December 9, 2026
 
 {% include elements/figure.html image="/assets/img/dcko-splash.webp" caption="DCKO, a DC Comics tag-team mobile fighter" %}
 
-{% include elements/glance.html rows="Role=Senior Combat Designer|Studio=Drop Fake|Engine=Unity|Dates=2024 to present|Status=Soft launch; worldwide February 25, 2027" %}
+{% include elements/glance.html rows="Role=Senior Game Designer, Combat|Studio=Drop Fake|Engine=Unity|Dates=2024 to present|Status=Soft launch; worldwide February 25, 2027" %}
 
 <p class="jump"><a href="#the-game">The game</a><a href="#character-kits">Character kits</a><a href="#systems-design">Systems design</a><a href="#technical-range">Technical range</a><a href="#ftue-and-onboarding">FTUE</a><a href="#how-i-work">How I work</a><a href="#a-note-on-ai">AI</a></p>
 

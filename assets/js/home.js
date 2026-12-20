@@ -257,7 +257,7 @@
       r.chip.textContent = sh.label;
       r.chip.hidden = sh.nochip;
       r.cap.innerHTML = sh.yt ? 'Official footage, muted; the work of the whole team. ' + watchLink(sh, 'Watch with sound on YouTube ↗')
-        : sh.watch ? sh.cap + ' ' + watchLink({ yt: sh.watch }, 'Watch a full PvP match on YouTube ↗') : sh.cap;
+        : sh.watch ? sh.cap + ' ' + watchLink({ yt: sh.watch }, 'Watch a full PvP match on YouTube\u00a0↗') : sh.cap;
     }
   }
 
@@ -288,7 +288,8 @@
         el.style.opacity = clamp(1 - (a - 0.4) / 0.1, 0, 1);
         el.style.transform = 'translate3d(0,' + (-d * 54) + 'px,0)';
       });
-      r.fills.forEach(function (f, i) { f.style.transform = 'scaleX(' + clamp(b - (i - 1), 0, 1) + ')'; });
+      // a round that holds for several scrolls fills its segment one step per scroll
+      r.fills.forEach(function (f, i) { f.style.transform = 'scaleX(' + clamp((q - r.at[i] + 1) / r.hold[i], 0, 1) + ')'; });
       shots(r, b, q, s > -vh * 0.5 && s < r.h - vh * 0.5);
       if (r.armed && !reduce && s > -vh * 0.3 && s < per * 0.5) { r.armed = false; r.announce.classList.add('go'); }
     });
@@ -328,7 +329,9 @@
     var click = e.deltaMode === 1 || (e.wheelDeltaY && Math.abs(e.wheelDeltaY) % 120 === 0);
     if (!click) padAt = now;
     var notched = click && now - padAt > 400;
-    var y = window.scrollY, r = null, exit = null, settleFor = notched ? 340 : 520;
+    // crossing from one bout to the next settles for as long as a step inside one, or the tail of a
+    // trackpad flick carries on into the second round
+    var y = window.scrollY, r = null, exit = null, settleFor = notched ? 340 : Math.abs(dy) < 50 ? 760 : 520;
     rounds.forEach(function (x) {
       var s = y - x.top, end = (x.stops - 1) * per;
       if (s > -6 && s < end + 6) r = x;
@@ -359,7 +362,9 @@
       return;
     }
     var q = (y - r.top) / per, k = clamp(Math.round(q), 0, r.stops - 1), down = dy > 0, atStop = Math.abs(q - k) < 0.04;
-    if (r !== held) {                                   // just came in
+    // (Not while a glide the engine itself started is settling: leave() and the hand-over to the
+    // bout above have already moved `held` on, and the rest of the same swipe must not undo them.)
+    if (r !== held && now >= coolUntil) {               // just came in
       held = r;
       if (flowing || !atStop) {                         // still carrying momentum, or landed between rounds: stop here
         e.preventDefault();
@@ -404,25 +409,37 @@
   function onKey(e) {
     if (mode !== 'arcade' || e.altKey || e.ctrlKey || e.metaKey) return;
     var k = e.key, arrow = k === 'ArrowRight' || k === 'ArrowLeft', space = k === ' ' || k === 'Spacebar';
-    if ((k === 'ArrowDown' || k === 'ArrowUp') && !e.shiftKey) {       // up and down move between sections while a bout is on stage
-      var here = null, yy = window.scrollY;
-      rounds.forEach(function (x) { var s = yy - x.top; if (s > -6 && s < (x.stops - 1) * per + 6) here = x; });
+    // Up and down step one round while a bout is on stage, like the wheel; elsewhere they scroll
+    // the page. Whole sections are skipped with the buttons in the bout's header.
+    var vert = (k === 'ArrowDown' || k === 'ArrowUp') && !e.shiftKey;
+    if (vert) {
+      var here = null, leaving = null, yy = window.scrollY;
+      rounds.forEach(function (x) {
+        var s = yy - x.top, end = (x.stops - 1) * per;
+        if (s > -6 && s < end + 6) here = x;
+        else if (s >= end + 6 && s < x.h - 6) leaving = x;            // past its last round, stage on its way out
+      });
+      if (leaving && !here) {                                         // finish leaving, or go back to its last round
+        e.preventDefault();
+        if (k === 'ArrowDown') window.scrollTo({ top: Math.round(leaving.top + leaving.h), behavior: GLIDE });
+        else goStop(leaving, leaving.stops - 1);
+        return;
+      }
       if (!here) return;
-      e.preventDefault();
-      skipFrom(here, k === 'ArrowDown');
-      return;
     }
     if (space && e.target.closest && e.target.closest('a,button,input,textarea,select,[contenteditable]')) return;
     if (e.shiftKey && !space) return;
-    var step = (k === 'ArrowRight' || k === 'PageDown' || (space && !e.shiftKey)) ? 1
-             : (k === 'ArrowLeft' || k === 'PageUp' || (space && e.shiftKey)) ? -1 : 0;
+    var step = (k === 'ArrowRight' || k === 'PageDown' || (vert && k === 'ArrowDown') || (space && !e.shiftKey)) ? 1
+             : (k === 'ArrowLeft' || k === 'PageUp' || (vert && k === 'ArrowUp') || (space && e.shiftKey)) ? -1 : 0;
     if (!step) return;
     var y = window.scrollY, done = false;
     rounds.forEach(function (r) {
       var s = y - r.top;
       if (done || s < -vh * 0.4 || s > (r.stops - 1) * per + vh * 0.2) return;
       var i = Math.round(clamp(s / per, 0, r.stops - 1)) + step;
+      var above = rounds[rounds.indexOf(r) - 1];
       if (i >= 0 && i < r.stops) goStop(r, i);
+      else if (i < 0 && above && Math.abs(above.top + above.h - r.top) < 8) goStop(above, above.stops - 1);   // back to the last round of the bout above
       else window.scrollTo({ top: i < 0 ? Math.max(0, r.top - vh) : r.top + r.h, behavior: GLIDE });
       done = true;
     });

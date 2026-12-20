@@ -115,7 +115,8 @@ main:focus,main:focus-visible{outline:none}   /* focused by the skip link only; 
 .look-l{color:var(--muted);font-weight:500}
 html.arcade .look-l{color:rgba(237,230,214,.6)}
 .rail nav .swap{margin-left:-8px}
-@media(max-width:760px){body.home .rail .look-l,body.home .rail .swap,body.home .rail .swap-look{display:none}}   /* the dock has all three looks there */
+/* the label and its two buttons wrap as one piece */
+.look-g{display:inline-flex;align-items:center;gap:clamp(12px,2.2vw,26px);white-space:nowrap}
 .nav-theme{background:none;border:0;padding:4px;margin:0;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;line-height:0}
 .nav-theme:hover{color:var(--ink)}
 .nav-theme svg{width:18px;height:18px;display:block}
@@ -306,7 +307,7 @@ body.home .foot{margin-top:0}
 .foot .links{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:18px;font-weight:700;font-size:18px}
 .foot .links a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .foot .links a:hover{color:var(--accent)}
-.foot small{display:block;margin-top:30px;font-size:13px;color:var(--muted);max-width:86ch}
+.foot small{display:block;margin-top:30px;font-size:14px;color:var(--muted);max-width:70ch}
 html.plain .foot-in{border-top:1px solid var(--hair)}
 html.plain .foot .label{display:none}
 html.plain .foot h2{font-family:var(--serif);font-size:36px;text-transform:none;line-height:1.1}

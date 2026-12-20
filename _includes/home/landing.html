@@ -23,7 +23,7 @@
       <div class="cols">
         <p class="fn-intro">I design game systems, with a specialty in combat. I cover the whole feature: combat, progression, economy and onboarding on the design side, and scripting, tools and data on the technical side. I started as a software engineer at Meta and Boeing, then moved into design on Mortal Kombat and DC fighters.</p>
         <table class="tape">
-          <caption class="label">Tale of the tape</caption>
+          <caption class="label w-fn">Tale of the tape</caption>
           <tr><td>5+</td><th scope="row">years in game design</th></tr>
           <tr><td>3</td><th scope="row">years shipping real-time PvP fighters</th></tr>
           <tr><td>1M+</td><th scope="row">players across DCKO and Mortal Kombat: Onslaught</th></tr>
@@ -44,7 +44,7 @@
         </a>
       </div>
       <ol class="fightcard">
-        <li><a href="#undercard"><span class="label">Undercard</span><span class="t">Windwalker and five more</span><span class="r">Designer and programmer</span><span class="y">2020–2023</span></a></li>
+        <li><a href="#undercard"><span class="label"><span class="w-fn">Undercard</span><span class="w-pl">More games</span></span><span class="t">Windwalker and five more</span><span class="r">Designer and programmer</span><span class="y">2020–2023</span></a></li>
       </ol>
     </div>
   </section>
@@ -54,7 +54,7 @@
     <div class="stage">
       <div class="hud">
         <div class="who"><span>Main event</span>DCKO</div>
-        <div class="right"><span class="keys" aria-hidden="true">← → round</span><span class="count" aria-hidden="true"></span><span class="skips"><span class="skips-l" aria-hidden="true">Skip to</span><button class="skip-sec back" type="button" data-skip="back" aria-label="Skip back to the top of the page" aria-keyshortcuts="ArrowUp" title="Up arrow key">↑ Top</button><button class="skip-sec" type="button" data-skip="next" aria-label="Skip ahead to the co-main event, Mortal Kombat: Onslaught" aria-keyshortcuts="ArrowDown" title="Down arrow key">Co-main ↓</button></span></div>
+        <div class="right"><span class="count" aria-hidden="true"></span><span class="skips"><span class="skips-l" aria-hidden="true">Skip to</span><button class="skip-sec back" type="button" data-skip="back" aria-label="Skip back to the top of the page">↑ Top</button><button class="skip-sec" type="button" data-skip="next" aria-label="Skip ahead to Mortal Kombat: Onslaught">MK: Onslaught ↓</button></span></div>
         <div class="segs"></div>
       </div>
       <div class="arena">
@@ -103,14 +103,14 @@
             <h3>The rules every character plays by</h3>
             <p class="body">I own the combat model: <span data-g="0">tag and assist rules</span>, <span data-g="1">the meter economy</span>, and <span data-g="2">the frame-data standards each kit is built to</span>.</p>
             <div class="parts">
-              <p class="part" data-g="0"><b>One call:</b> assists are automatic, so the trigger condition is the whole design.</p>
-              <p class="part" data-g="1"><b>One call:</b> an energy-gain pass across every attack type overshot and hit attackers harder than defenders. I caught it auditing the totals and made the remaining calls row by row.</p>
+              <p class="part" data-g="0"><b>One decision:</b> assists are automatic, so the trigger condition is the whole design.</p>
+              <p class="part" data-g="1"><b>One decision:</b> an energy-gain pass across every attack type overshot and hit attackers harder than defenders. I caught it auditing the totals and made the remaining decisions row by row.</p>
               <div class="part" data-g="2">
-                <p><b>One call:</b> a blocked light ender is punishable by a light, but not a medium.</p>
+                <p><b>One decision:</b> a blocked light ender is punishable by a light, but not a medium.</p>
                 <div class="fd" role="img" aria-label="Schematic timeline on block. The attacker's recovery outlasts the defender's blockstun. A light attack started after blockstun lands before recovery ends, so it punishes. A medium lands after recovery ends, so it does not.">
                   <span class="fd-k">Attacker</span><span class="fd-t"><i class="rec" style="width:100%">recovery</i></span>
-                  <span class="fd-k">Light</span><span class="fd-t"><i class="stun" style="width:44%">blockstun</i><i class="hit" style="width:34%">startup</i><em class="ok">punishes</em></span>
-                  <span class="fd-k">Medium</span><span class="fd-t"><i class="stun" style="width:44%">blockstun</i><i class="miss" style="width:72%">startup</i><em class="no">too slow</em></span>
+                  <span class="fd-k">Light<small class="ok">punishes</small></span><span class="fd-t"><i class="stun" style="width:44%">blockstun</i><i class="hit" style="width:34%">startup</i></span>
+                  <span class="fd-k">Medium<small class="no">too slow</small></span><span class="fd-t"><i class="stun" style="width:44%">blockstun</i><i class="miss" style="width:72%">startup</i></span>
                   <span class="fd-n">Schematic of the rule, not to scale.</span>
                 </div>
               </div>
@@ -146,7 +146,7 @@
     <div class="stage">
       <div class="hud">
         <div class="who"><span>Co-main event</span>Mortal Kombat: Onslaught</div>
-        <div class="right"><span class="keys" aria-hidden="true">← → round</span><span class="count" aria-hidden="true"></span><span class="skips"><span class="skips-l" aria-hidden="true">Skip to</span><button class="skip-sec back" type="button" data-skip="back" aria-label="Skip back to the main event, DCKO" aria-keyshortcuts="ArrowUp" title="Up arrow key">↑ Main event</button><button class="skip-sec" type="button" data-skip="next" aria-label="Skip ahead to the undercard" aria-keyshortcuts="ArrowDown" title="Down arrow key">Undercard ↓</button></span></div>
+        <div class="right"><span class="count" aria-hidden="true"></span><span class="skips"><span class="skips-l" aria-hidden="true">Skip to</span><button class="skip-sec back" type="button" data-skip="back" aria-label="Skip back to DCKO">↑ DCKO</button><button class="skip-sec" type="button" data-skip="next" aria-label="Skip ahead to more games">More games ↓</button></span></div>
         <div class="segs"></div>
       </div>
       <div class="arena">
@@ -239,7 +239,7 @@
   <section class="under" id="undercard" data-sec="undercard">
     <div class="wrap">
       <div class="head">
-        <h2>Undercard</h2>
+        <h2><span class="w-fn">Undercard</span><span class="w-pl">More games</span></h2>
         <p class="sub">Games I designed and programmed myself or with a small team.</p>
       </div>
       {%- assign under = site.projects | where_exp: "p", "p.category != 'pro'" | sort: 'order' -%}
@@ -269,9 +269,10 @@
   </section>
 
 <nav class="dock" aria-label="Jump to section">
-  <a href="#dcko" data-to="dcko"><b>1</b><span>Main event</span></a>
-  <a href="#mko" data-to="mko"><b>2</b><span>Co-main</span></a>
-  <a href="#undercard" data-to="undercard"><b>+6</b><span>Undercard</span></a>
+  <a href="#dcko" data-to="dcko">DCKO</a>
+  <a href="#mko" data-to="mko" aria-label="Mortal Kombat: Onslaught">MK<span class="x">: Onslaught</span></a>
+  <a href="#undercard" data-to="undercard" aria-label="More games">More<span class="x">&nbsp;games</span></a>
+  <a class="res" href="{{ site.resume_url | relative_url }}" target="_blank" rel="noopener noreferrer">Résumé</a>
   <div class="themes" role="group" aria-labelledby="dock-theme-l">
     <span class="theme-l" id="dock-theme-l">Theme</span>
     <div class="mode">

@@ -5,16 +5,19 @@ html.stream{scroll-padding:calc(var(--nav) + 24px) 0 96px;scrollbar-gutter:stabl
 body.sheet-open{overflow:hidden}
 .st-home img,.st-home video{display:block;max-width:100%}
 .st-home a{text-underline-offset:3px}
-.st-home button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+/* :where() keeps this reset below the button classes (.btn, .icon, .opt), so they keep their look */
+:where(.st-home) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .st-home h1,.st-home h2,.st-home h3{text-wrap:balance}
 .st-home ol,.st-home ul{list-style:none}
 .st-home [hidden]{display:none !important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 svg.i{width:1em;height:1em;flex:none;fill:currentColor}
 /* stand-alone text links are underlined and get a 24px-tall target */
-.contact a,.group-h a,.how a,.m-cap a,.yc .row>a:not(.btn),.pl-text .links a{display:inline-block;padding:3px 0;text-decoration:underline}
+.contact a,.group-h a,.how a,.m-cap a,.yc .row>a:not(.btn),.pl-more .links a{display:inline-block;padding:3px 0;text-decoration:underline}
 /* cards carry the focus ring on their artwork, not on the whole link */
-dialog:focus,.pl-body:focus,.pl-tabs:focus{outline:none !important}
+dialog:focus,.pl-body:focus,.pl-tabs:focus,.pl-sec:focus{outline:none !important}
+/* the section tabs fill their bar, so the ring is drawn inside them where it cannot be clipped */
+html.stream .pl-tabs a{outline-offset:-3px !important;border-radius:10px}
 html.stream .card:focus-visible,html.stream[data-input="keys"] .card:focus,html.stream[data-input="pad"] .card:focus{outline:none}
 html.stream .card:focus-visible .art,html.stream[data-input="keys"] .card:focus .art,html.stream[data-input="pad"] .card:focus .art{outline:3px solid #fff;outline-offset:4px;transform:scale(1.03)}
 main:has(.st-home){flex:1 0 auto}
@@ -26,9 +29,9 @@ main:has(.st-home){flex:1 0 auto}
   mask-image:linear-gradient(to right,transparent 14%,#000 58%),linear-gradient(to bottom,#000 52%,transparent 96%);mask-composite:intersect}
 .backdrop video,.backdrop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s var(--ease)}
 .backdrop .show{opacity:1}
-.backdrop::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(7,7,8,.9) 0,rgba(7,7,8,.35) 16%,rgba(7,7,8,.1) 34%)}
+.backdrop::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(7,7,8,.9) 0,rgba(7,7,8,.9) 60px,rgba(7,7,8,.35) calc(60px + 12%),rgba(7,7,8,.1) calc(60px + 30%))}
 /* the scrim sits above the footage and below the words, so the intro never runs over a bright frame */
-.hero::before{content:"";position:absolute;inset:0 auto 0 0;width:64vw;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(7,7,8,.94) 46%,rgba(7,7,8,0) 100%)}
+.hero::before{content:"";position:absolute;inset:0 auto 0 0;width:max(64vw,760px);z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(7,7,8,.94) 46%,rgba(7,7,8,0) 100%)}
 .hero-in{position:relative;z-index:2;padding:0 var(--stpad);max-width:calc(var(--stpad) * 2 + 580px)}
 .hero h1{font-size:clamp(46px,5.4vw,84px);font-weight:560;line-height:1;letter-spacing:-.028em}
 .hero .role{margin-top:14px;font-size:clamp(19px,1.55vw,23px);font-weight:500;line-height:1.3}
@@ -57,15 +60,16 @@ html[data-input="touch"] .under .hint{display:none}
 .card .art{display:block;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--s2);transition:transform .28s var(--spring),outline-color .18s;outline:2px solid transparent;outline-offset:4px}
 .card .art img,.card .art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card:hover .art{outline-color:rgba(255,255,255,.45)}
-.card.on .art{outline-color:#fff}
+.card.on .art{outline-color:rgba(255,255,255,.45)}
 .card .t{display:block;margin-top:12px;font-weight:600;font-size:17px;line-height:1.25}
 .card .m{display:block;margin-top:3px;font-size:14.5px;line-height:1.4;color:var(--ink2)}
 .th-strip{position:absolute;inset:0;display:flex;gap:2px;background:#000}
-.card .art .th-strip img,.eplist .th .th-strip img{position:static;flex:1 1 0;min-width:0;width:auto;height:100%;object-fit:cover;object-position:50% 0}
-.group-h{display:flex;align-items:baseline;gap:14px;padding:0 var(--stpad);margin-top:clamp(18px,3vh,30px)}
-.group-h h3{font-size:19px;font-weight:600}
-.group-h a{font-size:15px;color:var(--ink2)}
-/* DCKO leads: one large episode beside a list of three */
+.card .art .th-strip img{position:static;flex:1 1 0;min-width:0;width:auto;height:100%;object-fit:cover;object-position:50% 0}
+.group-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;padding:0 var(--stpad);margin-top:clamp(22px,3.6vh,38px)}
+.group-h h3{font-size:20px;font-weight:600}
+.group-h p{font-size:15.5px;color:var(--ink2)}
+.group-h a{font-size:15.5px;margin-left:auto;white-space:nowrap}
+/* DCKO leads: one large breakdown beside a list of three */
 .feature{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding:14px var(--stpad) 0;align-items:start}
 .feature .big{grid-column:span 6}
 .feature .big .art{border-radius:18px}
@@ -77,19 +81,19 @@ html[data-input="touch"] .under .hint{display:none}
 .card.rowc .txt{grid-column:span 4}
 .card.rowc .t{margin-top:0}
 @media (min-width:901px){
-  .strip.four{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+  .strip.three{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
 }
 @media (min-width:1180px){
-  .strip.six{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}
+  .strip.five{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}
 }
-.strip.six{--cw:clamp(190px,16.5vw,250px)}
+.strip.five{--cw:clamp(190px,16.5vw,250px)}
 
-/* ---------- your call: the one contained moment on the page ---------- */
+/* ---------- you decide: the one contained moment on the page ---------- */
 .yc-home{margin:0 var(--stpad);padding:clamp(26px,4.2vw,60px);border-radius:32px;background:var(--s1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(24px,4vw,64px);align-items:center}
 .yc-home .name{font-size:16.5px;font-weight:600;color:var(--ink2)}
 .yc-home h2{margin-top:12px;font-size:clamp(28px,2.9vw,44px);font-weight:560;line-height:1.1;letter-spacing:-.02em}
 .yc-home .ctx{margin-top:16px;color:var(--ink2);max-width:30em}
-.yc-home .how{margin-top:20px;font-size:15.5px;color:var(--ink3)}
+.yc-home .how{margin-top:20px;font-size:16px;color:var(--ink3)}
 .yc-home .how a{color:var(--ink2)}
 .opts{display:grid;gap:10px}
 .opt{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;width:100%;min-height:66px;text-align:left;padding:14px 20px;border-radius:18px;background:var(--s2);font-size:clamp(16.5px,1.25vw,18.5px);font-weight:500;line-height:1.35;transition:background .18s,transform .18s var(--spring)}
@@ -99,6 +103,7 @@ button.opt:active{transform:scale(.985)}
 .opt .marks{display:flex;gap:6px}
 .opt .is{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
 .opt.shipped{background:#34343A}
+.opt.shipped .k{color:var(--ink2)}
 .opt.shipped .is.ship{background:#fff;color:#000}
 .opt.other{color:var(--ink2)}
 
@@ -109,21 +114,22 @@ button.opt:active{transform:scale(.985)}
 .duo dl>div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:var(--g);padding:16px 0;border-top:1px solid var(--rule)}
 .duo dl>div:first-child{border-top:0;padding-top:4px}
 .duo dt{grid-column:span 3;font-weight:600;font-size:18px;line-height:1.3}
-.duo dd{grid-column:span 6;color:var(--ink2);font-size:16.5px;line-height:1.5;max-width:38em}
+.duo dd{grid-column:span 6;color:var(--ink2);font-size:16.5px;line-height:1.5;max-width:35em}
 
 /* ---------- timeline ---------- */
 .tl{margin:18px var(--stpad) 0;position:relative}
 .tl .axis,.tl .lane{display:grid;grid-template-columns:132px minmax(0,1fr)}
 .tl .yrs{position:relative;height:28px}
 .tl .yrs span{position:absolute;top:0;font-size:13.5px;color:var(--ink3);transform:translateX(-50%)}
-.tl .lane{align-items:center;height:60px}
+.tl .lane{align-items:center;height:70px}
 .tl .lane>b{font-weight:500;font-size:15px;color:var(--ink2)}
 .tl .track{position:relative;height:100%}
-.bar{position:absolute;top:7px;bottom:7px;border-radius:12px;background:var(--s2);padding:0 12px;display:flex;align-items:center;gap:10px;overflow:hidden;white-space:nowrap;text-decoration:none;font-size:15px;font-weight:600;container-type:inline-size}
-.bar small{font-size:14px;font-weight:400;color:var(--ink2)}
-@container (max-width:250px){.bar small{display:none}}
+.bar{position:absolute;top:6px;bottom:6px;border-radius:12px;background:var(--s2);padding:0 13px;display:flex;flex-direction:column;justify-content:center;gap:1px;overflow:hidden;white-space:nowrap;text-decoration:none;font-size:15.5px;font-weight:600;line-height:1.25}
+.bar span,.bar small{overflow:hidden;text-overflow:ellipsis}
+.bar small{font-size:13.5px;font-weight:400;color:var(--ink2)}
 a.bar:hover{background:var(--s3)}
-.bar.open{background:linear-gradient(to right,transparent,var(--s2) 26%)}
+/* not a link, and it began before the chart does: one step quieter, fading in from the left */
+.bar.open{background:linear-gradient(to right,transparent,var(--s1) 30%)}
 .nowline{position:absolute;top:22px;bottom:0;width:2px;background:rgba(255,255,255,.75);border-radius:2px;pointer-events:none}
 .nowline span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:13.5px;font-weight:600}
 .tl-list{display:none}
@@ -131,72 +137,72 @@ a.bar:hover{background:var(--s3)}
 /* ---------- controller legend ---------- */
 .legend{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;display:none;gap:20px;align-items:center;height:44px;padding:0 20px;border-radius:999px;font-size:14.5px;white-space:nowrap}
 html[data-input="keys"] .legend,html[data-input="pad"] .legend{display:flex}
+.legend{transition:opacity .4s,visibility .4s}
+.legend.gone{opacity:0;visibility:hidden}   /* shown for a few seconds, then out of the way of the text */
 .legend span{display:flex;align-items:center;gap:7px}
 .legend kbd{font:600 12.5px/1 var(--font);min-width:24px;height:24px;display:grid;place-items:center;padding:0 6px;border-radius:7px;background:rgba(255,255,255,.18)}
 .legend kbd.rnd{border-radius:50%;padding:0}
 .legend .in-sheet,.legend .in-player{display:none}
 body.sheet-open .legend .in-sheet{display:flex}
 dialog.full .legend .in-player{display:flex}
+dialog.full .legend .browse{display:none}
 dialog.full .legend{bottom:86px}
 html[data-input="keys"] .legend .p,html[data-input="pad"] .legend .k{display:none !important}
 
 /* ---------- sheets ---------- */
-dialog{padding:0;border:0;background:var(--s1);color:var(--ink);border-radius:30px;width:min(1040px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:max(16px,5dvh) auto auto;overflow:auto;overscroll-behavior:contain;scroll-padding:70px 0 70px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+dialog{padding:0;border:0;background:var(--s1);color:var(--ink);border-radius:30px;width:min(1040px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - max(16px,5dvh) - 16px);margin:max(16px,5dvh) auto auto;overflow:auto;overscroll-behavior:contain;scroll-padding:70px 0 84px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
 dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog.full{width:100vw;height:100vh;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--bg);box-shadow:none}
 dialog[open]{animation:rise .34s var(--spring)}
 @keyframes rise{from{opacity:0;transform:translateY(20px) scale(.985)}}
 .close{position:absolute;right:18px;top:18px;z-index:2}
 
-/* title page */
-.ts-art{position:relative;aspect-ratio:21/9;max-height:44dvh;width:100%;overflow:hidden}
-.ts-art img{width:100%;height:100%;object-fit:cover}
-.ts-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--s1))}
-.ts-body{position:relative;margin-top:-76px;padding:0 clamp(22px,4vw,52px) clamp(26px,4vw,48px)}
-/* key art that carries the game's own logo is the title: nothing is set on top of it */
-.ts.logo .ts-art::after{background:linear-gradient(transparent 82%,var(--s1))}
-.ts.logo .ts-body{margin-top:0;padding-top:20px}
-.ts-body h2{font-size:clamp(34px,4.4vw,58px);font-weight:560;line-height:1.02;letter-spacing:-.025em}
-.ts-body .meta{margin-top:12px;font-size:15.5px;color:var(--ink2)}
-.ts.logo .ts-body .meta{margin-top:0}
-.ts-body .syn{margin-top:12px;font-size:18.5px;line-height:1.45;max-width:38em}
-.ts-body .note{margin-top:8px;font-size:14.5px;color:var(--ink3)}
-.ts-body .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.ts-body h3{margin-top:clamp(28px,4vw,44px);font-size:20px;font-weight:600}
-.ts-body .lead{margin-top:6px;color:var(--ink2);font-size:15.5px;max-width:44em}
-.cast{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:14px}
-.cast img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 6%;border-radius:12px}
-.cast figcaption{margin-top:7px;font-size:13.5px;font-weight:500;line-height:1.2;color:var(--ink2);overflow-wrap:anywhere}
-.eplist{margin:10px -10px 0}
-.eplist a{display:grid;grid-template-columns:22px 168px minmax(0,1fr);gap:18px;align-items:center;padding:10px;border-radius:18px;text-decoration:none;transition:background .15s}
-.eplist a:hover{background:var(--s2)}
-.eplist .n{font-size:16px;color:var(--ink3);font-variant-numeric:tabular-nums}
-.eplist .th{display:block;position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--s2)}
-.eplist .th img,.eplist .th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.eplist b{display:block;font-size:17.5px;font-weight:600;line-height:1.25}
-.eplist i{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;margin-top:3px;font-size:15px;color:var(--ink2);line-height:1.4}
-.eplist.posts a{grid-template-columns:22px minmax(0,1fr) auto}
-.eplist .when{font-size:14.5px;color:var(--ink3);white-space:nowrap}
-
-/* ---------- episode player: the layout follows the material, one transport bar at the bottom ---------- */
+/* ---------- game page: one scrolling page per game, a section per breakdown, the section bar at the bottom ---------- */
 .pl{--pp:max(clamp(18px,3vw,48px),calc((100vw - 1640px) / 2));display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh}
 .pl-top{display:flex;align-items:center;gap:16px;padding:12px var(--pp)}
-.pl-top p{font-size:16px;font-weight:600}
-.pl-top p span{font-weight:400;color:var(--ink2);margin-left:10px}
-.pl-body{overflow:auto;overscroll-behavior:contain;padding:clamp(6px,2vh,24px) var(--pp) clamp(14px,3vh,30px);display:grid;align-items:center}
-.pl-main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:clamp(24px,3.6vw,68px);align-items:center;min-width:0}
-.pl-text .kick{font-size:15.5px;color:var(--ink2);margin-bottom:10px}
-.pl-text h2{font-size:clamp(28px,2.7vw,42px);font-weight:560;letter-spacing:-.022em;line-height:1.06}
-.pl-text .body{margin-top:14px;font-size:18px;line-height:1.5;max-width:36em}
-.pl-text .note{margin-top:10px;font-size:14.5px;color:var(--ink3)}
+.pl-top p{flex:1;min-width:0;font-size:16.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-top p span{font-weight:400;color:var(--ink2);margin-left:12px}
+.pl-top p b{font-weight:inherit}
+.pl-top p i{display:none;font-style:normal}
+.pl-body{position:relative;overflow:auto;overscroll-behavior:contain;padding:0 var(--pp)}
+/* each section fills the screen it is read on, so one idea is in view at a time */
+.pl-sec{min-height:calc(100dvh - 132px);display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:clamp(22px,4.5vh,52px) 0}
+.pl-sec+.pl-sec{border-top:1px solid var(--rule)}
+/* media on the left; the heading and what follows it are separate cells so that on a phone the
+   heading can come first, then the media, then the detail */
+.pl-main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);grid-template-areas:"m h" "m x";column-gap:clamp(24px,3.6vw,68px);min-width:0}
+.pl-main.lone{grid-template-areas:"m h"}
+.pl-media{grid-area:m;align-self:center;min-width:0}
+.pl-head{grid-area:h;align-self:end;min-width:0}
+.pl-main.lone .pl-head{align-self:center}
+.pl-more{grid-area:x;align-self:start;min-width:0}
+.pl-head .kick{font-size:15.5px;color:var(--ink2);margin-bottom:10px}
+.pl-head h2,.pl-solo h2{font-size:clamp(28px,2.7vw,42px);font-weight:560;letter-spacing:-.022em;line-height:1.06}
+.pl-head .body,.pl-solo .body{margin-top:14px;font-size:18px;line-height:1.5;max-width:36em}
+.pl-more .note{margin-top:10px;font-size:14.5px;color:var(--ink3)}
+.pl-more .cta{margin-top:22px}
 .spec{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:9px 22px;font-size:16px}
 .spec dt{color:var(--ink3)}
 .pts{margin-top:18px}
 .pts li{padding:13px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.45}
-.pl-text .links{margin-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:15.5px;color:var(--ink2)}
+.pl-more .links{margin-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:15.5px;color:var(--ink2)}
+/* a section with no media beside it: characters, dev diaries */
+.pl-solo{width:100%;max-width:1400px;margin:0 auto}
+.pl-solo.narrow{max-width:760px}
+.cast{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:24px}
+.cast img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 6%;border-radius:12px}
+.cast figcaption{margin-top:8px;font-size:14.5px;font-weight:500;line-height:1.2;color:var(--ink2);overflow-wrap:anywhere}
+.postlist{margin:18px -12px 0}
+.postlist li+li{border-top:1px solid var(--rule)}
+.postlist a{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:15px 12px;border-radius:14px;text-decoration:none;transition:background .15s}
+.postlist a:hover{background:var(--s2)}
+.postlist b{font-size:17.5px;font-weight:600;line-height:1.3}
+.postlist .when{font-size:14.5px;color:var(--ink3);white-space:nowrap}
 
 /* media sized by the height that is free, so nothing is small in an empty screen */
-.m-frame{position:relative;aspect-ratio:var(--ar,1.7778);width:min(100%,calc((100dvh - 262px) * var(--ar,1.7778)));margin:0 auto;border-radius:18px;overflow:hidden;background:#000}
+/* the width is set on the wrapper, so the caption under the media is exactly as wide as it */
+.mw{width:min(100%,calc((100dvh - 262px) * var(--ar,1.7778)));margin:0 auto}
+.m-frame{position:relative;aspect-ratio:var(--ar,1.7778);width:100%;border-radius:18px;overflow:hidden;background:#000}
 .m-frame img,.m-frame video,.m-frame iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .m-frame .play{position:absolute;inset:0;width:100%;display:grid;place-items:center;background:rgba(0,0,0,.18)}
 .m-frame .play span{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;font-size:30px;color:#fff;transition:transform .2s var(--spring)}
@@ -209,7 +215,7 @@ dialog[open]{animation:rise .34s var(--spring)}
 .m-kits img{width:100%;aspect-ratio:1;object-fit:cover}
 .m-kits figcaption{font-size:15px;font-weight:600;margin-top:4px;line-height:1.2}
 
-/* the combat model: all six clips together, each column under the rule it follows */
+/* combat rules: all six clips together, each column under the rule it follows */
 .pl-main.wall{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr)}
 .wall{--h:calc((100dvh - 300px) / 2)}
 .wall-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px var(--g);width:min(100%,calc(var(--h) * 5.34 + 2 * var(--g)));margin:0 auto}
@@ -221,22 +227,17 @@ dialog[open]{animation:rise .34s var(--spring)}
 .rule{padding:13px 0;border-top:1px solid var(--rule)}
 .rule h3{font-size:15.5px;font-weight:500;color:var(--ink2)}
 .rule p{margin-top:3px;font-size:16.5px;line-height:1.45}
-.pl-text .rules{margin-top:16px}
+.pl-more .rules{margin-top:16px}
 
 /* the team rework: portrait beside the argument, read top to bottom */
-.pl-main.case{grid-template-columns:minmax(190px,.3fr) minmax(0,1fr);align-items:start}
-.pl-main.case>img{width:100%;aspect-ratio:57/118;max-height:calc(100dvh - 206px);object-fit:cover;object-position:50% 0;border-radius:18px}
+.pl-main.case{grid-template-columns:minmax(190px,.3fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+.pl-main.case .pl-media,.pl-main.case .pl-head{align-self:start}
+.pl-main.case .pl-media img{width:100%;aspect-ratio:57/118;max-height:calc(100dvh - 240px);object-fit:cover;object-position:50% 0;border-radius:18px}
 .case-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px);margin-top:clamp(22px,4.4vh,44px);padding-top:clamp(20px,3.4vh,34px);border-top:1px solid var(--rule)}
 .step h3{font-size:19px;font-weight:600}
 .step p{margin-top:8px;font-size:16.5px;line-height:1.45;color:var(--ink2)}
 .step p:first-of-type{color:var(--ink)}
-
-/* a wide capture: footage across the top, words under it */
-.pl-main.wide{display:block;width:min(100%,max(560px,calc((100dvh - 548px) * var(--ar))));margin:0 auto}
-.pl-main.wide .m-frame{width:100%}
-.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(16px,3vh,26px);align-items:start}
-.below .pts{margin-top:0}
-.below .pts li:first-child{border-top:0;padding-top:4px}
+@media (min-width:901px) and (max-width:1180px){.case-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .pl-bar{display:flex;align-items:center;gap:16px;padding:0 var(--pp);border-top:1px solid var(--rule);background:var(--bg)}
 .pl-tabs{display:flex;gap:6px;margin:0 auto 0 -12px;min-width:0;overflow-x:auto;scrollbar-width:none}
@@ -249,14 +250,14 @@ dialog[open]{animation:rise .34s var(--spring)}
 .pl-nav .btn{min-width:clamp(190px,22vw,330px);padding:0 18px}
 .pl-nav .icon{width:48px;height:48px}
 
-.fd{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:12px;font-size:12.5px;font-weight:500;align-items:center;color:var(--ink2)}
+.fd{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:12px;font-size:13.5px;font-weight:500;align-items:center;color:var(--ink2)}
 .fd .tk{display:flex;height:24px;align-items:stretch;gap:2px}
 .fd i{font-style:normal;display:flex;align-items:center;padding:0 8px;overflow:hidden;white-space:nowrap;border-radius:6px;color:var(--ink)}
 .fd .rec{background:#3A3A40}.fd .stun{background:#56565E}.fd .hit{background:var(--acc,#fff);color:#000}.fd .miss{background:transparent;box-shadow:inset 0 0 0 1.5px #6B6B74}
 .fd em{font-style:normal;padding-left:8px;display:flex;align-items:center;color:var(--ink);white-space:nowrap}
 .fd .n{grid-column:1/-1;font-weight:400;color:var(--ink3);font-size:13.5px}
 
-/* your call sheet: fixed height and top-anchored, so answering never moves the question */
+/* you decide: fixed height and top-anchored, so answering never moves the question */
 .yc{max-width:820px;margin:0 auto;min-height:min(700px,calc(95dvh - 32px));padding:clamp(22px,3.4vw,40px) clamp(20px,4vw,52px) clamp(28px,4vw,48px)}
 .yc .where{font-size:15.5px;color:var(--ink2);font-weight:500;padding-right:56px}
 .yc h2{margin-top:clamp(14px,2.4vh,24px);font-size:clamp(28px,3.4vw,44px);font-weight:560;line-height:1.1;letter-spacing:-.02em;padding-right:40px}
@@ -271,20 +272,17 @@ dialog[open]{animation:rise .34s var(--spring)}
 .yc .all li:first-child{border-top:0}
 .yc .all h3{font-size:20px;font-weight:600;line-height:1.3}
 .yc .all .you{font-size:14.5px;color:var(--ink3)}
-.yc .all p{margin-top:8px;font-size:17px}
+.yc .all p{margin-top:8px;font-size:17px;max-width:38em}
 
 @media (max-height:800px) and (min-width:901px){
-  .pl-main.wide{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);width:100%;align-items:center}
-  .pl-main.wide .below{display:block;margin-top:0}
-  .pl-main.wide .below .pts{margin-top:18px}
   .pl-main.wall{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,2.6vw,40px)}
   .wall-grid h3{min-height:0}
   .wall-grid figcaption{min-height:0}
-  .pl-text h2{font-size:clamp(24px,2.2vw,30px)}
-  .pl-text .body{font-size:16.5px;margin-top:10px}
+  .pl-head h2{font-size:clamp(24px,2.2vw,30px)}
+  .pl-head .body{font-size:16.5px;margin-top:10px}
   .rule{padding:8px 0}
-  .rule p{font-size:15.5px}
-  .pl-text .rules{margin-top:10px}
+  .rule p{font-size:16px}
+  .pl-more .rules{margin-top:10px}
   .fd{margin-top:8px;gap:4px 12px}
   .fd .tk{height:20px}
 }
@@ -299,29 +297,36 @@ dialog[open]{animation:rise .34s var(--spring)}
   .sec-h .sub{flex-basis:100%}
   .strip{--cw:66vw;scroll-snap-type:x proximity}
   .strip.picks{--cw:62vw}
-  .strip.six{--cw:52vw}
+  .strip.five{--cw:52vw}
   .strip>*{scroll-snap-align:start}
   .feature,.duo,.duo dl>div{display:block}
   .feature .list{margin-top:var(--g)}
   .duo dl{margin-top:10px}
   .duo dd{margin-top:4px}
-  .yc-home,.pl-main,.pl-main.wall,.pl-main.case,.case-steps,.below{grid-template-columns:minmax(0,1fr)}
+  .yc-home,.case-steps{grid-template-columns:minmax(0,1fr)}
   .yc-home{border-radius:26px}
-  .tl{display:none}
-  .tl-list{display:block;margin:14px var(--stpad) 0}
-  .tl-list li{padding:12px 0;border-top:1px solid var(--rule);font-size:16px}
-  .tl-list small{display:block;font-size:14px;color:var(--ink3)}
-  .cast{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .cast figcaption{font-size:12.5px}
-  .eplist a{grid-template-columns:18px 104px minmax(0,1fr);gap:12px}
-  .eplist i{display:none}
-  .ts-art{aspect-ratio:16/9}
-  .pl-body{align-items:start}
-  .pl-main.case>img{max-height:280px;aspect-ratio:auto}
-  .pl-main.wide,.m-frame,.fit,.wall-grid{width:100%}
+  .group-h a{margin-left:0}
+  .group-h p{flex-basis:100%}
+  .cast{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .cast figcaption{font-size:13px}
+  /* game page: the heading first, then the media, then the detail; sections are as tall as their content */
+  .pl-main,.pl-main.wall,.pl-main.case{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"h" "m" "x";row-gap:18px}
+  .pl-main.lone{grid-template-areas:"h" "m"}
+  .pl-sec{min-height:0;padding:30px 0 34px}
+  .pl-top p span,.pl-top p b{display:none}
+  .pl-top p i{display:inline}
+  .pl-main.case .pl-media img{height:280px;max-height:none;aspect-ratio:auto}   /* a fixed height, so nothing below shifts when it loads */
+  .mw,.fit,.wall-grid{width:100%}
+  .fd{font-size:13px}
+  .fd i{padding:0 4px}
+  /* touch targets: 44px tall */
+  .btn.sm{min-height:44px}
+  .under .icon.sm{width:44px;height:44px}
+  .contact a,.group-h a,.how a,.m-cap a,.yc .row>a:not(.btn),.pl-more .links a{padding:11px 0}
   .wall-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wall-grid .col{display:contents}
   .wall-grid h3{grid-column:1/-1;min-height:0;margin-top:6px}
+  .wall-grid figcaption{min-height:0}
   .wall-grid figure{margin-top:0}
   .m-kits{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pl-bar{flex-wrap:wrap;gap:0}
@@ -330,6 +335,12 @@ dialog[open]{animation:rise .34s var(--spring)}
   .pl-nav{flex:1;padding:0 0 12px}
   .pl-nav .btn{flex:1;min-width:0}
   .legend{display:none !important}
+}
+@media (max-width:1250px){
+  .tl{display:none}
+  .tl-list{display:block;margin:14px var(--stpad) 0;max-width:640px}
+  .tl-list li{padding:12px 0;border-top:1px solid var(--rule);font-size:16px}
+  .tl-list small{display:block;font-size:14px;color:var(--ink3)}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none !important;animation:none !important}
