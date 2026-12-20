@@ -262,7 +262,9 @@ html.plain .bout .ti b{font-family:var(--serif);font-weight:500;font-size:22px;t
 .dock a:hover,.dock button:hover{background:rgba(20,18,16,.1)}
 .dock a.here{background:var(--fn-red);color:var(--fn-paper)}
 .dock a.here b{color:var(--fn-paper)}
-.dock .mode{display:flex;border-left:2px solid var(--fn-ink)}
+.dock .themes{position:relative;display:flex;border-left:2px solid var(--fn-ink)}
+.dock .theme-l{display:flex;align-items:center;padding:0 2px 0 15px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:rgba(20,18,16,.68)}
+.dock .mode{display:flex}
 .dock .mode button:first-child{border-left:0}
 .dock .mode button[aria-pressed="true"]{box-shadow:inset 0 -4px 0 var(--fn-red)}
 html.plain .dock{background:var(--surface);color:var(--ink);border:1px solid var(--hair);box-shadow:0 6px 24px rgba(0,0,0,.12)}
@@ -271,7 +273,8 @@ html.plain .dock a:first-child,html.plain .dock .mode button:first-child{border-
 html.plain .dock a b{font-family:var(--sans);font-weight:700;font-size:12.5px;color:var(--muted)}
 html.plain .dock a.here{background:var(--accent);color:var(--paper)}
 html.plain .dock a.here b{color:var(--paper)}
-html.plain .dock .mode{border-left:1px solid var(--hair)}
+html.plain .dock .themes{border-left:1px solid var(--hair)}
+html.plain .dock .theme-l{font-weight:600;color:var(--muted)}
 html.plain .dock .mode button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--accent)}
 
 /* ---------- plain mode: bouts unpinned ---------- */
@@ -328,11 +331,15 @@ html.plain .fn-btn:hover{background:var(--ink)}
   .dock a{position:relative}
   .dock a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .dock a,.dock button{padding:11px 11px}
+  /* no room in the row on a phone: the label becomes a tab on top of the three theme buttons */
+  .dock .theme-l{position:absolute;left:-2px;bottom:100%;padding:4px 9px 3px;font-size:11px;background:var(--fn-paper);border:2px solid var(--fn-ink);border-bottom:0}
+  html.plain .dock .theme-l{left:-1px;background:var(--surface);border:1px solid var(--hair);border-bottom:0}
   html.plain .arena{grid-template-columns:1fr}
   html.plain .media{position:static}
   .under .head{display:block}
   .under .sub{margin-top:12px;max-width:40ch}
 }
+@media (max-width:380px){.dock a,.dock button{padding:11px 8px;font-size:11.5px;letter-spacing:.03em}}
 @media (max-width:900px) and (max-height:740px){
   .cap,.beat .meta{display:none}
   .beat h2,.beat .stat.long{font-size:clamp(40px,11.5vw,64px)}

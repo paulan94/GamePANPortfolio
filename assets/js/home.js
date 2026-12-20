@@ -464,7 +464,7 @@
     each(document.querySelectorAll('.mode button'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-mode') === (next === 'plain' ? 'plain' : 'arcade') ? 'true' : 'false');
     });
-    each(document.querySelectorAll('.swap'), function (b) { b.textContent = next === 'plain' ? 'Fight night' : 'Plain'; });
+    each(document.querySelectorAll('.swap'), function (b) { b.textContent = next === 'plain' ? 'Fight Night' : 'Plain'; });
     rounds.forEach(function (r) {
       r.idx = -1; r.cur = -1; r.stop = -1; r.armed = true;
       restack(r, next === 'stack');

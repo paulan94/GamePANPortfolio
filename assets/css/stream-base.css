@@ -67,17 +67,22 @@ body.home .top.scrolled{background:rgba(14,14,16,.72);-webkit-backdrop-filter:bl
 .top nav{display:flex;gap:clamp(12px,2vw,30px);margin-right:auto}
 .top nav a{font-size:15.5px;font-weight:500;color:var(--ink2);text-decoration:none;padding:8px 0}
 .top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.theme{display:flex;align-items:center;gap:10px}
+.theme-l{font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap}
 .looks{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08)}
 .looks button,.looks span{font:inherit;font-size:14px;font-weight:500;padding:6px 13px;border:0;border-radius:999px;background:none;color:var(--ink2);white-space:nowrap}
 .looks button{cursor:pointer}
 .looks [aria-current]{background:rgba(255,255,255,.16);color:var(--ink)}
 .looks button:hover{color:var(--ink)}
 @media (max-width:900px){
-  .top .sec-link,.looks{display:none}
+  .top .sec-link,.theme{display:none}
   .top nav{gap:16px}
 }
 
 /* ---------- the shared inner pages in this look ---------- */
+/* reading pages (posts, case studies, About): the text column sits in the middle of the screen,
+   not against the left edge of a container that is much wider than the text */
+html.stream .wrap.page:has(>.prose){max-width:calc(720px + 2 * var(--pad))}
 html.stream .label{text-transform:none;letter-spacing:0;font-weight:600;font-size:15px}
 html.stream .mono,html.stream .tag,html.stream .role-pill,html.stream .post-back,html.stream .work-card-year,
 html.stream .index-row .num,html.stream .index-row.writing .date,html.stream .timeline-item .when,

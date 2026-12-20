@@ -28,7 +28,7 @@
 
   function label() {
     var plain = root.classList.contains('plain');
-    each(document.querySelectorAll('.swap'), function (b) { b.textContent = plain ? 'Fight night' : 'Plain'; });
+    each(document.querySelectorAll('.swap'), function (b) { b.textContent = plain ? 'Fight Night' : 'Plain'; });
   }
   each(document.querySelectorAll('.swap'), function (b) {
     b.addEventListener('click', function () {
