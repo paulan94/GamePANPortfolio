@@ -9,7 +9,7 @@
   z-index: 2147483000;
   background: #000;
   color: #fff;
-  cursor: pointer;
+  cursor: none; /* back as soon as the mouse moves */
   outline: none;
   opacity: 1;
   transition: opacity 250ms linear; /* same length as FADE_MS in intro.js */
@@ -19,6 +19,7 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+.pan-intro.is-active { cursor: default; }
 .pan-intro.is-leaving { opacity: 0; }
 
 .pan-intro__video {
@@ -30,58 +31,47 @@
   background: #000;
 }
 
-/* Prompt in the middle, sound at the right, both clear of notch and home bar. */
+/* Sound and skip, bottom right, clear of notch and home bar. Hidden until the mouse moves or the screen is tapped. */
 .pan-intro__bar {
   position: absolute;
-  left: max(16px, env(safe-area-inset-left));
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  min-height: 44px;
-  font: 500 16px/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-.pan-intro__prompt {
-  grid-column: 2;
-  margin: 0;
-  padding: 10px 14px;
-  background: rgba(0, 0, 0, .72);
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+  font: 500 16px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
   opacity: 0;
+  pointer-events: none; /* a first tap here shows the buttons and never presses one unseen */
   transition: opacity 250ms linear;
 }
-.pan-intro__prompt.is-shown { opacity: 1; transition-duration: 80ms; }
-
-.pan-intro__sound {
-  grid-column: 3;
-  grid-row: 1;
-  justify-self: end;
-  min-width: 44px;
-  min-height: 44px;
+.pan-intro.is-active .pan-intro__bar { opacity: 1; pointer-events: auto; transition-duration: 80ms; }
+.pan-intro__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 48px;
   margin: 0;
-  padding: 0 14px;
+  padding: 0 12px;
   border: 0;
   border-radius: 0;
-  background: #fff;
-  color: #000;
+  background: rgba(0, 0, 0, .72);
+  color: #fff;
   font: inherit;
   cursor: pointer;
   touch-action: manipulation;
 }
-.pan-intro__sound[hidden] { display: none; }
-.pan-intro__sound:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.pan-intro__skip { padding: 0 16px; }
+.pan-intro__button:hover { background: #fff; color: #000; }
+.pan-intro__button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (hover: none) { .pan-intro__button:hover { background: rgba(0, 0, 0, .72); color: #fff; } } /* touch screens keep :hover after a tap */
 
 /* Phone upright: the 16:9 picture is a band across the middle, so sit just under it. */
 @media (orientation: portrait) {
   .pan-intro__bar {
-    top: min(calc(50% + 28.125vw + 12px), calc(100% - 116px - env(safe-area-inset-bottom)));
+    top: min(calc(50% + 28.125vw + 12px), calc(100% - 64px - env(safe-area-inset-bottom)));
+    right: auto;
     bottom: auto;
-    grid-template-columns: 1fr;
-    grid-template-rows: 44px 44px;
-    row-gap: 12px;
-    justify-items: center;
+    left: 50%;
+    transform: translateX(-50%);
   }
-  .pan-intro__prompt { grid-column: 1; grid-row: 1; }
-  .pan-intro__sound { grid-column: 1; grid-row: 2; justify-self: center; }
 }
-

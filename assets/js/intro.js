@@ -4,15 +4,20 @@
   'use strict';
 
   var KEY = 'pan-intro-seen';
-  var PROMPT_MS = 3000; // a second press inside this window skips
+  var SHOW_MS = 2500;   // the sound and skip buttons hide after this long without a move or tap
   var START_MS = 4000;  // no picture moving after this long: show the page
   var FADE_MS = 250;    // keep in step with .pan-intro in intro.css
 
-  // Keys that are not someone trying to get past the video.
+  // Keys that are not meant for the video.
   var QUIET_KEY = /^(Tab|Shift|Control|Alt|AltGraph|Meta|OS|Fn|FnLock|Hyper|Super|Symbol|CapsLock|NumLock|ScrollLock|ContextMenu|PrintScreen|Unidentified|F\d+|(Audio|Media|Browser|Launch|Brightness).*)$/;
 
   var opts = null;
   var current = null; // the running session: only one at a time
+  var soundOn = true; // what the visitor wants; a replay keeps it
+
+  var SVG = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>';
+  var ICON_ON = SVG + '<path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>';
+  var ICON_OFF = SVG + '<path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 
   function seen() {
     try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
@@ -45,16 +50,15 @@
     if (current) return;
 
     var closing = false;
-    var primed = false;   // true while the "again to skip" prompt is up
-    var lastPointer = '';
-    var startTimer, promptTimer, clearTimer;
+    var held = false;     // the browser refuses sound until the visitor clicks, taps or presses a key
+    var startTimer, hideTimer;
     var inerted = [];
     var cameFrom = document.activeElement;
 
     var root = make('div', 'pan-intro');
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-modal', 'true');
-    root.setAttribute('aria-label', 'Intro video. Press any key twice to skip.');
+    root.setAttribute('aria-label', 'Intro video. Press Escape to skip.');
     root.tabIndex = -1;
 
     var video = make('video', 'pan-intro__video');
@@ -65,16 +69,14 @@
     if (opts.poster) video.poster = opts.poster;
 
     var bar = make('div', 'pan-intro__bar');
-    var prompt = make('p', 'pan-intro__prompt');
-    prompt.setAttribute('role', 'status');
-    prompt.setAttribute('aria-live', 'polite');
-    var sound = make('button', 'pan-intro__sound');
+    var sound = make('button', 'pan-intro__button pan-intro__sound');
     sound.type = 'button';
-    sound.textContent = 'Sound on';
-    sound.hidden = true;
+    var skip = make('button', 'pan-intro__button pan-intro__skip');
+    skip.type = 'button';
+    skip.textContent = 'Skip';
 
-    bar.appendChild(prompt);
     bar.appendChild(sound);
+    bar.appendChild(skip);
     root.appendChild(video);
     root.appendChild(bar);
 
@@ -96,8 +98,7 @@
       if (closing) return;
       closing = true;
       clearTimeout(startTimer);
-      clearTimeout(promptTimer);
-      clearTimeout(clearTimer);
+      clearTimeout(hideTimer);
       if (!fade) return remove(reason);
 
       root.classList.add('is-leaving');
@@ -142,12 +143,14 @@
       attempt.then(function () {
         if (closing) return;
         unwatch();
-        sound.hidden = !video.muted;
       }, function (err) {
         var name = err && err.name;
         if (closing || name === 'AbortError') return; // paused by us, or the timer decides
         if (name === 'NotAllowedError' && !video.muted) {
+          held = true;
           video.muted = true;
+          draw();
+          show(); // the icon stays up while the sound is held back
           return play();
         }
         finish(name === 'NotAllowedError' ? 'blocked' : 'error');
@@ -158,40 +161,57 @@
       if (document.hidden) { unwatch(); video.pause(); } else { play(); }
     }
 
-    // --- skipping --------------------------------------------------------
-    function press(touch) {
+    // --- sound and skip buttons -------------------------------------------
+    function draw() {
+      sound.innerHTML = video.muted ? ICON_OFF : ICON_ON;
+      sound.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Turn sound off');
+    }
+    function setSound(on) {
+      soundOn = on;
+      held = false;
+      video.muted = !on;
+      draw();
+      if (on && video.paused && !document.hidden) play();
+    }
+    function show() {
       if (closing) return;
-      if (primed) return finish('skipped', true);
-      primed = true;
-      clearTimeout(clearTimer);
-      prompt.textContent = (touch ? 'Tap' : 'Press') + ' again to skip';
-      prompt.classList.add('is-shown');
-      promptTimer = setTimeout(function () {
-        primed = false;
-        prompt.classList.remove('is-shown');
-        clearTimer = setTimeout(function () { prompt.textContent = ''; }, FADE_MS);
-      }, PROMPT_MS);
+      root.classList.add('is-active');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hide, SHOW_MS);
+    }
+    function hide() {
+      var resting = matches('(hover: hover)') && bar.matches(':hover');
+      if (held || resting || (bar.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) return show();
+      root.classList.remove('is-active');
+    }
+    // Any click, tap or key lets the browser play sound, so held-back sound starts then.
+    function wake() {
+      if (held) setSound(true);
+      show();
     }
     function onKey(e) {
+      if (e.key === 'Tab') return show();
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || QUIET_KEY.test(e.key)) return;
-      if (e.target === sound && (e.key === 'Enter' || e.key === ' ')) return;
+      if (bar.contains(e.target) && (e.key === 'Enter' || e.key === ' ')) return;
       e.preventDefault(); // no scrolling or page shortcuts underneath
       e.stopPropagation();
-      press(false);
+      if (e.key === 'Escape') return finish('skipped', true);
+      if (e.key === 'm' || e.key === 'M') { setSound(video.muted); return show(); }
+      wake();
     }
 
-    // Only "click" counts as a press. The browser sends exactly one per tap or click;
-    // pointerdown is read for the wording and never counted.
-    root.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; });
-    root.addEventListener('click', function (e) {
-      press((e.pointerType || lastPointer) === 'touch');
+    root.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'touch' && (e.movementX || e.movementY)) show();
     });
+    root.addEventListener('click', wake); // one per tap or click
     sound.addEventListener('click', function (e) {
       e.stopPropagation();
-      video.muted = false;
-      sound.hidden = true;
-      root.focus({ preventScroll: true });
-      play();
+      setSound(video.muted);
+      show();
+    });
+    skip.addEventListener('click', function (e) {
+      e.stopPropagation();
+      finish('skipped', true);
     });
 
     video.addEventListener('playing', unwatch);
@@ -212,6 +232,8 @@
     document.documentElement.classList.add('pan-intro-lock');
     root.focus({ preventScroll: true });
     holdPage();
+    video.muted = !soundOn;
+    draw();
     video.src = pickSource();
     play();
   }
