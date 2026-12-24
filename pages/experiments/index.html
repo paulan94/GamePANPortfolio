@@ -1,0 +1,28 @@
+---
+layout: default
+title: Experiments
+permalink: /experiments/
+description: Earlier looks of this site, kept as experiments.
+noindex: true
+---
+{%- assign looks = site.pages | where: 'layout', 'experiment' -%}
+<div class="wrap">
+  <header class="head">
+    <h1>Experiments</h1>
+    <p class="lede">Earlier looks of this site, kept as experiments. Each one is its old homepage; the links inside lead to the current pages.</p>
+  </header>
+  <ul class="games">
+    {%- assign order = "streaming,fight-night,plain" | split: ',' -%}
+    {%- for slug in order -%}{%- assign address = '/experiments/' | append: slug | append: '/' -%}
+    {%- for x in looks %}{% if x.url == address %}
+    <li class="game">
+      <div class="game-art"><img src="{{ '/assets/img/experiments/' | append: slug | append: '.webp' | relative_url }}" alt="" width="960" height="540"></div>
+      <div>
+        <h2><a href="{{ address | relative_url }}">{{ x.title }}</a></h2>
+        <p class="game-blurb">{{ x.note }}</p>
+        <span class="go" aria-hidden="true">Open it</span>
+      </div>
+    </li>
+    {%- endif %}{% endfor %}{% endfor %}
+  </ul>
+</div>

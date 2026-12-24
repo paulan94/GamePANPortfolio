@@ -17,7 +17,7 @@ Having the proper set of debug tools could save so much time during production! 
 [Video Link of Equipping Items in Combat](https://youtu.be/DKCUivkRIzU?t=505)
 
 
-{% include elements/figure.html image="https://i.imgur.com/NYvhjv2.png" caption="Debug Panel circled in blue" %}
+{% include elements/figure.html image="/assets/img/posts/NYvhjv2.webp" caption="Debug Panel circled in blue" %}
 
 
 ## Combat Changes

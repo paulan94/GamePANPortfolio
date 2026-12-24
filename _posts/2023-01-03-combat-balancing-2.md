@@ -11,11 +11,11 @@ description: Another week of combat testing and balancing
 
 In this post we will dive even deeper into the changes that we've made to our systems to make combat closer to what we want. 
 
-# Balancing Combat through Power Level
+## Balancing Combat through Power Level
 
 Balancing combat is generally a difficult task to do. You need to be aware of all the variables that affect the combat system, and then make assumptions on what tweaking those variables might do. You might ask a question like: "What would it feel like if we made monsters weaker, but spawned more monsters instead?" For Windwalker, we established a baseline measure of power across all 38 stats and called it **Power Level**. Since we created that ground work, we now have a system to balance our player, items, and monsters using that measure to tie everything together.
 
-#### Items
+### Items
 
 In Windwalker, only players can use items. As a result, any increase to the power level for items would correlate to a direct player "buff." I could directly buff or nerf the player by fiddling with the item generation system. 
 
@@ -23,7 +23,7 @@ In the current iteration of item generation, we see low item power level average
 
 1-10: *1.3* average power level gain per lvl\
 11-20: *1.9* **(+.6)**\
-21-30: *2.25 (+.35)\
+21-30: *2.25* (+.35)\
 31-40: *2.6*(+.35)\
 41-70: *2.7* (+.1)\
 71-80: *2.92* (+.22)\
@@ -31,12 +31,12 @@ In the current iteration of item generation, we see low item power level average
 91-99: *3.47* (+.34)\
 99-100: *4.19* **(+0.62)**
 
-#### Player
+### Player
 
 Players gain stats as they level up. These stats are predetermined based on the players class. Players gain 4~ power level per level from 0-10, 6~ power level per level from 11-30, and 8~ power level per level from 31-100. All of that sums up to 720~ power level at level 100.
 
 
-#### Monsters
+### Monsters
 
 With the power levels for both items and players set, we could now easily devise a system to create "balanced" monsters. We could simply get the level range of the monster we are trying to create, and add the average item level + the players base stat level gain to get a "perfectly" balanced monster in terms of power level.
 
@@ -59,7 +59,7 @@ Summoning skills were also seemingly unbalanced. Summoned units had ridiculously
 
 - I added skill cooldowns to the game, as well as some UI indicators to represent those cooldowns.
 
-{% include elements/figure.html image="https://i.imgur.com/XKNHLv6.png" caption="Random pet in red, and skill cooldown indicators in blue" %}
+{% include elements/figure.html image="/assets/img/posts/XKNHLv6.webp" caption="Random pet in red, and skill cooldown indicators in blue" %}
 
 
 [Digest this post in Video Form Here!](https://www.youtube.com/watch?v=RFx0X3cN-w8&ab_channel=RevDevStudios)

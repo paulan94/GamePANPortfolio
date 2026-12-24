@@ -1,53 +1,51 @@
 ---
-title: NetherRealm Studios
-tags: [Mortal Kombat, Netherrealm, Fighting Game]
-style: fill
-color: info
-description: My contributions to Mortal Kombat Onslaught
+layout: case
+title: "Mortal Kombat: Onslaught"
+lede: "Mortal Kombat on mobile: collect a roster, build a team, and fight in real-time PvE and PvP. I designed and built playable characters on the combat team."
+description: "Character design on Mortal Kombat: Onslaught at NetherRealm Studios, by Paul An."
+image: /assets/img/mko/keyart.jpg
+section: work
 ---
 
-{% include elements/figure.html image="/assets/img/mko/keyart.jpg" caption="Mortal Kombat: Onslaught" %}
+{% include elements/youtube.html id="iFtSZtcX7IU" title="Mortal Kombat: Onslaught launch trailer" caption="Official launch trailer" %}
 
-{% include elements/glance.html rows="Role=Game Designer, combat team|Studio=NetherRealm Studios (WB Games)|Engine=Unreal Engine 5|Dates=2023 to 2024|Status=Debuted #1 free on Google Play; closed October 2024" %}
+{% include elements/glance.html rows="Role=Game Designer, combat team|Studio=NetherRealm Studios|Engine=Unreal Engine 5|Dates=2023 to 2024|Status=Debuted #1 free on Google Play; closed October 2024" %}
 
-## The Game : Mortal Kombat: Onslaught (#1 on Google Play Store)
-
-Mortal Kombat: Onslaught is a game that has been in the makings for 4+ years! MK:O debuted on the Google Play store as #1 in the mobile Free to Play category. It's a gacha RPG where you collect your favorite heroes and create your own teams to participate in high octane PvE and PvP game modes. The game was unfortunately later shut down in October 2024.
-
-## My Role - Associate Game Designer
-
-This was my first foray into the world of AAA gaming and it was an exceptional professional experience for me and I will forever cherish my memories from that time.
-I was a game designer working on the combat team. I spent most of my time (~70%) implementing character kits and abilities in Unreal Engine 5 using their Blueprint system. I spent the first few months working closely with veteran Designer Mick Pack- who showed me the ropes and gave me an amazing onboarding experience. (Thank you Mick for interviewing me and taking the time to patiently onboard me!) My other work involved collaborating with other team members, playtests, creating internal and player facing documentation, and more.
-
-Of the characters I helped design and implement, these are seven of my favorites:
+I designed and built more than ten playable characters in Unreal Engine 5 with the Gameplay Ability System. These are seven of my favorites:
 
 {% include elements/roster.html %}
 
-- Cyrax
-- Cyber Smoke
-- Cyber Sub-Zero
-- Klassic Kabal
-- MK1 Scorpion
-- MK1 Kenshi
-- Peacemaker (Can't see me!)
+## Klassic Kabal: a team that was too slow
 
-I also may have accidentally leaked some unreleased characters in my time there. Whoops.
+Klassic Kabal, Kitana, Sub-Zero and Sonya are built around one mechanic: damage over time. For the rerelease I worked on all four kits and handled most of Kabal myself.
 
-## A Retrospective
+**The team.** Kabal applies damage over time and stacks it. Kitana spreads it and heals the team from it. Sub-Zero amplifies it. Sonya detonates it. Kabal is the support: his debuffs and stacks grow with each living Klassic teammate.
 
-I was an associate designer, and I definitely felt like one. I was shy and scared to speak my mind, but I learned over time that this would hinder my growth. I wish I came out of my shell more and made a stronger concerted effort to make uncomfortable riskier career decisions.
+**The problem.** In Arena the team could not apply damage over time fast enough to matter. Three auto abilities did all the applying, and Kitana's spread shared their cooldown, so the order they fired in decided the team's damage.
 
-I think a large part of why Mortal Kombat Onslaught closed 1 year after release was related to its lack of social features. Now maybe some business decisions and user acquisition funnels could have lifted it afloat until those features were built out, but I won't speak to that because that was beyond my control and scope. I will say that we did have plans to build those features out. Guilds, social related content, but it was unfortunately scoped out before world wide release.
+**Options weighed.**
 
-Thinking more broadly about the people I worked with, I genuinely learned a lot of working alongside Mick Pack and Bill Buesing once Mick had moved onto a new project. From there, people were shuffled across multiple WB projects, and I could tell that the end was near. I quickly went from Associate Designer to acting like a Lead Designer in the last few months of my time there. Kyle Smyers and I were the last remaining designers on MKO, and we were eager to make changes that would address player frustrations. We were unfortunately told not to make any significant changes, and watched as our game slowly fizzled out. Looking back, it was surreal to experience how quickly it all happened, but a tremendous growth opportunity that I feel lucky to have experienced.
+- Wider reach: make the poison half of Kabal's first auto ability hit an area.
+- Faster abilities: start the backline with Quicken, so its damage over time is out before Kitana spreads it.
+- More survivability: an opening defense boost, and more healing for each poisoned enemy.
 
-## Screenshots
+The reworked team later made the list of top PvP teams I kept for the designers.
 
-{% include elements/figure.html image="https://i.imgur.com/9AZpQM1.jpg" caption="My first AAA game credit!!!" %}
-{% include elements/figure.html image="https://i.imgur.com/5XSP64r.png" caption="Debuting at #1 on Play Store" %}
-{% include elements/figure.html image="https://assetsio.reedpopcdn.com/mortal-kombat-onslaught-cyrax.jpg?width=1200&height=1200&fit=bounds&quality=70&format=jpg&auto=webp" caption="One of the first characters I worked on" %}
-{% include elements/figure.html image="https://www.gameinformer.com/sites/default/files/styles/body_default/public/2023/10/16/d1d03d95/khronicle_story.png" %}
+## MK1 Kenshi: one kit, pass by pass
 
-## Links
+{% include elements/figure.html image="/assets/img/mko/shots/mk1-kenshi-crop.webp" alt="MK1 Kenshi drawing his sword" caption="From the in-game event screen announcing MK1 Kenshi" %}
 
-[Release Trailer](https://www.youtube.com/watch?v=iFtSZtcX7IU)
+I implemented Kenshi's kit in Unreal Engine 5: basic attacks, an auto special, two passives, an ultimate, and two kombos with a Kung Lao kameo. Every ability got a choreography pass and a functionality pass, then a second pass of fixes. Most of that work is edge cases:
+
+- Damage from Sento, his spirit sword, counts as Kenshi's own, so the Kung Lao kameo cannot trigger it.
+- If Kung Lao is already in the fight, the kameo part of the ability is skipped.
+- The counterattack animation runs 30% faster, and it now extends Unhealable.
+- When the ultimate targeted Kenshi himself, the kameo could hit him. It now finds the next closest enemy.
+
+## Counterplay you can read on a phone
+
+{% include elements/clip.html src="/assets/video/mko/targeting.webm" poster="/assets/img/mko/shots/skarlet-fight.webp" ratio="2.123" label="Mortal Kombat: Onslaught boss fight" caption="In-game capture. Aiming a special draws its area on the ground before it fires." %}
+
+I set readability and counterplay targets per character, such as telegraphs and punish windows, for touch input and small screens.
+
+I also kept a reference of the top PvP teams, with each character's relic and gear set, so designers could rebuild them in playtests. I maintained internal design docs and contributed to the player-facing patch notes.

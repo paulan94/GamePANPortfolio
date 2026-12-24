@@ -29,7 +29,7 @@ At the workbench, you can recycle weapons to potentially get a stronger weapon, 
 - **Hammercrank**: The big, bad, bad guy. Stomps around with a giant hammer.
 	+ The main boss has two states he can be in. The first state is the hammer slam state that he does if his target is nearby, otherwise he queues up a spell that shoots out projectiles in a circle around him. He may be difficult at first, due to the mobs that attack with him, but there is a easier method of fighting him if the player is observant. Two rooted cannons shoot at the player, but can also stagger and deal damage to Hammercrank if the player positions himself well. Using the cannons make this boss fight much easier.
 	
-{% include elements/figure.html image="https://imgur.com/lBpG5uB.png" caption="Hammercrank!" %}
+{% include elements/figure.html image="/assets/img/posts/lBpG5uB.webp" caption="Hammercrank!" %}
 
 ### Closing Thoughts:
 
@@ -62,6 +62,6 @@ With this groundwork set, let's move on to our AI in combat.
 - **Bosses**: The above logic is consistent with how our bosses will be fought, but we haven't solidified our boss designs. Still, we've created a strong combat system that will allow us to create unique boss encounters. IE: We can play with phases in boss fights, as well as design hard to find weaknesses via our varied damage elements, etc.
 
 	
-{% include elements/figure.html image="https://i.imgur.com/WB8riNB.png" caption="Windwalker Current Combat AI Move Decision Logic as of 3/22/23" %}
+{% include elements/figure.html image="/assets/img/posts/WB8riNB.webp" caption="Windwalker Current Combat AI Move Decision Logic as of 3/22/23" %}
 
 

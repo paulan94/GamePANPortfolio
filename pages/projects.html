@@ -2,15 +2,32 @@
 layout: default
 title: Work
 permalink: /projects/
-weight: 1
+description: Games Paul An has designed, from DCKO and Mortal Kombat Onslaught to Windwalker and earlier projects.
 ---
-
-<div class="wrap page">
-  <div class="page-head">
-    <div class="kicker mono">Selected projects</div>
+{%- assign games = site.projects | sort: 'order' -%}
+<div class="wrap">
+  <header class="head">
     <h1>Work</h1>
-    <p class="lede">Combat systems, character kits, and full games across AAA mobile and solo projects. Shipped work first, then prototypes and game jams.</p>
-  </div>
+  </header>
+  <ul class="games">
+    {%- for g in games %}{% if g.main %}
+    <li class="game">
+      <div class="game-art"><img src="{{ g.image | relative_url }}" alt="" width="960" height="540"{% unless forloop.first %} loading="lazy"{% endunless %}></div>
+      <div>
+        <h2><a href="{{ g.case_study | relative_url }}">{{ g.name }}</a></h2>
+        <p class="game-meta">{{ g.role }}<br>{{ g.studio }}, {{ g.year }}</p>
+        <p class="game-blurb">{{ g.blurb }}</p>
+        <span class="go" aria-hidden="true">See the work</span>
+      </div>
+    </li>
+    {%- endif %}{% endfor %}
+  </ul>
 
-  {% include projects/index.html %}
+  <h2 class="rows-title">Earlier games</h2>
+  <p class="rows-note">Made on my own or with a small team while I moved from software engineering into design.</p>
+  <ul class="rows">
+    {%- for g in games %}{% unless g.main %}
+    <li class="row"><b>{{ g.name }}</b><p>{{ g.blurb }}</p><span>{{ g.year }}</span></li>
+    {%- endunless %}{% endfor %}
+  </ul>
 </div>

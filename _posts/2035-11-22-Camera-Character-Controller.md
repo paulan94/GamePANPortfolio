@@ -1,4 +1,5 @@
 ---
+published: false
 title: 3 C's of Game Development
 tags: [Camera, Character, Controller]
 style: fill

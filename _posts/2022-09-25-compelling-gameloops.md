@@ -9,7 +9,7 @@ description: Trying to minimize dev work while maximizing fun.
 ## Intro
 The latest problem we've been trying to solve for in Windwalker has been to creating interesting gameplay loops with our current systems. As we begin to iron out combat, loot distribution, I'm forced to think deeper about how it will blend together. I began to reconsider our previous decision to transition from a simplistic 2d map to a more complex 3d style. We had to make a few adjustments with player movement, cameras, as well as do some level/env design.0 I wanted to be able to create interesting interactions for the player in a 3d space. I thought about creating a bigger world, where players might be able to interact with traveling NPCs, resources that spawn, pet taming, etc. The problem however was that this would set us back a few months, and we weren't comfortable with creating good level/environment design. 
 
-{% include elements/figure.html image="https://i.imgur.com/yIwiVLa.jpeg" caption="Pen and Paper brainstorming session. excuse my handwriting"%}
+{% include elements/figure.html image="/assets/img/posts/yIwiVLa.webp" caption="Pen and Paper brainstorming session. excuse my handwriting"%}
 
 
 ## Brainstorming Notes
@@ -35,10 +35,10 @@ Prior to writing this blog, we had 0 plans to include any NPCs. I created a way 
 * The Merchant NPC allows the player to buy/sell things.
 * 3 "Class Master" NPCs that will promote players to their desired classes. 
 
-{% include elements/figure.html image="https://i.imgur.com/snLpuXp.png" caption="Dialogue Example with the Mage Class Master"%}
+{% include elements/figure.html image="/assets/img/posts/snLpuXp.webp" caption="Dialogue Example with the Mage Class Master"%}
 
 
 ## What's Next
 I've been having fun playing around with the environment, I'll be working to get it to a state where I'm happy with and then move over to ironing out the dungeon master interactions. 
 
-{% include elements/figure.html image="https://i.imgur.com/vl9ntBt.png" caption="Merchant Area"%}
+{% include elements/figure.html image="/assets/img/posts/vl9ntBt.webp" caption="Merchant Area"%}

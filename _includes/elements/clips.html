@@ -1,13 +1,13 @@
-<div class="clip-grid">
+<div class="clips">
+  <div class="clip-grid">
   {%- assign files = include.files | split: ',' -%}
   {%- assign names = include.names | split: ',' -%}
   {%- for f in files %}
   <figure>
-    <video muted loop playsinline controls preload="metadata" src="{{ '/assets/video/dcko-mechanics/' | append: f | append: '.webm' | relative_url }}"></video>
+    <video muted loop playsinline controls preload="none" poster="{{ '/assets/img/clips/' | append: f | append: '.webp' | relative_url }}" width="640" height="360" src="{{ '/assets/video/dcko-mechanics/' | append: f | append: '.webm' | relative_url }}" aria-label="{{ names[forloop.index0] | strip }}, gameplay clip"></video>
     <figcaption>{{ names[forloop.index0] | strip }}</figcaption>
   </figure>
   {%- endfor %}
+  </div>
+  <p class="clips-note"><button class="clips-toggle" type="button" hidden>Pause clips</button>{% if include.caption %}<span>{{ include.caption }}</span>{% endif %}</p>
 </div>
-{%- if include.caption %}
-<p class="media-note">{{ include.caption }}</p>
-{%- endif %}

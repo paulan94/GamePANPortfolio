@@ -1,16 +1,17 @@
 ---
 layout: default
 title: Writing
-weight: 2
 permalink: /blog/
+description: Paul An's working notes on combat balance, enemy behaviour and game economies, written while building Windwalker.
 ---
-
-<div class="wrap page">
-  <div class="page-head">
-    <div class="kicker mono">Design notes &amp; case studies</div>
+<div class="wrap">
+  <header class="head">
     <h1>Writing</h1>
-    <p class="lede">Working notes on combat balancing, game economies, systems design, and shipping. Most of it written while I was building the games.</p>
-  </div>
-
-  {% include blog/index.html %}
+    <p class="lede">Working notes on balance, enemy behaviour and economy, written while I was building <a href="{{ '/blog/windwalker-portfolio' | relative_url }}">Windwalker</a>.</p>
+  </header>
+  <ul class="rows rows-top">
+    {%- for w in site.data.writing %}
+    <li class="row"><a href="{{ '/blog/' | append: w.slug | relative_url }}">{{ w.title }}</a><p>{{ w.about }}</p><span>{{ w.when }}</span></li>
+    {%- endfor %}
+  </ul>
 </div>

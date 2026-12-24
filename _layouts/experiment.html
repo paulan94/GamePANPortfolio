@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+{%- comment -%}
+  One of the site's earlier looks, kept as an experiment. Unlisted: nothing on the main site links here
+  and search engines are asked to skip it. page.look is the class the old styles expect:
+  stream, arcade (fight night) or plain. The old homepages are in _includes/home/.
+{%- endcomment -%}
+{%- assign ver = site.github.build_revision | default: site.time | date: '%s' %}
+<html lang="en" class="{{ page.look }}" data-theme="light" data-input="mouse">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} (experiment) · {{ site.author.name }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ ver }}">
+  <link rel="stylesheet" href="{{ '/assets/css/stream-base.css' | relative_url }}?v={{ ver }}">
+  <link rel="stylesheet" href="{% if page.look == 'stream' %}{{ '/assets/css/stream.css' | relative_url }}{% else %}{{ '/assets/css/home.css' | relative_url }}{% endif %}?v={{ ver }}">
+  <link rel="stylesheet" href="{{ '/assets/css/experiment.css' | relative_url }}?v={{ ver }}">
+</head>
+<body class="home">
+  <a class="skip" href="#main-content">Skip to content</a>
+  <div class="xp" role="region" aria-label="About this page">
+    <p><b>Experiment: {{ page.title }}</b><span> An earlier look of this site</span></p>
+    <p><a href="{{ '/' | relative_url }}">Current site</a><a href="{{ '/experiments/' | relative_url }}">All experiments</a></p>
+  </div>
+  {%- if page.look == 'stream' %}
+  <header class="top">
+    <a class="mark" href="{{ page.url | relative_url }}" aria-label="PAN, top of this page">PAN</a>
+    <nav aria-label="Primary">
+      <a href="{{ '/projects/' | relative_url }}">Work</a>
+      <a href="{{ '/blog/' | relative_url }}">Writing</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+    </nav>
+    <a class="btn sm primary" href="{{ site.resume_url | relative_url }}" target="_blank" rel="noopener noreferrer">Résumé</a>
+  </header>
+  {%- else %}
+  <header class="wrap masthead">
+    <div class="rail">
+      <p class="bill label"><span>Senior Game Designer</span><span class="star" aria-hidden="true">★</span><span>Combat &amp; Systems</span><span class="star" aria-hidden="true">★</span><span>SF Bay Area</span></p>
+      <nav aria-label="Primary">
+        <a href="{{ '/projects/' | relative_url }}">Work</a>
+        <a href="{{ '/blog/' | relative_url }}">Writing</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a class="cta" href="{{ site.resume_url | relative_url }}" target="_blank" rel="noopener noreferrer">Résumé</a>
+      </nav>
+    </div>
+  </header>
+  {%- endif %}
+  <main id="main-content" tabindex="-1">
+    {%- if page.look == 'stream' %}
+    {% include home/stream.html %}
+    {%- else %}
+    <div class="fn-home">
+    {% include home/landing.html %}
+    </div>
+    {%- endif %}
+  </main>
+  <footer class="foot">
+    <div class="wrap"><div class="foot-in">
+      <h2>Let&rsquo;s talk game design.</h2>
+      <div class="links">
+        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="{{ site.resume_url | relative_url }}" target="_blank" rel="noopener noreferrer">Résumé (PDF)</a>
+      </div>
+      <small>{% if page.look == 'stream' %}PAN is a personal portfolio, not a streaming service. {% endif %}© {{ site.time | date: '%Y' }} {{ site.author.name }}. DCKO and all related characters and elements © &amp; ™ DC. Mortal Kombat: Onslaught © Warner Bros. Entertainment Inc. Game art and trailers belong to their owners and are shown here to illustrate my work on these titles.</small>
+    </div></div>
+  </footer>
+  <script src="{% if page.look == 'stream' %}{{ '/assets/js/stream.js' | relative_url }}{% else %}{{ '/assets/js/home.js' | relative_url }}{% endif %}?v={{ ver }}" defer></script>
+</body>
+</html>

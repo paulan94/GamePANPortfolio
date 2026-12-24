@@ -1,25 +1,26 @@
 <!DOCTYPE html>
-<html lang="en" class="plain">
-
+<html lang="en">
 {% include head.html %}
-
-<body{% if page.url == '/' %} class="home"{% endif %}>
-  <a class="skip" href="#main-content">Skip to content</a>
-
-  {% include masthead.html %}
-
-  <main id="main-content" tabindex="-1">
-    {{ content }}
-  </main>
-
-  {% include footer.html %}
-
-  {%- assign asset_ver = site.github.build_revision | default: site.time | date: '%s' -%}
-  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ asset_ver }}" defer></script>
+<body>
+  {%- assign ver = site.github.build_revision | default: site.time | date: '%s' %}
   {%- if page.url == '/' %}
-  <script src="{{ '/assets/js/home.js' | relative_url }}?v={{ asset_ver }}" defer></script>
-  <script src="{{ '/assets/js/stream.js' | relative_url }}?v={{ asset_ver }}" defer></script>
+  <!-- First thing in the body, so the page does not flash before the intro. It plays once per visitor. -->
+  <script src="{{ '/assets/js/intro.js' | relative_url }}?v={{ ver }}"></script>
+  <script>
+  if (window.PanIntro) PanIntro.init({
+    src: '{{ '/assets/video/intro/intro.mp4' | relative_url }}',
+    srcSmall: '{{ '/assets/video/intro/intro-720.mp4' | relative_url }}',
+    srcLarge: '{{ '/assets/video/intro/intro-1440.mp4' | relative_url }}',
+    replayButton: '#replay-intro'
+  });
+  </script>
   {%- endif %}
+  <a class="skip" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main" tabindex="-1">
+{{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ ver }}" defer></script>
 </body>
-
 </html>

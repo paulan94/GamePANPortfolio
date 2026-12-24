@@ -23,7 +23,7 @@ We factor these things to determine when the player levels up, how much gold the
 
 
 ## Machinations Diagram
-[![Video](https://s4.gifyu.com/images/wwmachinationsgifeconomy.gif)](https://www.youtube.com/watch?v=rhL253x8WPY&ab_channel=PaulAn)
+[Watch the simulation run](https://www.youtube.com/watch?v=rhL253x8WPY&ab_channel=PaulAn)
 
 *Click image to open video*
 

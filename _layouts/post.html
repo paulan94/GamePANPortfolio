@@ -1,35 +1,17 @@
 ---
 layout: default
 ---
-
-<div class="wrap page">
-
-  <a class="post-back" href="{{ '/blog/' | relative_url }}">← Writing</a>
-
-  <header class="post-head">
+<article class="wrap">
+  <header class="head">
+    {%- if page.section == 'work' %}
+    <a class="back" href="{{ '/projects/' | relative_url }}">← Work</a>
+    {%- else %}
+    <a class="back" href="{{ '/blog/' | relative_url }}">← Writing</a>
+    {%- endif %}
     <h1>{{ page.title }}</h1>
-    <div class="post-meta">
-      <span>{{ page.date | date_to_long_string }}</span>
-      <span class="dot"></span>
-      {%- assign words = content | number_of_words -%}
-      <span>
-        {%- if words < 360 -%}~1 min read{%- else -%}{{ words | divided_by: 180 }} min read{%- endif -%}
-      </span>
-      {%- if page.tags != empty -%}
-        <span class="dot"></span>
-        {% for tag in page.tags %}<a class="tag" href="{{ tag | slugify | prepend:'/blog/tags#' | relative_url }}">{{ tag }}</a>{% endfor %}
-      {%- endif -%}
-    </div>
+    <p class="meta">{{ page.date | date: '%B %Y' }}</p>
   </header>
-
-  <article class="prose">
-    {{ content }}
-  </article>
-
-  {% if page.comments %}
-  <div style="margin-top:48px">
-    {% include blog/disqus.html %}
+  <div class="prose">
+{{ content }}
   </div>
-  {% endif %}
-
-</div>
+</article>

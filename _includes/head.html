@@ -1,50 +1,36 @@
 <head>
-
-  {% include analytics.html %}
-
-  {% assign title = page.title | default: site.title | escape %}
-  {% assign description = page.description | default: site.description | strip_html | strip_newlines | truncate: 160 %}
-  {% assign image = page.image | default: site.author.image %}
-
-  {% if page.name and page.collection == 'projects' %}
-    {% assign title = page.name | escape %}
-  {% endif %}
-
+  {%- assign title = page.title | default: site.title -%}
+  {%- assign description = page.description | default: site.description | strip_html | strip_newlines | truncate: 160 -%}
+  {%- assign share = page.image | default: '/assets/img/share.jpg' -%}
+  {%- assign ver = site.github.build_revision | default: site.time | date: '%s' %}
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- Apply the look and theme before paint, so nothing flashes. The looks are "stream" (the
-       default), "arcade" (fight night) and "plain". A visitor's choice is saved as pf-mode;
-       ?mode=stream, ?mode=arcade or ?mode=plain in the URL forces a look for that visit.
-       Without JavaScript the page keeps the class written in the layout, which is "plain". -->
-  <script>(function(){var d=document.documentElement,m,t;try{m=new URLSearchParams(location.search).get('mode')||localStorage.getItem('pf-mode');t=localStorage.getItem('theme')}catch(e){}d.className=(m==='plain'||m==='arcade')?m:'stream';d.setAttribute('data-theme',t==='dark'?'dark':'light');d.setAttribute('data-input','mouse');})();</script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>{% if page.url == '/' %}{{ site.author.name }}, Senior Game Designer, Combat{% else %}{{ title | escape }} · {{ site.author.name }}{% endif %}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ page.canonical | default: page.url | absolute_url }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:image" content="{{ image }}">
-
-  <title>{{ title }}{% unless page.url == '/' %} · {{ site.author.name }}{% endunless %}</title>
-  <meta name="description" content="{{ description }}">
-
-  <link rel="shortcut icon" type="image/x-icon" href="{{ '/assets/favicon.ico' | relative_url }}">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=League+Gothic&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Styles (version-stamped to bust caches on each deploy) -->
-  {%- assign asset_ver = site.github.build_revision | default: site.time | date: '%s' -%}
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ asset_ver }}">
-  <link rel="stylesheet" href="{{ '/assets/css/stream-base.css' | relative_url }}?v={{ asset_ver }}">
+  <meta property="og:site_name" content="{{ site.author.name }}">
+  <meta property="og:title" content="{% if page.url == '/' %}{{ site.author.name }}, Senior Game Designer, Combat{% else %}{{ title | escape }}{% endif %}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ share | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ ver }}">
   {%- if page.url == '/' %}
-  <!-- The homepage has one stylesheet per engine. Only the active look's sheet is switched on,
-       so the two sets of class names never meet. -->
-  <link id="css-fn" rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ asset_ver }}">
-  <link id="css-st" rel="stylesheet" href="{{ '/assets/css/stream.css' | relative_url }}?v={{ asset_ver }}" media="not all">
-  <script>(function(){if(document.documentElement.className==='stream'){document.getElementById('css-st').media='all';document.getElementById('css-fn').media='not all'}})();</script>
+  <link rel="stylesheet" href="{{ '/assets/css/intro.css' | relative_url }}?v={{ ver }}">
   {%- endif %}
-
+  {%- comment -%} Older posts keep their address but are not listed; ask search engines to skip them. {%- endcomment -%}
+  {%- if page.collection == 'posts' and page.section != 'work' -%}
+    {%- assign slug = page.url | split: '/' | last | remove: '.html' -%}
+    {%- assign listed = site.data.writing | where: 'slug', slug | size -%}
+    {%- if listed == 0 %}
+  <meta name="robots" content="noindex">
+    {%- endif -%}
+  {%- endif %}
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+  {% include analytics.html %}
 </head>

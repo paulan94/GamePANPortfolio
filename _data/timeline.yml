@@ -1,54 +1,22 @@
-- title: Senior Game Designer - Drop Fake
-  from: 2024
-  to: present
-  description: Senior combat designer on DCKO, a 2v2 tag-team PvP fighter on the DC Comics license, built in Unity. I own character kit design and implementation from paper designs through playable prototypes and tuning, partnering with engineering, animation, and VFX to deliver responsive, readable combat. I've also contributed heavily to the FTUE, building tutorial flows that teach mechanics clearly and support retention.
-
-
-- title: Game Designer - NetherRealm Studios
-  from: 2023
-  to: 2024
-  description: Designed and implemented characters and character abilities using UE5 Blueprints.
-               Maintained and updated design docs, wiki pages for items and characters.
-               Worked with engineers, animators, artists, & producers to create a AAA Mortal Kombat mobile experience.
-
-
-- title: Game Designer & Programmer - Rev Dev Studios
-  from: 2020
-  to: 2024
-  description: Managed a team of 3 engineers to create 2 prototype games and a fully released game in Unity.
-               Learned and implemented skills such as sound design, lighting, art direction, animation rigging, etc.
-               Built a turn based action-RPG game and a multiplayer PvP game from the ground up.
-               Designed and prototyped a turn-based mobile RPG game.
-
-
-- title: Software Engineer - Meta/Facebook
-  from: 2021
-  to: 2022
-  description: Worked as a (PHP) backend engineer interfacing with Oculus Quest 2 payments processing portal. 
-               Participated in oncall rotations to maintain, debug and address failures in any part of the shop fulfillment process.
-
-- title: Gameplay Programmer (UE4) - Turn Me Up Games
-  from: 2021
-  to: 2021
-  description: 3 month contract working with Unreal Engine 4 for TMU's unannounced original IP game. 
-               TMU has released ports of popular games such as Borderlands, Tony Hawk's Pro Skater 1+2, Journey to the Savage Planet, and more.
-               Worked on navigation & pathfinding systems for Player/NPC interactions as well as  AI controllers in blueprints.
-               Project Management via ClickUp and SVN for version control.
-
-
-
-- title: Software Engineer -  TrueAccord
-  from: 2019
-  to: 2021
-  description: Core engineer on TrueAccord’s scalability & product operations teams. 
-               Refactored legacy Jenkins CI/CD indexing jobs to use elasticsearch to decrease build times by over 1000%.
-               Developed and maintained software in Scala & Python to automate helpdesk services in Twilio and Zendesk. 
-
-
-- title: Software Engineer -  Boeing
-  from: 2017
-  to: 2018
-  description: Engineered the core functionality for TCP/IP & UDP connections in Python/C++, enabling the US Navy to send,    
-               process, and compress .wav audio data using Python/XML for detecting enemies in anti-submarine warfare. 
-               Built and refactored unit tests in Python and proprietary automated testing scripts, in one case increasing the  
-               efficiency of a production build by reducing its overall file size by 54%.  
+# About page. Titles and dates follow the résumé.
+- when: 2024 to present
+  title: Senior Game Designer, Drop Fake
+  about: Combat design on DCKO, a DC Comics tag-team fighter for phones.
+- when: 2023 to 2024
+  title: Game Designer, NetherRealm Studios
+  about: "Playable characters for Mortal Kombat: Onslaught, in Unreal Engine 5."
+- when: 2021 to 2023
+  title: Founder and Game Designer, Rev Dev Studios
+  about: Windwalker, a monster-collector RPG, from concept to Steam release.
+- when: 2021 to 2022
+  title: Software Engineer, Meta
+  about: The backend for the Oculus Quest payments portal.
+- when: "2021"
+  title: Gameplay Programmer, Turn Me Up Games
+  about: AI navigation in Unreal Engine 4, on a three-month contract.
+- when: 2019 to 2021
+  title: Software Engineer, TrueAccord
+  about: Automated helpdesk work in Scala and Python.
+- when: 2017 to 2018
+  title: Software Engineer, Boeing
+  about: Networking code for US Navy audio data, in Python and C++.

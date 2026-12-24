@@ -93,8 +93,8 @@
             <p class="label">Soft launch now · Worldwide February 25, 2027</p>
             <h2>DCKO</h2>
             <p class="meta">Senior Game Designer, Combat · Drop Fake · Unity · 2024–present</p>
-            <p class="body">A 2v2 tag-team PvP fighter on the DC Comics license. I lead combat design, from the first pitch through live tuning.</p>
-            <p class="meta">Public footage only. Unreleased characters and mechanics are under NDA.</p>
+            <p class="body">A 2v2 tag-team PvP fighter on the DC Comics license. I lead combat design, from blank page to live tuning.</p>
+            <p class="meta">Public footage only.</p>
             <a class="more" href="{{ '/blog/dropfake-portfolio' | relative_url }}">Read the DCKO case study →</a>
           </article>
           <article class="beat" data-hold="3" data-seg="Combat model">
@@ -242,10 +242,10 @@
         <h2><span class="w-fn">Undercard</span><span class="w-pl">More games</span></h2>
         <p class="sub">Games I designed and programmed myself or with a small team.</p>
       </div>
-      {%- assign under = site.projects | where_exp: "p", "p.category != 'pro'" | sort: 'order' -%}
+      {%- assign under = site.projects | where_exp: "p", "p.order > 2" | sort: 'order' -%}
       {%- assign n = 0 -%}
       {%- for project in under -%}
-      {%- if project.early -%}{%- continue -%}{%- endif -%}
+      {%- if project.order > 6 -%}{%- continue -%}{%- endif -%}
       {%- assign n = n | plus: 1 -%}
       {%- if project.case_study -%}{%- assign url = project.case_study | relative_url -%}{%- else -%}{%- assign url = project.url | relative_url -%}{%- endif -%}
       {%- assign img = project.image -%}{%- unless img contains '://' -%}{%- assign img = img | relative_url -%}{%- endunless %}
@@ -260,7 +260,7 @@
       <p class="early">
         <span class="label">Earlier</span>
         {%- for project in under -%}
-        {%- unless project.early -%}{%- continue -%}{%- endunless -%}
+        {%- unless project.order > 6 -%}{%- continue -%}{%- endunless -%}
         {%- if project.case_study -%}{%- assign url = project.case_study | relative_url -%}{%- else -%}{%- assign url = project.url | relative_url -%}{%- endif %}
         <a href="{{ url }}">{{ project.name }} <i>{{ project.year | replace: ' to ', '–' }}</i></a>
         {%- endfor %}
@@ -273,12 +273,4 @@
   <a href="#mko" data-to="mko" aria-label="Mortal Kombat: Onslaught">MK<span class="x">: Onslaught</span></a>
   <a href="#undercard" data-to="undercard" aria-label="More games">More<span class="x">&nbsp;games</span></a>
   <a class="res" href="{{ site.resume_url | relative_url }}" target="_blank" rel="noopener noreferrer">Résumé</a>
-  <div class="themes" role="group" aria-labelledby="dock-theme-l">
-    <span class="theme-l" id="dock-theme-l">Theme</span>
-    <div class="mode">
-      <button type="button" data-mode="arcade">Fight Night</button>
-      <button type="button" data-mode="plain">Plain</button>
-    </div>
-    <button class="to-stream" type="button" data-look="stream">Stream</button>
-  </div>
 </nav>

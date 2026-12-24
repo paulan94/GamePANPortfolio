@@ -1,0 +1,87 @@
+/* ---------- Intro overlay ---------- */
+.pan-intro-lock {
+  overflow: hidden;
+  scrollbar-gutter: stable; /* no sideways jump when the scrollbar returns */
+}
+.pan-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  outline: none;
+  opacity: 1;
+  transition: opacity 250ms linear; /* same length as FADE_MS in intro.js */
+  touch-action: none;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pan-intro.is-leaving { opacity: 0; }
+
+.pan-intro__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* Prompt in the middle, sound at the right, both clear of notch and home bar. */
+.pan-intro__bar {
+  position: absolute;
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 44px;
+  font: 500 16px/1.25 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.pan-intro__prompt {
+  grid-column: 2;
+  margin: 0;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, .72);
+  opacity: 0;
+  transition: opacity 250ms linear;
+}
+.pan-intro__prompt.is-shown { opacity: 1; transition-duration: 80ms; }
+
+.pan-intro__sound {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #000;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pan-intro__sound[hidden] { display: none; }
+.pan-intro__sound:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Phone upright: the 16:9 picture is a band across the middle, so sit just under it. */
+@media (orientation: portrait) {
+  .pan-intro__bar {
+    top: min(calc(50% + 28.125vw + 12px), calc(100% - 116px - env(safe-area-inset-bottom)));
+    bottom: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: 44px 44px;
+    row-gap: 12px;
+    justify-items: center;
+  }
+  .pan-intro__prompt { grid-column: 1; grid-row: 1; }
+  .pan-intro__sound { grid-column: 1; grid-row: 2; justify-self: center; }
+}
+

@@ -14,7 +14,7 @@ With this system set, I began to come up with item level gains for each of the p
 
 In hopes to simplify things for myself, I created a spreadsheet that helped me visualize every class' base stat gain as they leveled, shown below.
 
-{% include elements/figure.html image="https://i.imgur.com/QhMW0WR.png" caption="Class specific stat gains per level!" %}
+{% include elements/figure.html image="/assets/img/posts/QhMW0WR.webp" caption="Class specific stat gains per level!" %}
 
 This sheet helped me calculate average stat levels at a certain level, but it would be hard to know the exact average because I wouldn't know about which items they were using. To get a better sense, I could generate every item type at every level and then average them to get a general sense of stat increases by level. However, I'm not convinced that would be extremely beneficial because different classes would use different items. I was able to create rough estimates to understand where stats could be at certain levels, and get a sense of how powerful a passive ability would be upon level of acquisition, as well as at max level. With this I could make some abilities start out weaker, but gradually become very useful at later levels.
 
@@ -32,7 +32,7 @@ This week I made a few changes to item generation, as one might expect with all 
 I had a good sense of how our items would look like in terms of power level, but I wanted to make sure I validated my work. I created a Unity Editor tool to allow myself to generate 100s of items at once with varying parameters like item type, min/max level, item rarity, etc. After generating 500 items at the highest rarity, 15/500(3%) items had duplicate stats, which gave me a good sense of the likelihood of duplicate stats. I also generated 1000s of items at varying rarities to get an average of power level gain per level.
 
 
-{% include elements/figure.html image="https://i.imgur.com/eWnxYiW.png" caption="Editor Tool for Item Generation" %}
+{% include elements/figure.html image="/assets/img/posts/eWnxYiW.webp" caption="Editor Tool for Item Generation" %}
 
 I also needed to ensure that I was accounting for player's endgame stats. Players shouldn't easily be able to achieve max crit/dodge rates, so I lowered the average stat gain for the highest tier rarity than it was previously. Averaging stats give a good metric for some data driven decisions, but they are by no means the end-all be-all.
 
@@ -45,4 +45,4 @@ With the various changes I mentioned here, it would've been a nightmare to try t
 - Elemental damage stats can only be found on a few item types, and their chances were lowered greatly because it didn't make sense for every player to deal 6 types of damage each regular attack.
 
 
-{% include elements/figure.html image="https://i.imgur.com/Rm6zCi9.png" caption="Passive skills and their estimated item level gains. (Beastmaster OP?)" %}
+{% include elements/figure.html image="/assets/img/posts/Rm6zCi9.webp" caption="Passive skills and their estimated item level gains. (Beastmaster OP?)" %}

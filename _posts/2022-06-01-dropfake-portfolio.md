@@ -1,88 +1,74 @@
 ---
+layout: case
 title: DCKO
-tags: [Dropfake]
-style: fill
-color: info
-description: Senior Game Designer, Combat, on DCKO at Drop Fake
+lede: A 2v2 tag-team PvP fighter on the DC Comics license, built for phones. I lead combat design, from blank page to live tuning.
+description: Combat design on DCKO, a DC Comics tag-team fighter for phones, by Paul An, Senior Game Designer at Drop Fake.
+image: /assets/img/dcko-splash.webp
+section: work
 date: 2026-01-15
 permalink: /blog/dropfake-portfolio
 ---
 
-##### Last updated December 9, 2026
-
-{% include elements/figure.html image="/assets/img/dcko-splash.webp" caption="DCKO, a DC Comics tag-team mobile fighter" %}
+{% include elements/youtube.html id="2YC7nGcrUKI" title="DCKO announcement trailer" caption="Official announcement trailer" %}
 
 {% include elements/glance.html rows="Role=Senior Game Designer, Combat|Studio=Drop Fake|Engine=Unity|Dates=2024 to present|Status=Soft launch; worldwide February 25, 2027" %}
 
-<p class="jump"><a href="#the-game">The game</a><a href="#character-kits">Character kits</a><a href="#systems-design">Systems design</a><a href="#technical-range">Technical range</a><a href="#ftue-and-onboarding">FTUE</a><a href="#how-i-work">How I work</a><a href="#a-note-on-ai">AI</a></p>
+DCKO is a tag fighter for phones. One character is on the field at a time, the partner contributes from off-field, and a shared gauge pays out a combination attack between the two. Fights last 30 to 60 seconds, and players fight each other live.
 
-I'm the senior combat designer on DCKO, a WB/DC licensed 2v2 tag-team fighter with real-time PvP. It's live in soft launch across five countries and launches worldwide on February 25, 2027. I've led the design for most of the roster and defined the combat rules and timings the rest of the game is built on. I carry features from a blank page through prototype, tuning, launch, and live hotfixes.
-
-I came to design from software engineering: Meta, Boeing, and startups, then gameplay engineering. When a feature needs a tool, a script, or a fix in backend data, I build it myself rather than wait in a queue. The engineering makes me fast. The design calls are the job.
-
----
-
-## The game
-
-DCKO is a tag fighter built for phones. One character is on the field at a time, the partner contributes from off-field, and a shared gauge pays out a combination attack between the two. Fights last 30 to 60 seconds, and players fight each other live.
-
-The tag is the core design constraint. Every kit has to read clearly on its own and create real interplay with whoever it hands off to: on-field versus off-field roles, and what one character sets up for the next. That interplay is where the most interesting design lives, and where most of my work has been.
-
-{% include elements/clips.html files="tag-ins,assists" names="Tag-ins,Assists" caption="Official clips. The footage is the whole team's work; my part is the rules behind it." %}
-
----
+The tag is the core design constraint. Every kit has to read clearly on its own and create real interplay with whoever it hands off to. That interplay is where the most interesting design lives, and where most of my work has been.
 
 ## Character kits
 
-Kits are the bulk of my work. I take each one from a blank page to live.
+Kits are the bulk of my work, and I take each one from a blank page to live. I've designed more than ten, each built around a defined role and a readable counter. Six of them:
 
-One that is public: The Flash. I led his design, with help from my peers.
+{% include elements/kits.html %}
 
-{% include elements/youtube.html id="kiZbekoQ3Pk" title="The Flash: Legend Spotlight trailer" caption="The Flash, official Legend Spotlight trailer" %}
+I also led The Flash's design, with help from my peers.
+
+{% include elements/youtube.html id="kiZbekoQ3Pk" title="The Flash, Legend Spotlight trailer" caption="The Flash, official Legend Spotlight trailer" %}
 
 ### A full rebuild in six weeks
 
-The clearest example is a kit I restarted from the ground up and had shipping about six weeks later. The character has two modes and one identity: in one she takes her team's pain, and in the other she makes the opponent share hers. The kit needed a new stacking curse status, a white health sustain system, and the game's first character-unique Super Move. That Super became the template for the unique Supers the team is building next. After launch her assist was jumping in at the wrong moments, so I reworked the trigger and shipped it as a hotfix.
+I restarted one kit from the ground up and had it shipping about six weeks later. The character has two modes and one identity: in one she takes her team's pain, and in the other she makes the opponent share hers. The kit needed a new stacking curse status, a white health sustain system, and the game's first character-unique Super Move. That Super became the template for the unique Supers the team is building next. After launch her assist was jumping in at the wrong moments, so I reworked the trigger and shipped it as a hotfix.
 
 ### A kit built on risk
 
 Another kit runs on a deal system. The character strikes one of three rotating pacts, gets the buff up front, and keeps it for the fight only by meeting a skill condition inside a time window. Fail, and he takes on debt that compounds. Each deal's debt is eased by the next deal in the rotation, so a bad spiral always has a designed way out. Clear all three and a fourth pact opens up: the biggest payoff in the kit, with a failure state that resets everything.
 
-### New characters and reworks
+## The rules every character plays by
 
-I owned the team's first brand-new character from kickoff: creative reference, a breakdown of gameplay and presentation do's and don'ts, then the full kit. I also rework older kits to sharpen their niche, so they stay worth bringing as the roster grows.
+I set the combat rules under the kits, with engineering and design direction: tag and assist rules, the meter economy, and the frame-data standards each kit is built to.
 
-### Rules I design by
+{% include elements/clips.html files="tag-ins,assists,specials,tag-team-supers,combos,throws" names="Tag-ins: the bench joins the combo,Assists: automatic support from the bench,Super Moves: meter spent on one big hit,Tag-team Supers: both fighters at once,Combos: light taps then heavier swipes,Throws: beat a block or tech out" caption="Official clips. The footage is the whole team's work; my part is the rules behind it." %}
 
-- Stacks should pay off on spend and transition moments, not passive hoarding.
-- A setup character reads only their own conditions, but their payoff amplifies the whole team. That keeps the engine strong without tangling it into everyone else's kit.
-- Niches are healthy. A kit that crushes damage-over-time teams and is fine elsewhere makes a better roster than another generalist, as long as nobody is dead on arrival outside their niche.
-- Assists are automatic, so the trigger condition is the whole design.
-- Counterplay ships with the power. A strong defensive tool like a parry stun needs an answer players can see and execute, or the matchup turns into a coin flip.
+**Assists are automatic, so the trigger condition is the whole design.**
 
----
+**Neutral comes from frame data, not feel.** A blocked light ender is tuned to be punishable by a light, but not a medium.
 
-## Systems design
+{% include elements/framedata.html %}
 
-Underneath the kits are the systems that keep a growing roster coherent, readable, and cheap to extend. I've built or reworked most of them.
+### A frame-data audit across the roster
+
+I audited special moves across every character, grunt, and drone variant, then standardized hit frames and slide distances so specials reliably connect after enders. Then I reworked light and medium timings (hitstun, blockstun, slides, knockback), validated them on a pilot batch, and propagated them across the full roster myself.
+
+### Principles
+
+**Counterplay ships with the power.** A strong defensive tool like a parry stun needs an answer players can see and execute, or the matchup turns into a coin flip.
+
+**Check the totals, not just the cells.** I ran an energy gain pass across every attack type, for attacker and defender. Auditing the totals showed it overshooting and hitting attackers harder than defenders. I flagged it and made the remaining calls row by row rather than ship a rounding artifact.
+
+## Building it
+
+I came to design from software engineering, so when a feature needs a tool, a script or a fix in backend data, I build it myself. I prototype and implement kits in Unity's visual scripting, and use AI tools to cut the time from idea to playable by 75%. The team ships a new character every month.
+
+<details class="more" markdown="1">
+<summary>More detail: classes, status effects, progression, tutorials, tools and process</summary>
 
 ### Class framework
 
 I helped establish a four-class model that gives every character a clear mechanical identity and a clear job on a team: raw damage, sustain, evasion and tempo, or setup and debuff. Classes aren't cosmetic tags. They set expectations for what a kit is for and give the team a shared vocabulary for pitching, reviewing, and tuning.
 
 I maintain the class profiles underneath it: role, energy behavior, the soft-counter wheel, and which classes get Unstoppable, unblockables, and throw escapes. That keeps classes from bleeding into each other as the roster grows.
-
-### Combat rules and frame data
-
-I built the reusable combat patterns new characters inherit: combo and cancel windows, defensive counters, and simple resource rules. A new kit starts on proven scaffolding, with no need to reinvent timing and state tracking, which cuts implementation time and the surface area for bugs.
-
-I own much of the frame-level tuning too. I audited special moves across every character, grunt, and drone variant, then standardized hit frames and slide distances so specials reliably connect after enders. The findings went out as a breakdown per discipline (animation, VFX, and gameplay) rather than one long bug list.
-
-Then I reworked light and medium timings (hitstun, blockstun, slides, knockback), validated them on a pilot batch, and propagated them across the full roster myself. Neutral comes from frame data, not feel: a blocked light ender is tuned to be punishable by a light, but not a medium.
-
-{% include elements/framedata.html %}
-
-{% include elements/clips.html files="combos,throws" names="Combos,Throws and techs" %}
 
 ### Status effects
 
@@ -96,25 +82,23 @@ I design, document, and implement the systems that sit on top of kits: how a cha
 
 On top of the curve sit five milestone bonuses. The last one can be transformative, but it never deletes counterplay. I've written full bonus sets for a large share of the roster, with separate tracks per rarity variant and the tunable thresholds engineering and content build against.
 
-### Energy economy
-
-I ran a system-wide energy gain pass across every attack type, on both the attacker and defender side. Naive rounding left cells unchanged, so I moved to floor rounding. Auditing the totals then showed the pass overshooting and hitting attackers harder than defenders.
-
-That shifts momentum and comeback pacing, not just how fast meter fills. I flagged it and made the remaining calls row by row rather than ship a rounding artifact.
-
-{% include elements/clips.html files="specials,tag-team-supers" names="Super Moves,Tag-team Supers" %}
-
 ### Tag-team systems
 
 Because the game is built on tagging, a lot of my design happens between two characters: how the off-field partner contributes, what triggers a hand-off, and how to keep it readable when it could easily become a soup of hidden triggers. I've driven the definition and rework of these shared systems with engineering and design direction, including hard cuts when a mechanic was too opaque or too costly to support. (It always hurts.)
 
 Some pairs are built as deliberate loops: one character's burn feeds the other's magic damage, which keeps the burn going. Those get tuned as one system, not character by character. I also pressure-test other designers' system proposals before they reach production.
 
----
+### New characters and reworks
 
-## Technical range
+I owned the team's first brand-new character from kickoff: creative reference, a breakdown of gameplay and presentation do's and don'ts, then the full kit. I also rework older kits to sharpen their niche, so they stay worth bringing as the roster grows.
 
-My engineering background is there to multiply the design work. In practice:
+### Tutorials
+
+I built the first-time user experience to teach through play instead of front-loading rules, so new players hit less friction and reach their first real fight faster. I author the tutorial flows directly in visual scripting graphs.
+
+That includes coaching on dropped combos, and a guided-hands fallback that freezes time and only accepts the right input after repeated misses. Most of the design is in the sequencing: the combo-ender medium is taught later, in context, rather than bundled with the dash-in medium.
+
+### Tools and automation
 
 - **Tools.** I build in-engine Unity tools that cut iteration time for designers, animators, and artists.
 - **Automated QA.** I built LLM-driven QA: always-on agents that run on intervals and check gameplay against defined standards, so regressions surface without anyone going looking.
@@ -126,17 +110,7 @@ My engineering background is there to multiply the design work. In practice:
 
 **Tools and tech:** Unity, C#, UE5, Gameplay Ability System, Blueprint, visual scripting, Python, LLM APIs and agent tooling, Jira.
 
----
-
-## FTUE and onboarding
-
-I built the first-time user experience to teach through play instead of front-loading rules, so new players hit less friction and reach their first real fight faster. I author the tutorial flows directly in visual scripting graphs.
-
-That includes coaching on dropped combos, and a guided-hands fallback that freezes time and only accepts the right input after repeated misses. Most of the design is in the sequencing: the combo-ender medium is taught later, in context, rather than bundled with the dash-in medium.
-
----
-
-## How I work
+### How I work
 
 I carry features end to end and coordinate the cross-discipline work myself (animation timing, VFX clarity, code hooks) instead of throwing a doc over a wall.
 
@@ -153,28 +127,12 @@ Beyond my own features:
 - **Launch.** I've contributed to launch planning: trailer benchmarking, pre-registration strategy, creator targeting, and community sentiment across fighting game and mobile audiences.
 - **Genre knowledge.** I keep a working read on the competitive field (Marvel Contest of Champions, Injustice mobile, 2XKO, Invincible VS) and a taxonomy of comeback mechanics I draw on when tuning momentum.
 
----
-
-## A note on AI
+### AI tools
 
 I use AI tooling every day for code generation, notes, documentation, and exploring ideas. It speeds up the parts of the job that aren't judgment, and the judgment stays mine.
 
 The biggest thing I've built with it at work is a suite of interconnected AI skills that encode the game's rules: combat system and frame data, class profiles, the full status catalog, the kit design framework, progression rules, ability string formatting, and tutorial authoring patterns. Knowledge that used to live in my head is now something the whole team can query ("is this on-class?", "does this status exist?", "can the engine do this?") without pulling me into a thread. Nobody assigned it. I built it because that information didn't exist anywhere else.
 
-Outside work I build with LLMs constantly, mostly to learn where agents hold up and where they break:
+</details>
 
-- A personal assistant on a Python server and the Claude API, wired into my calendar, email, and spreadsheets.
-- An autonomous pipeline that turns trending search topics into short informational videos, each one built to improve on the last.
-- A god sim where villages forage, keep warm, and advance technologically on their own, built as an exercise in agent-driven development.
-
----
-
-## Under NDA
-
-Unreleased characters and mechanics are covered under NDA for now. I'm happy to walk through detailed design work, tradeoffs, and specific contributions in a private conversation.
-
-## Links
-
-[Official Game Page](https://playdcko.com/)
-
-[Official Studio Site](https://www.dropfake.com/)
+[Official game page](https://playdcko.com/) · [Drop Fake](https://www.dropfake.com/)

@@ -2,11 +2,34 @@
 layout: default
 permalink: /
 ---
-{%- comment -%}
-  The homepage carries two versions of itself. The stream look shows home/stream.html; the
-  fight-night and plain looks show home/landing.html. CSS in stream-base.css hides the other.
-{%- endcomment -%}
-{% include home/stream.html %}
-<div class="fn-home">
-{% include home/landing.html %}
-</div>
+<section class="wrap hero">
+  <h1>{{ site.author.name }}</h1>
+  <p class="hero-role">Senior Game Designer, Combat</p>
+  <ul class="hero-links">
+    <li><a href="{{ site.resume_url | relative_url }}">Résumé</a></li>
+    <li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a></li>
+    <li><button class="replay" id="replay-intro" type="button" hidden>Replay intro</button></li>
+  </ul>
+</section>
+
+<section class="wrap" aria-labelledby="worked-on">
+  <h2 class="label" id="worked-on">Worked on</h2>
+  <ul class="credits">
+    <li class="credit">
+      <img src="{{ '/assets/img/logos/dc.svg' | relative_url }}" alt="DC logo" width="112" height="112">
+      <div>
+        <h3><a href="{{ '/blog/dropfake-portfolio' | relative_url }}">DCKO</a></h3>
+        <p>Senior Game Designer, Combat<br>Drop Fake, 2024 to present</p>
+        <span class="go" aria-hidden="true">See my work on DCKO</span>
+      </div>
+    </li>
+    <li class="credit">
+      <img src="{{ '/assets/img/logos/netherrealm.svg' | relative_url }}" alt="NetherRealm Studios logo" width="112" height="112">
+      <div>
+        <h3><a href="{{ '/blog/mko-portfolio' | relative_url }}">Mortal Kombat: Onslaught</a></h3>
+        <p>Game Designer<br>NetherRealm Studios, 2023 to 2024</p>
+        <span class="go" aria-hidden="true">See my work on Onslaught</span>
+      </div>
+    </li>
+  </ul>
+</section>

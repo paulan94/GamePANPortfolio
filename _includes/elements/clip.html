@@ -1,0 +1,6 @@
+<div class="clips clips-one">
+  <figure>
+    <video muted loop playsinline controls preload="none" poster="{{ include.poster | relative_url }}" style="aspect-ratio:{{ include.ratio | default: '1.7778' }}" src="{{ include.src | relative_url }}" aria-label="{{ include.label }}, gameplay clip"></video>
+  </figure>
+  <p class="clips-note"><button class="clips-toggle" type="button" hidden>Pause clip</button>{% if include.caption %}<span>{{ include.caption }}</span>{% endif %}</p>
+</div>

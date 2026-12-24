@@ -11,7 +11,7 @@ description: More updates after playtesting
 In this post, I highlight some of the biggest recent changes after more rigorous playtesting. I further balanced skills, made combat more fun & engaging, and used our monster database to better balance stats.
 
 
-{% include elements/figure.html image="https://i.imgur.com/ggDkFsM.png" caption="Tracking manual playtest sessions" %}
+{% include elements/figure.html image="/assets/img/posts/ggDkFsM.webp" caption="Tracking manual playtest sessions" %}
 
 ## Skill Balancing
 In the last blog post, I mentioned how I had to nerf "target all" offensive abilities because they were doing too much damage relative to their single target counterparts. Well, I further reduced most of those abilities after testing with various classes. When designing the skills system, we want the player to use different skills at different times, and not have one or two skills be repeated too often. There is some exception to that rule, but it is generally true. When target all abilities were too powerful, it became apparent that the player should just use them whenever they could. Often times, they would just completely wipe the enemy's side with one use. 
@@ -34,7 +34,7 @@ This occurred because when monsters were being generated, there was a higher bia
 So, I turned more monsters into spellcasters, and regenerated the monsters until I felt that the balance between physical and magical damages was at a good place.
 
 
-{% include elements/figure.html image="https://i.imgur.com/x71Yb4f.png" caption="Tracking the various monsters on spreadsheets" %}
+{% include elements/figure.html image="/assets/img/posts/x71Yb4f.webp" caption="Tracking the various monsters on spreadsheets" %}
 
 
 

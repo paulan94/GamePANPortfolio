@@ -5,7 +5,7 @@ description         : >-
 resume_url          : /assets/PaulAn_Resume_Game_Design.pdf
 # baseurl             : ""                     # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
 repository          : paulan94/paulan94.github.io     # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
-remote_theme        : YoussefRaafatNasry/portfolYOU
+# The site has its own layouts and styles now; the portfolYOU theme is no longer used.
 open_new_tab        : false                             # Opens external URLs in new tab (works for posts, projects and navbar only)
 
 
@@ -107,3 +107,10 @@ exclude:
   - "Knight PNG"
   - "Effect & FireBalls"
   - "Photos-1-001*"
+  - assets/GameResumePaulAn2023.pdf                       # superseded by PaulAn_Resume_Game_Design.pdf
+  - assets/img/dcko-hero.webp
+  - assets/sprites                                        # no longer used by any page
+  - .claude
+  # unused template pages: kept in the repo, not published
+  - pages/tags.html
+  - pages/search.json

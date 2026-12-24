@@ -1,0 +1,7 @@
+<div class="kits">
+  {%- assign slugs = "batman,green-lantern,constantine,catwoman,zatanna,blue-beetle" | split: ',' -%}
+  {%- assign names = "Batman,Green Lantern,Constantine,Catwoman,Zatanna,Blue Beetle" | split: ',' -%}
+  {%- for s in slugs %}
+  <figure><img src="{{ '/assets/img/sm/kit-' | append: s | append: '.webp' | relative_url }}" alt="{{ names[forloop.index0] }} in DCKO" loading="lazy"><figcaption>{{ names[forloop.index0] }}</figcaption></figure>
+  {%- endfor %}
+</div>

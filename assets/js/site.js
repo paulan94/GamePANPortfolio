@@ -1,43 +1,40 @@
-/* Site-wide controls: the light/dark toggle (plain look only), the switch into or out of the
-   stream look, and, on every page except the homepage, the fight-night / plain switch. The
-   homepage's own script owns that last switch there because it has to keep the reader's place
-   while the layout changes. */
+/* Gameplay clips and trailers. Without this file the clips keep their own controls and the
+   trailers are plain links to YouTube. */
 (function () {
-  var root = document.documentElement;
-  function each(list, fn) { [].forEach.call(list, fn); }
+  'use strict';
+  function each(sel, fn, root) { [].forEach.call((root || document).querySelectorAll(sel), fn); }
 
-  var theme = document.getElementById('theme-toggle');
-  if (theme) theme.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
+  // Clips in a group play together while they are on screen. One button pauses the group.
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  each('.clips', function (group) {
+    var vids = [].slice.call(group.querySelectorAll('video')), button = group.querySelector('.clips-toggle'), on = !calm, seen = false;
+    function apply() {
+      vids.forEach(function (v) {
+        if (on && seen) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      });
+      button.textContent = (on ? 'Pause clip' : 'Play clip') + (vids.length > 1 ? 's' : '');
+    }
+    vids.forEach(function (v) { v.removeAttribute('controls'); });
+    button.hidden = false;
+    button.addEventListener('click', function () { on = !on; apply(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; apply(); }, { rootMargin: '120px 0px' }).observe(group);
+    } else { seen = true; }
+    apply();
   });
 
-  // Moving to or from the stream look reloads the page: the stream homepage and the fight-night
-  // homepage are separate engines, and a reload is the simplest way to never run both.
-  each(document.querySelectorAll('[data-look]'), function (b) {
-    b.addEventListener('click', function () {
-      try { localStorage.setItem('pf-mode', b.getAttribute('data-look')); } catch (e) {}
-      // A ?mode= in the address would override the saved choice, so it is dropped. Without one a
-      // plain reload is needed: assigning the same address with a # in it would only jump.
-      if (location.search) location.href = location.pathname + location.hash; else location.reload();
+  // Trailers: a still and a play button. YouTube loads only after a press.
+  each('.trailer', function (box) {
+    box.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; // let "open in new tab" work
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-id') + '?autoplay=1&rel=0';
+      f.title = box.getAttribute('data-title');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.parentNode.replaceChild(f, box);
+      f.focus();
     });
   });
-
-  if (document.body.classList.contains('home')) return;
-
-  function label() {
-    var plain = root.classList.contains('plain');
-    each(document.querySelectorAll('.swap'), function (b) { b.textContent = plain ? 'Fight Night' : 'Plain'; });
-  }
-  each(document.querySelectorAll('.swap'), function (b) {
-    b.addEventListener('click', function () {
-      var next = root.classList.contains('plain') ? 'arcade' : 'plain';
-      root.classList.remove('arcade', 'plain');
-      root.classList.add(next);
-      try { localStorage.setItem('pf-mode', next); } catch (e) {}
-      label();
-    });
-  });
-  label();
 })();

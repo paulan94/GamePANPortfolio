@@ -2,6 +2,6 @@
   {%- assign slugs = "cyrax,cyber-smoke,cyber-sub-zero,klassic-kabal,mk1-scorpion,mk1-kenshi,peacemaker" | split: ',' -%}
   {%- assign names = "Cyrax,Cyber Smoke,Cyber Sub-Zero,Klassic Kabal,MK1 Scorpion,MK1 Kenshi,Peacemaker" | split: ',' -%}
   {%- for s in slugs %}
-  <figure><img src="{{ '/assets/img/mko/' | append: s | append: '.jpg' | relative_url }}" alt="{{ names[forloop.index0] }} in Mortal Kombat: Onslaught" loading="lazy"><figcaption>{{ names[forloop.index0] }}</figcaption></figure>
+  <figure><img src="{{ '/assets/img/sm/' | append: s | append: '.webp' | relative_url }}" alt="{{ names[forloop.index0] }} in Mortal Kombat: Onslaught" loading="lazy"><figcaption>{{ names[forloop.index0] }}</figcaption></figure>
   {%- endfor %}
 </div>

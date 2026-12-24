@@ -74,7 +74,7 @@ ultra rare:  multiplier = 1.3f * 5 stats = 6.5x 		**1.7 diff**
 
 In the old multiplier, I didn't think too much about how the item stats differed from one another. Upon closer examination, I realized that the stat differences weren't as consistent as I'd want, so I did some calculations and came up with the above new multiplier. 
 
-{% include elements/figure.html image="https://i.imgur.com/i4X6w63.png" caption="This change will lower the power disparity of items based on rarity. " %}
+{% include elements/figure.html image="/assets/img/posts/i4X6w63.webp" caption="This change will lower the power disparity of items based on rarity. " %}
 
 
 
