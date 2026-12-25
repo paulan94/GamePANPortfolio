@@ -3,18 +3,6 @@
 {% include head.html %}
 <body>
   {%- assign ver = site.github.build_revision | default: site.time | date: '%s' %}
-  {%- if page.url == '/' %}
-  <!-- First thing in the body, so the page does not flash before the intro. It plays once per visitor. -->
-  <script src="{{ '/assets/js/intro.js' | relative_url }}?v={{ ver }}"></script>
-  <script>
-  if (window.PanIntro) PanIntro.init({
-    src: '{{ '/assets/video/intro/intro.mp4' | relative_url }}',
-    srcSmall: '{{ '/assets/video/intro/intro-720.mp4' | relative_url }}',
-    srcLarge: '{{ '/assets/video/intro/intro-1440.mp4' | relative_url }}',
-    replayButton: '#replay-intro'
-  });
-  </script>
-  {%- endif %}
   <a class="skip" href="#main">Skip to content</a>
   {% include header.html %}
   <main id="main" tabindex="-1">

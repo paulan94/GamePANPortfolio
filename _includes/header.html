@@ -3,6 +3,7 @@
   <nav aria-label="Main">
     <ul>
       <li><a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' or page.section == 'work' %} aria-current="{% if page.url == '/projects/' %}page{% else %}true{% endif %}"{% endif %}>Work</a></li>
+      <li><a href="{{ '/experiments/' | relative_url }}"{% if page.url == '/experiments/' %} aria-current="page"{% endif %}>Experiments</a></li>
       <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.section == 'writing' %} aria-current="{% if page.url == '/blog/' %}page{% else %}true{% endif %}"{% endif %}>Writing</a></li>
       <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a></li>
       <li><a href="{{ site.resume_url | relative_url }}">Résumé</a></li>

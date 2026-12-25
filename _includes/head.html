@@ -19,7 +19,11 @@
   <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ ver }}">
   {%- if page.url == '/' %}
-  <link rel="stylesheet" href="{{ '/assets/css/intro.css' | relative_url }}?v={{ ver }}">
+  <script>/* the name waits for its entrance, but never for long */{const c=document.documentElement.classList,q=location.search,n=(performance.getEntriesByType('navigation')[0]||{}).type;let s=false,o=false;try{s=localStorage.getItem('take3')==='seen'}catch(e){}try{o=!!document.referrer&&new URL(document.referrer).origin===location.origin&&location.protocol!=='file:'}catch(e){}
+  if(!/[?&]rm\b/.test(q)&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&(/[?&](play|man)\b/.test(q)||location.hash.length<2&&(n==='reload'||!s&&!o))){c.add('pre');setTimeout(()=>c.remove('pre'),2500)}}</script>
+  <link rel="stylesheet" href="{{ '/assets/css/take3.css' | relative_url }}?v={{ ver }}">
+  <link rel="preload" as="script" href="{{ '/assets/js/take3.js' | relative_url }}?v={{ ver }}">
+  <noscript><style>#boat span{opacity:1!important}#ctl,#replay,#tune{display:none}</style></noscript>
   {%- endif %}
   {%- comment -%} Older posts keep their address but are not listed; ask search engines to skip them. {%- endcomment -%}
   {%- if page.collection == 'posts' and page.section != 'work' -%}
