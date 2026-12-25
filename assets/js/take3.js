@@ -45,20 +45,29 @@ gl.getExtension('OES_texture_float_linear');if((calm||seen)&&!MAN)finish();
 /* ---------- shapes ---------- */
 const TILE=512,SPAN=1.42,GRID=[3,2];
 function edt1(g,o,st,n,f,v,z){v[0]=0;z[0]=-1e20;z[1]=1e20;f[0]=g[o];for(let q=1,k=0,s=0;q<n;q++){f[q]=g[o+q*st];const q2=q*q;do{const r=v[k];s=(f[q]-f[r]+q2-r*r)/(q-r)/2}while(s<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s;z[k+1]=1e20}for(let q=0,k=0;q<n;q++){while(z[k+1]<q)k++;const r=v[k],d=q-r;g[o+q*st]=f[r]+d*d}}
+/* six letters as distance fields, side by side. no page, no picture: it runs just as well in a worker */
+function fields(edt1,T,SPAN,em,chars,font,canvas){const pp=T/SPAN,n=T*T,W3=T*3,c=canvas(T),m=c.getContext('2d',{willReadFrequently:true}),f=new Float64Array(T),v=new Uint16Array(T),z=new Float64Array(T+1),all=new Float32Array(W3*T*2);let bad=false,full=0;
+ chars.forEach((ch,i)=>{m.font=font.replace('SIZE',(em*pp).toFixed(3));m.textAlign='center';m.textBaseline='alphabetic';m.fillStyle='#fff';const a=new Float64Array(n),b=new Float64Array(n);
+  const base=T/2+pp*.5,set=k=>{m.clearRect(0,0,T,T);m.setTransform(1,0,0,k,T/2,base);m.fillText(ch,0,0);m.setTransform(1,0,0,1,0,0);return m.getImageData(0,0,T,T).data};let d=set(1);
+  /* the font's own hinting leaves some capitals a pixel short: measure what was drawn, and set it again at exactly one cap height */
+  {let top=-1;for(let Y=0;Y<T&&top<0;Y++){let q=0;for(let X=0;X<T;X++)q=Math.max(q,d[(Y*T+X)*4+3]);if(q>20)top=Y+1-q/255}d=set(pp/(base-top))}
+  for(let k=0;k<n;k++){const r=d[k*4+3]/255,q=r>.98?1:r<.02?0:r;if(k<T&&q)bad=true;if(q===1)full++;a[k]=q===1?0:q===0?1e20:Math.max(0,.5-q)**2;b[k]=q===1?1e20:q===0?0:Math.max(0,q-.5)**2}
+  for(const g of[a,b]){for(let X=0;X<T;X++)edt1(g,X,T,T,f,v,z);for(let Y=0;Y<T;Y++)edt1(g,Y*T,1,T,f,v,z)}
+  const ox=(i%3)*T,oy=((i/3)|0)*T;for(let Y=0;Y<T;Y++)for(let X=0;X<T;X++){const k=(T-1-Y)*T+X;all[(oy+Y)*W3+ox+X]=(Math.sqrt(a[k])-Math.sqrt(b[k]))/pp}
+  /* the field is softened by a pixel, or its small steps show as ticks in the highlights */
+  for(const[st,A,B]of[[1,T,T],[W3,T,T],[1,T,T],[W3,T,T]])for(let l=0;l<A;l++){let o=st===1?(oy+l)*W3+ox:oy*W3+ox+l,p=all[o],c=p;for(let X=0;X<B;X++,o+=st){const n=X<B-1?all[o+st]:c;c=all[o];all[o]=(p+2*c+n)/4;p=c}}});
+ return bad||full<n*.3?null:all}
 const FONT=s=>`700 ${s}px "Helvetica Neue",Helvetica,Arial,sans-serif`,c=document.createElement('canvas'),m=c.getContext('2d',{willReadFrequently:true});let em=1;
 function metrics(){m.font=FONT(400);const cap=(m.measureText('P').actualBoundingBoxAscent||287)/400;em=1/cap;
  const kern={PA:-.075,AU:-.02,UL:-.005,AN:-.005};let x=0;for(let i=0;i<WORD.length;i++){const ch=WORD[i];if(ch===' '){x+=.19;continue}if(i&&WORD[i-1]!==' ')x+=(kern[WORD[i-1]+ch]||0)-.03;const w=m.measureText(ch).width/400;G.push({ch,x:x+w/2,w});x+=w}const tot=x;for(const g of G){g.x=(g.x-tot/2)*em;g.w*=em}G.width=tot*em;G.lsb=-m.measureText('P').actualBoundingBoxLeft/400*em;G.ar=G.width-2*G.lsb;$('#name').style.setProperty('--ar',G.ar.toFixed(4))}
-function shapes(){const pp=TILE/SPAN,n=TILE*TILE,out=new Float32Array(n*6),f=new Float64Array(TILE),v=new Uint16Array(TILE),z=new Float64Array(TILE+1);c.width=c.height=TILE;
- let bad=false,full=0;const W3=TILE*3,all=new Float32Array(W3*TILE*2);G.forEach((g,i)=>{m.clearRect(0,0,TILE,TILE);m.font=FONT(em*pp);m.textAlign='center';m.textBaseline='alphabetic';m.fillStyle='#fff';const base=TILE/2+pp*.5,set=k=>{m.clearRect(0,0,TILE,TILE);m.setTransform(1,0,0,k,TILE/2,base);m.fillText(g.ch,0,0);m.setTransform(1,0,0,1,0,0);return m.getImageData(0,0,TILE,TILE).data};let d=set(1);
-  /* the font's own hinting leaves some capitals a pixel short: measure what was drawn, and set it again at exactly one cap height */
-  {let top=-1;for(let Y=0;Y<TILE&&top<0;Y++){let q=0;for(let X=0;X<TILE;X++)q=Math.max(q,d[(Y*TILE+X)*4+3]);if(q>20)top=Y+1-q/255}d=set(pp/(base-top))}const a=new Float64Array(n),b=new Float64Array(n);
-  for(let k=0;k<n;k++){const r=d[k*4+3]/255,q=r>.98?1:r<.02?0:r;if(k<TILE&&q)bad=true;if(q===1)full++;a[k]=q===1?0:q===0?1e20:Math.max(0,.5-q)**2;b[k]=q===1?1e20:q===0?0:Math.max(0,q-.5)**2}for(const g2 of[a,b]){for(let X=0;X<TILE;X++)edt1(g2,X,TILE,TILE,f,v,z);for(let Y=0;Y<TILE;Y++)edt1(g2,Y*TILE,1,TILE,f,v,z)}
-  const ox=(i%3)*TILE,oy=((i/3)|0)*TILE;for(let Y=0;Y<TILE;Y++)for(let X=0;X<TILE;X++){const k=(TILE-1-Y)*TILE+X;all[(oy+Y)*W3+ox+X]=(Math.sqrt(a[k])-Math.sqrt(b[k]))/pp}
-  /* the field is softened by a pixel, or its small steps show as ticks in the highlights */
-  for(const[st,A,B]of[[1,TILE,TILE],[W3,TILE,TILE],[1,TILE,TILE],[W3,TILE,TILE]])for(let l=0;l<A;l++){let o=st===1?(oy+l)*W3+ox:oy*W3+ox+l,p=all[o],c=p;for(let X=0;X<B;X++,o+=st){const n=X<B-1?all[o+st]:c;c=all[o];all[o]=(p+2*c+n)/4;p=c}}});
- if(bad||full<n*.3)return null;const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,W3,TILE*2,0,gl.RED,gl.FLOAT,all);for(const[k,q]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,q);return t}
+const upload=(all,T)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,T*3,T*2,0,gl.RED,gl.FLOAT,all);for(const[k,q]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,q);return t};
+function shapes(){const all=fields(edt1,TILE,SPAN,em,G.map(g=>g.ch),FONT('SIZE'),T=>{c.width=c.height=T;return c});return all&&upload(all,TILE)}
+/* the same letters four times as fine, made in a worker while the first take plays. if that cannot be had, the first ones stay */
+function finer(){if(U*dpr<150)return;const T=1024;try{const src='const edt1='+edt1+';const fields='+fields+';onmessage=e=>{const[T,S,em,ch,f]=e.data;let a=null;try{a=fields(edt1,T,S,em,ch,f,n=>new OffscreenCanvas(n,n))}catch(x){}postMessage(a,a?[a.buffer]:[]);close()}',u=URL.createObjectURL(new Blob([src],{type:'text/javascript'})),w=new Worker(u);
+ w.onmessage=e=>{URL.revokeObjectURL(u);if(!e.data||gl.isContextLost()||document.body.classList.contains('plain'))return;const old=atlas,put=()=>{atlas=upload(e.data,T);gl.deleteTexture(old);if(done)rest()};put()};w.onerror=()=>w.terminate();w.postMessage([T,SPAN,em,G.map(g=>g.ch),FONT('SIZE')])}catch(e){}}
+
 /* what the page can know before there is any 3D: how big the name is, how high it can start, and where Skip goes */
-function fit(w,b){U=w.width/G.ar;CY=w.bottom-b.top;HS=cl(((CY-64)/(1.05*U)-1)/.96,.45,1);$('#name').style.setProperty('--lift',(-H0*HS*100).toFixed(1)+'%');$('#name span').style.fontSize=(U*em).toFixed(2)+'px';document.body.style.setProperty('--sk',Math.round(Math.min(b.bottom+scrollY-68,innerHeight-60))+'px')}
+function fit(w,b){U=w.width/G.ar;CY=w.bottom-b.top;HS=cl(((CY-64)/(1.05*U)-1)/.96,.45,1);$('#name').style.setProperty('--lift',(-H0*HS*100).toFixed(1)+'%');$('#name span').style.fontSize=(U*em).toFixed(2)+'px';document.body.style.setProperty('--sk',Math.round(Math.min($('#play').getBoundingClientRect().bottom+scrollY-44,innerHeight-60))+'px')}
 metrics();{const p=root.contains('pre');root.remove('pre');fit($('#name').getBoundingClientRect(),hero.getBoundingClientRect());if(p)root.add('pre')}
 /* ---------- shaders ---------- */
 const V=`#version 300 es
@@ -88,18 +97,21 @@ float hit(vec3 ro,vec3 rd,float mx_,out int id){float best=mx_;id=-1;for(int i=0
 /* v3, just right: bone-white porcelain under one strip of soft light, standing on black acrylic.
    lit3 is the material and the light. take3 is the floor: a ray either meets a letter, or bounces once off the floor and looks again,
    so the letters are marched from one place in the code only. no shadow rays, no occlusion loops: nothing here can shade anything else */
+float gOc=1.;/* how open the sky is above this point: inner corners keep the lamps out */
 vec3 lit3(vec3 p,vec3 N,vec3 rd){vec3 Lv=vec3(clamp(p.x,-uW*.52,uW*.14)+uKey.x,uKey.yz)-p;float d2=dot(Lv,Lv);vec3 r=reflect(rd,N),K=vec3(1.,.975,.94);
 float E=max(dot(N,Lv)*inversesqrt(d2),0.)*21./d2,fr=.04+.5*pow(1.-max(dot(N,-rd),0.),5.);
 float top=smoothstep(.45,.85,r.y)*(.55+.45*smoothstep(1.,-1.,r.x)),strip=smoothstep(.5,.8,-r.x)*smoothstep(-.4,.1,r.y);
-E*=uLit;float dk=1.-min(uLit,1.),ed=1.+dk*2.6*exp(-pow((p.x-uSw)*.42,2.));E+=dk*.05*exp(-pow((p.x-uSw)*.5,2.))*smoothstep(0.,1.2,p.y);return vec3(.86,.855,.845)*(E*K*mix(vec3(.93,.97,1.04),vec3(1.),smoothstep(0.,1.3,E))+vec3(.020,.022,.027)*(.6+.4*N.y))+fr*(top*40.+strip*8.)*K*ed;}
+E*=uLit;float dk=1.-min(uLit,1.),ed=1.+dk*2.6*exp(-pow((p.x-uSw)*.42,2.));E+=dk*.05*exp(-pow((p.x-uSw)*.5,2.))*smoothstep(0.,1.2,p.y);return vec3(.86,.855,.845)*(E*K*mix(vec3(.93,.97,1.04),vec3(1.),smoothstep(0.,1.3,E))+vec3(.020,.022,.027)*(.6+.4*N.y))+fr*(top*40.+strip*8.)*K*ed*smoothstep(.35,.85,gOc);}
 /* the ring: a wave on the black floor, running out from the foot of the name. returns its slope there; h: how much of it is here */
 float ring(vec2 p,out vec2 dir,out float h){vec2 v=vec2(sign(p.x)*max(abs(p.x)-uW*.5,0.),p.y);float d=length(v),x=d-uRing.x;dir=v/max(d,1e-4);h=uRing.y*(x>0.?exp(-x*x*26.):exp(x*1.35))/(1.+.10*d*d);return h*cos(x*9.5+.5);}
 vec3 take3(vec3 ro,vec3 rd){vec3 c=vec3(0),g=vec3(0);float w=1.,en=0.;
 for(int pass=0;pass<2;pass++){int id;float tf=rd.y<0.?-ro.y/rd.y:1e9,t=hit(ro,rd,min(tf,60.),id);
 if(id>=0){vec3 p=ro+rd*t,q=uM[id]*(p-uO[id]);vec2 e=vec2(.0060,-.0060);vec3 n=normalize(e.xyy*shape(id,q+e.xyy)+e.yyx*shape(id,q+e.yyx)+e.yxy*shape(id,q+e.yxy)+e.xxx*shape(id,q+e.xxx));
 /* the sides take their slope from further apart, or the small steps of the drawn letter show in the light */
-if(abs(n.z)<.6){float r=.024;vec2 g=vec2(shape(id,vec3(q.x+r,q.y,0.))-shape(id,vec3(q.x-r,q.y,0.)),shape(id,vec3(q.x,q.y+r,0.))-shape(id,vec3(q.x,q.y-r,0.)));if(dot(g,g)>1e-6)n=vec3(normalize(g)*sqrt(1.-n.z*n.z),n.z);}
-float k=smoothstep(.28,0.,p.y);c=g+w*(pass==1?mix(exp(-p.y*9.)*k*k,exp(-p.y*1.7),en):1.)*lit3(p,normalize(transpose(uM[id])*n),rd);break;}
+if(abs(n.z)<.6){vec2 g=vec2(0.);for(int k=0;k<12;k++){float a=float(k)*.5236+.26;vec2 v=vec2(cos(a),sin(a));g+=v*shape(id,vec3(q.xy+v*.058,0.));}
+/* an inner corner belongs to one wall or the other, never to a blend that would catch the light */
+vec2 g1=vec2(shape(id,vec3(q.x+.010,q.y,0.))-shape(id,vec3(q.x-.010,q.y,0.)),shape(id,vec3(q.x,q.y+.010,0.))-shape(id,vec3(q.x,q.y-.010,0.)));g=normalize(g+1e-6);g1=normalize(g1+1e-6);g=normalize(mix(g1,g,smoothstep(.90,.985,dot(g,g1))));n=vec3(g*sqrt(max(1.-n.z*n.z,0.)),n.z);}
+gOc=clamp(shape(id,q+n*.055)/.055,0.,1.);float k=smoothstep(.28,0.,p.y);c=g+w*(pass==1?mix(exp(-p.y*9.)*k*k,exp(-p.y*1.7),en):1.)*lit3(p,normalize(transpose(uM[id])*n),rd);break;}
 if(pass==1||tf>59.)break;
 vec3 p=ro+rd*tf;vec2 dr;float hh,wv=ring(p.xz,dr,hh);en=min(hh,1.);float edge=smoothstep(uEnd,uEnd+.45,gS.y);
 vec3 nn=normalize(vec3(-dr.x*wv*.30,1.,-dr.y*wv*.30));rd=reflect(rd,nn);float F=.03+.97*pow(1.-clamp(dot(rd,nn),0.,1.),5.);w=(.14+.30*en*F)*mix(1.,edge,step(.001,hh));
@@ -160,14 +172,14 @@ o=vec4(vec3(.70,.69,.68)*(.16+.84*n)*k*.40*keep,0.);}else if(vK>.5)o=vec4(vC.rgb
 const FO=`#version 300 es
 precision highp float;uniform sampler2D uS;uniform vec2 uRes;uniform float uN,uSplit,uG,uT;out vec4 o;float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec3 S(vec2 u){return texture(uS,u).rgb/uN;}
-void main(){vec2 u=gl_FragCoord.xy/uRes;vec3 c=S(u);if(uSplit>.0005){vec2 d=(u-.5)*uSplit;c.r=S(u+d).r;c.b=S(u-d).b;}
-if(uG>.01){vec3 b=vec3(0);for(int i=0;i<14;i++){float a=float(i)*2.39996,r=sqrt(float(i)+.5)*.0085;b+=max(S(u+vec2(cos(a),sin(a)*uRes.x/uRes.y)*r)-.45,0.);}c+=b/14.*1.5*uG;}
+void main(){vec2 u=gl_FragCoord.xy/uRes;vec3 c=S(u);if(uG>.5){vec2 e=1./uRes;vec3 a0=S(u+vec2(e.x,0.)),a1=S(u-vec2(e.x,0.)),a2=S(u+vec2(0.,e.y)),a3=S(u-vec2(0.,e.y)),lo=min(min(a0,a1),min(min(a2,a3),c)),hi=max(max(a0,a1),max(max(a2,a3),c));c=clamp(c+(c-(a0+a1+a2+a3)*.25)*.18,lo,hi);}if(uSplit>.0005){vec2 d=(u-.5)*uSplit;c.r=S(u+d).r;c.b=S(u-d).b;}
 c=max(c,0.);c=1.-exp(-c*1.18);c=pow(c,vec3(1./2.2));c+=(h(gl_FragCoord.xy+uT)-.5)*.014*smoothstep(0.,.03,max(c.r,max(c.g,c.b)));o=vec4(c,1.);}`;
 function prog(vs,fs){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(p,o);p[t]=o}gl.linkProgram(p);let u=null;const r=v=>{if(!u){u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name.replace('[0]','')]=[gl.getUniformLocation(p,a.name),a.type]}}gl.useProgram(p);for(const k in u){const x=v[k];if(x===undefined)continue;const[l,t]=u[k];if(t===gl.FLOAT)x.length?gl.uniform1fv(l,x):gl.uniform1f(l,x);else if(t===gl.FLOAT_VEC2)gl.uniform2fv(l,x);else if(t===gl.FLOAT_VEC3)gl.uniform3fv(l,x);else if(t===gl.FLOAT_VEC4)gl.uniform4fv(l,x);else if(t===gl.FLOAT_MAT3)gl.uniformMatrix3fv(l,false,x);else{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,x);gl.uniform1i(l,0)}}};
  r.p=p;r.err=()=>gl.getProgramParameter(p,gl.LINK_STATUS)?'':gl.getProgramInfoLog(p)+gl.getShaderInfoLog(p[gl.VERTEX_SHADER])+gl.getShaderInfoLog(p[gl.FRAGMENT_SHADER]);return r}
 const PCx=gl.getExtension('KHR_parallel_shader_compile'),pT=[0,prog(V,F(1)),prog(V,F(2)),prog(V,F(3))],pP=prog(VP,FPt),pO=prog(V,FO);let atlas=null,acc=null,fA=null,aw=0,ah=0,scale=1;
-function size(){const r=hero.getBoundingClientRect();W=Math.round(r.width);H=Math.round($('#stage').getBoundingClientRect().height);dpr=Math.min(devicePixelRatio||1,2);const w=$('#name').getBoundingClientRect(),base=hero.getBoundingClientRect();fit(w,base);CX=w.left-base.left+G.width*U/2-G.lsb*U;{const u=$('.under').getBoundingClientRect();$('.in').style.setProperty('--uh',Math.round($('.in').getBoundingClientRect().bottom-u.top)+'px')}
- const k=Math.min(dpr,Math.sqrt(5.2e6/(W*H)))*scale,cw=Math.max(2,Math.round(W*k)),ch=Math.max(2,Math.round(H*k));if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+function size(still){const r=hero.getBoundingClientRect();W=Math.round(r.width);H=Math.round($('#stage').getBoundingClientRect().height);dpr=Math.min(devicePixelRatio||1,3);const w=$('#name').getBoundingClientRect(),base=hero.getBoundingClientRect();fit(w,base);CX=w.left-base.left+G.width*U/2-G.lsb*U;{const u=$('.under').getBoundingClientRect();$('.in').style.setProperty('--uh',Math.round($('.in').getBoundingClientRect().bottom-u.top)+'px')}
+ /* the picture that stays is drawn at the screen's full resolution. and one of its pixels is exactly one of the screen's: a stretch of half a pixel would soften all of it */
+ const k=still?Math.min(dpr,Math.sqrt(18e6/(W*H))):Math.min(dpr,2,Math.sqrt(5.2e6/(W*H)))*scale,cw=Math.max(2,Math.round(W*k)),ch=Math.max(2,Math.round(H*k));if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}cv.style.width=cw/k+'px';cv.style.height=ch/k+'px';
  if(cw!==aw||ch!==ah){if(acc){gl.deleteTexture(acc);gl.deleteFramebuffer(fA)}aw=cw;ah=ch;acc=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,acc);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA16F,aw,ah);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);fA=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fA);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,acc,0)}}
 const hal=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
 /* the third take's own staging: the camera comes in close as the name lifts into the dark, and the light arrives with the hit */
@@ -189,7 +201,7 @@ function moment(t,j){const look3=cl(look(t)-1),k3=look3>0;const M=new Float32Arr
  if(s.k===3&&s.u>T3.hit){gl.blendFunc(gl.ONE,gl.ONE);pP({...base,uA:atlas,uO:O,uM:M,uTop:ah*2,uTime:s.u-T3.hit,uKind:2,uHit:new Float32Array(16),uPx:.7});gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,1)}
  gl.disable(gl.BLEND)}
 function clear(){gl.bindFramebuffer(gl.FRAMEBUFFER,fA);gl.viewport(0,0,aw,ah);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT)}
-function show(n,t){const s=at(t),g=1-Math.abs(look(t)-1),e=s.k===2?ex(-3.2*Math.max(0,s.u-.3))+.9*ex(-4*Math.max(0,s.u>1.35?s.u-1.35:9)):0;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,aw,ah);pO({uS:acc,uRes:[aw,ah],uN:n,uSplit:0,uG:0,uT:t*60%97});gl.drawArrays(gl.TRIANGLES,0,3)}
+function show(n,t){const s=at(t),g=1-Math.abs(look(t)-1),e=s.k===2?ex(-3.2*Math.max(0,s.u-.3))+.9*ex(-4*Math.max(0,s.u>1.35?s.u-1.35:9)):0;gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,aw,ah);pO({uS:acc,uRes:[aw,ah],uN:n,uSplit:0,uG:done?1:0,uT:t*60%97});gl.drawArrays(gl.TRIANGLES,0,3)}
 /* ---------- the words underneath, and everything else on the page ---------- */
 const lab=$('#lab'),say=$('#say');
 const under=$('.under');let lastLab='',bits=[];
@@ -211,7 +223,7 @@ function setBoat(o){const f=n=>n.toFixed(2);bG.setAttribute('transform',`transla
  $('#rd').setAttribute('d',`M${f(hx)} ${f(hy)}Q${f(hx+13*Math.cos(D+.18))} ${f(hy+13*Math.sin(D+.18))} ${f(tx)} ${f(ty)}`);const ex_=tx+L*Math.sin(R),ey_=ty+L*Math.cos(R);$('#ln').setAttribute('d',`M${f(tx)} ${f(ty)}L${f(ex_)} ${f(ey_)}`);$('#bb').setAttribute('cx',f(ex_));$('#bb').setAttribute('cy',f(ey_))}
 /* arms: degrees from hanging straight down */
 const REST={a:[72,38],r:0};
-function place(){const r=bE.getBoundingClientRect(),b=hero.getBoundingClientRect(),v=(r.top+r.height*.62-b.top-CY)/U,z=v>0?7*v/(.62+v):.2;bD=ringAt(Math.max(.05,z))}
+function place(){const r=$('#boat svg').getBoundingClientRect(),b=hero.getBoundingClientRect(),v=(r.top+r.height*.62-b.top-CY)/U,z=v>0?7*v/(.62+v):.2;bD=ringAt(Math.max(.05,z))}
 function boat(t){const s=at(t),bob=Math.sin(t*1.7)*.7;let o={y:bob,r:Math.sin(t*1.3)*1.1,a:[72+3*Math.sin(t*1.1),38],dip:Math.sin(t*2.2)*1.5};
  if(s.k===2&&!s.back){const u=s.u-.50,T_=.98;/* up he goes, boat and man apart, and both come down where they left */
   if(u>0&&u<T_+.12){const x=Math.min(1,u/T_),h=4*x*(1-x),m=Math.min(1,u/(T_+.12)),hm=4*m*(1-m);o={x:6*Math.sin(x*PI),y:-74*h,r:-360*x*x*(3-2*x),rod:0,a:[150,150],fly:[-15-26*Math.sin(m*PI),-5-112*hm,540*m*m*(3-2*m)-(m>.999?540:0)],a:[120+55*Math.sin(u*38),120+55*Math.sin(u*38+2.2)]}}
@@ -231,12 +243,13 @@ function ui(t){const s=at(t);react(t);boat(t);
  say.style.opacity=s.back?1-ss(.25,.5,s.back):s.k===1?ss(.48,.56,s.u):s.k===2?ss(.92,1.02,s.u):ss(T3.hit+.05,T3.hit+.13,s.u);
  const out=s.k===3?ss(T3.end-.30,T3.end-.02,s.u):0;tune.style.opacity=(1-out)*ss(.0,.25,t)}
 /* ---------- sound: made here, no files. dry and small, then silly, then one deep quiet hit ----------
-   a browser refuses sound until somebody has clicked, so it starts silent on a first visit and the speaker button says so */
+   on by default. a browser may refuse until somebody has clicked, tapped or pressed a key: then the page says so, and the first click lets it in */
 let ac=null,out_=null,room=null,sOn=false,want=true,heard=-1;try{want=localStorage.getItem('take3-sound')!=='off'}catch(e){}
+const tell=()=>{$('#snd').setAttribute('aria-pressed',String(sOn));$('#snd').classList.toggle('ask',want&&!sOn)};
 function sound(v,quiet){if(v&&!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)();const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=5;out_=ac.createGain();out_.gain.value=.45;out_.connect(c);c.connect(ac.destination);
   const n=ac.sampleRate*1.4|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);let y=0;for(let i=0;i<n;i++){const x=i/ac.sampleRate;y+=((Math.random()*2-1)-y)*(.45*ex(-x*2.4)+.03);d[i]=y*ex(-x*4.2)}}room=ac.createConvolver();room.buffer=b;const g=ac.createGain();g.gain.value=1.3;room.connect(g);g.connect(out_)}catch(e){ac=null}
- if(v&&ac&&!quiet)ac.resume();const set=()=>{sOn=!!(want&&ac&&ac.state==='running');if(sOn)yells();$('#snd').setAttribute('aria-pressed',String(sOn))};
- if(!quiet){want=v;try{localStorage.setItem('take3-sound',v?'on':'off')}catch(e){}sOn=!!(v&&ac);if(sOn)yells();$('#snd').setAttribute('aria-pressed',String(sOn));if(!v&&ac)ac.suspend()}else{set();if(ac)ac.onstatechange=set}}
+ if(v&&ac&&!quiet)ac.resume();const set=()=>{sOn=!!(want&&ac&&ac.state==='running');if(sOn)yells();tell()};
+ if(!quiet){want=v;try{localStorage.setItem('take3-sound',v?'on':'off')}catch(e){}sOn=!!(v&&ac);if(sOn)yells();tell();if(!v&&ac)ac.suspend()}else{set();if(ac)ac.onstatechange=set}}
 const tone=(at_,f0,f1,len,g,type='sine',wet=0,bend=len)=>{const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,at_);o.frequency.exponentialRampToValueAtTime(f1,at_+bend);v.gain.setValueAtTime(0,at_);v.gain.linearRampToValueAtTime(g,at_+.004);v.gain.exponentialRampToValueAtTime(.0001,at_+len);o.connect(v);v.connect(out_);if(wet){const w=ac.createGain();w.gain.value=wet;v.connect(w);w.connect(room)}o.start(at_);o.stop(at_+len+.05);return o};
 const hiss=(at_,len,f0,f1,q,g,att=.003,wet=0,type='bandpass')=>{const n=ac.sampleRate*(len+.1)|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=b;f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,at_);f.frequency.exponentialRampToValueAtTime(f1,at_+len);v.gain.setValueAtTime(.0001,at_);v.gain.exponentialRampToValueAtTime(g,at_+att);v.gain.exponentialRampToValueAtTime(.0001,at_+len);s.connect(f);f.connect(v);v.connect(out_);if(wet){const w=ac.createGain();w.gain.value=wet;v.connect(w);w.connect(room)}s.start(at_)};
 /* a breath drawn in: it grows, and stops just as the next take begins. a few notes come in backwards with it */
@@ -271,21 +284,22 @@ function frame(now){raf=requestAnimationFrame(frame);if(!t0)t0=now;const dt=last
  hear(t);draw(t);if(t>=END)rest()}
 function draw(t,n=N,sh=.0085){clear();for(let j=0;j<n;j++)moment(Math.max(0,t-sh*(j+.5)/n),j);show(n,t);ui(t)}
 /* when it is over the last picture is refined until it is clean, and then nothing runs at all */
-function rest(){if(document.body.classList.contains('plain'))return;cancelAnimationFrame(raf);raf=0;done=true;finish();if(!ready(pT[3])){setTimeout(()=>{if(done)rest()},60);return}if(!good(pT[3])){plain();return}t=END;ui(END);still=0;s0=performance.now();scale=1;size();clear();(function more(){if(!done)return;for(let k=0;k<4;k++)moment(END,still++);show(still,END);if(still<72&&performance.now()-s0<1500)raf=requestAnimationFrame(more);else raf=0})()}
-function play(){cancelAnimationFrame(raf);hero.classList.remove('done');document.body.classList.remove('over');done=false;t0=0;last=0;heard=-1;fa=0;fn=0;N=6;scale=1;slow=0;if(wv){cancelAnimationFrame(wv);wv=0}size();pick();place();raf=requestAnimationFrame(frame)}
+function rest(){if(document.body.classList.contains('plain'))return;cancelAnimationFrame(raf);raf=0;done=true;finish();if(!ready(pT[3])){setTimeout(()=>{if(done)rest()},60);return}if(!good(pT[3])){plain();return}t=END;ui(END);still=0;s0=performance.now();scale=1;size(true);clear();(function more(){if(!done)return;for(let k=0;k<4;k++)moment(END,still++);show(still,END);if(still<72&&performance.now()-s0<1500)raf=requestAnimationFrame(more);else raf=0})()}
+let since=-1e9;function play(){since=performance.now();cancelAnimationFrame(raf);hero.classList.remove('done');document.body.classList.remove('over');done=false;t0=0;last=0;heard=-1;fa=0;fn=0;N=6;scale=1;slow=0;if(wv){cancelAnimationFrame(wv);wv=0}size();pick();place();raf=requestAnimationFrame(frame)}
 let on=false;const skip=()=>{if(done||MAN)return;setBoat(REST);if(on)rest();else finish()};
 const ready=p=>!PCx||gl.getProgramParameter(p.p,PCx.COMPLETION_STATUS_KHR),need=x=>x<B1-.12?1:x<B2-.12?2:3;
 /* no 3D after all, at any moment: the finished page in ordinary type */
 const plain=()=>{setBoat(REST);cancelAnimationFrame(raf);raf=0;done=true;for(const o of bits)o.e.style.transform='';document.body.classList.remove('live');document.body.classList.add('plain');finish()},good=p=>p.ok??=!p.err();
 function start(){if(!good(pT[1])||!good(pO)){plain();return}
- atlas=shapes();if(!atlas){plain();return}if(MAN)setTimeout(()=>0);const intro=root.contains('pre');root.remove('pre');size();document.body.classList.add('live');on=true;
+ atlas=shapes();if(!atlas){plain();return}if(MAN)setTimeout(()=>0);const intro=root.contains('pre');root.remove('pre');size();document.body.classList.add('live');on=true;finer();
  if(MAN){pick();place();let m=0;window.__ready=()=>true;window.__adv=s=>{m+=s;draw(Math.min(m,END),12);return m};window.__ptr=()=>{};draw(0,8);return}
  if(!intro)rest();else{draw(0,8);play()}}
 function listen(){
- $('#skip').addEventListener('click',skip);sound(want,true);cv.addEventListener('click',skip);$('.in').addEventListener('click',e=>{if(!e.target.closest('a,button'))skip()});addEventListener('wheel',skip,{passive:true});addEventListener('touchmove',skip,{passive:true});addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('a,button');if(b&&(e.key==='Enter'||e.key===' ')){if(e.repeat)e.preventDefault();return}
+ /* the buttons appear under a finger that has just pressed Replay: its second tap is not meant for them */const early=e=>e.detail>0&&performance.now()-since<550;$('#skip').addEventListener('click',e=>{if(!early(e))skip()});sound(want,true);/* sound is on by default. where the browser holds it back, the first click or tap lets it in; the next one skips */let asked=false;const press=()=>{if(performance.now()-since<550)return;if(want&&!sOn&&!done&&!asked){asked=true;sound(true);return}skip()};cv.addEventListener('click',press);$('.in').addEventListener('click',e=>{if(!e.target.closest('a,button'))press()});/* a glide that is still running out, or the second half of a slow double click, belongs to the last gesture and does not skip */
+ let wy=0,wt=0;addEventListener('wheel',e=>{const n=performance.now();if(n-wt>220)wy=0;wt=n;if(n-since<900){wy=-1e9;return}wy+=Math.abs(e.deltaY)*(e.deltaMode?16:1);if(wy>=60)skip()},{passive:true});addEventListener('touchmove',()=>{if(performance.now()-since>500)skip()},{passive:true});addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('a,button');if(b&&(e.key==='Enter'||e.key===' ')){if(e.repeat)e.preventDefault();return}
   /* keys that belong to the browser, the system or a screen reader are not a request to skip */
-  if(e.ctrlKey||e.altKey||e.metaKey||/^(Tab|Shift|Control|Alt|AltGraph|Meta|OS|CapsLock|NumLock|ScrollLock|Insert|ContextMenu|PrintScreen|F\d+|(Audio|Media|Browser|Launch|Brightness).*)$/.test(e.key))return;if(e.key===' '&&!done)e.preventDefault();skip()});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)skip()});$('#snd').addEventListener('click',e=>{e.stopPropagation();sound(!sOn);if(sOn&&on)play()});$('#replay').addEventListener('click',()=>{if(!on)return;if(want)sound(true);scrollTo({top:0,behavior:'instant'});play();$('#skip').focus({preventScroll:true})});
- let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(document.body.classList.contains('plain')){fit($('#name').getBoundingClientRect(),hero.getBoundingClientRect());return}if(!on)return;const s=$('#stage').getBoundingClientRect();if(!done)size();else if(Math.round(s.width)!==W||Math.round(s.height)!==H||Math.min(devicePixelRatio||1,2)!==dpr)rest()},120)});cv.addEventListener('webglcontextlost',plain);
+  if(e.ctrlKey||e.altKey||e.metaKey||/^(Tab|Shift|Control|Alt|AltGraph|Meta|OS|CapsLock|NumLock|ScrollLock|Insert|ContextMenu|PrintScreen|F\d+|(Audio|Media|Browser|Launch|Brightness).*)$/.test(e.key))return;if(e.key===' '&&!done)e.preventDefault();skip()});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)skip()});$('#snd').addEventListener('click',e=>{e.stopPropagation();if(early(e))return;sound(!sOn);if(sOn&&on)play()});$('#replay').addEventListener('click',()=>{if(!on)return;if(want)sound(true);scrollTo({top:0,behavior:'instant'});play();$('#skip').focus({preventScroll:true})});
+ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(document.body.classList.contains('plain')){fit($('#name').getBoundingClientRect(),hero.getBoundingClientRect());return}if(!on)return;const s=$('#stage').getBoundingClientRect();if(!done)size();else if(Math.round(s.width)!==W||Math.round(s.height)!==H||Math.min(devicePixelRatio||1,3)!==dpr)rest()},120)});cv.addEventListener('webglcontextlost',plain);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)skip()})}
 listen();
 (function wait(){if(![pT[1],pO].every(ready)||(MAN||!root.contains('pre'))&&![pT[2],pT[3],pP].every(ready))setTimeout(wait,8);else{window.__t3=performance.now();start()}})();
