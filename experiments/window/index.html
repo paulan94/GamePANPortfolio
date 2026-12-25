@@ -10,7 +10,7 @@
 <style>
 html{background:#000;color-scheme:dark;scrollbar-gutter:stable}html.hold{overflow:hidden}body{margin:0;background:#000;color:#fff}
 #open{position:relative;height:345vh}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a0a0b;font:13px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+#stage{--lift:0px;position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#0a0a0b;font:13px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y pinch-zoom}
 #stage::after{content:'';position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,#000);pointer-events:none;opacity:var(--end,0)}
 #p{position:absolute;opacity:.92;transition:opacity 1.1s;pointer-events:none}
@@ -20,19 +20,19 @@ h1,.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path
 #stage nav a:hover,#stage nav a:focus-visible{color:#fff}
 :focus-visible{outline:2px solid #fff;outline-offset:4px}
 #k{position:absolute;left:30px;top:26px;margin:0;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;pointer-events:none}
-#skip{position:absolute;z-index:2;left:30px;bottom:22px;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:rgba(0,0,0,.42);color:#fff;font-size:15px;text-decoration:none;transition:background .2s,color .2s}
+#skip{position:absolute;z-index:2;left:30px;bottom:calc(22px + var(--lift));display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.38);border-radius:999px;background:rgba(0,0,0,.42);color:#fff;font-size:15px;text-decoration:none;transition:background .2s,color .2s}
 #skip:hover{background:#fff;color:#000}#skip svg{width:16px;height:16px}
 #hint{position:absolute;left:226px;bottom:37px;margin:0;color:rgba(255,255,255,.62);opacity:0;transition:opacity 1.2s;pointer-events:none}
 #hint.on{opacity:1}
 #aim{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}#aim::before{content:'';position:absolute;width:64px;height:64px;margin:-32px;border:1.5px solid rgba(255,255,255,.85);border-radius:50%;opacity:0;transform:scale(1.5);transition:opacity .18s,transform .28s cubic-bezier(.2,.9,.3,1.2)}#aim.on::before{opacity:.8;transform:none}
 /* what belongs to the scene leaves with it; it is back at once for anyone who reaches it by keyboard */
 #skip,#k,#snd{opacity:calc(1 - var(--end,0))}#skip:focus-visible,#snd:focus-visible{opacity:1}#stage.over #skip:not(:focus-visible),#stage.over #snd:not(:focus-visible){pointer-events:none}
-#snd{position:absolute;z-index:2;right:20px;bottom:14px;width:44px;height:44px;padding:0;border:0;background:none;color:rgba(255,255,255,.62);cursor:pointer;display:grid;place-items:center}
+#snd{position:absolute;z-index:2;right:20px;bottom:calc(14px + var(--lift));width:44px;height:44px;padding:0;border:0;background:none;color:rgba(255,255,255,.62);cursor:pointer;display:grid;place-items:center}
 #snd:hover{color:#fff}#snd svg{width:19px;height:19px}#snd[aria-pressed=true] .off,#snd[aria-pressed=false] .wav{display:none}
-@media(max-width:600px){#stage nav{padding:6px 8px}#stage nav a{padding:0 10px}#k{left:20px;top:20px}#skip{left:20px;bottom:18px}#hint{display:none}#snd{right:10px}}
+@media(max-width:600px){#stage nav{padding:6px 8px}#stage nav a{padding:0 10px}#k{left:20px;top:20px}#skip{left:20px;bottom:calc(20px + var(--lift))}#hint{left:20px;bottom:calc(80px + var(--lift));font-size:15px}#snd{right:10px}}
 .nogl #stage h1{position:absolute;inset:0;width:auto;height:auto;clip-path:none;display:grid;place-items:center;font-size:17vw;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;
 background:linear-gradient(#27416e 0%,#c98f6b 58%,#f0c9a0 64%,#1c2c44 66%,#0d1626 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nogl canvas,.nogl #hint,.nogl #snd{display:none}.nogl #open,.still #open{height:100vh;height:100svh}.still #hint{display:none}
+.nogl canvas,.nogl #hint,.nogl #snd{display:none}.nogl #open,.still #open,.nogl #stage,.still #stage{height:100vh;height:100svh}@supports(height:100dvh){#stage{--lift:calc(100lvh - 100dvh)}.nogl #stage,.still #stage{--lift:0px}}.still #hint{display:none}
 </style>
 </head>
 <body>
@@ -44,6 +44,7 @@ background:linear-gradient(#27416e 0%,#c98f6b 58%,#f0c9a0 64%,#1c2c44 66%,#0d162
 <a id="skip" href="#note"><span>About this piece</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
 <i id="aim" aria-hidden="true"></i>
 <p id="hint" aria-hidden="true">Sail with the arrow keys or WASD. Scroll to let the night pass.</p>
+<script>if(matchMedia('(pointer:coarse)').matches)document.getElementById('hint').textContent='Tap the sea to sail. Scroll to let the night pass.'</script>
 <p class="sr">The letters of my name are cut through a dark wall. Outside is a sea and sky at your own time of day. The arrow keys sail a small boat. Scrolling moves time forward to the next morning, when a great wave comes. A short note about the piece follows.</p>
 <button id="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5z"/><path class="wav" d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button>
 </div></div>
@@ -780,20 +781,20 @@ function geo(){
  const asp=VW()/VH(),two=asp<1.1,FONT=s=>`700 ${s}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
  const c=document.createElement('canvas'),m=c.getContext('2d',{willReadFrequently:true});m.font=FONT(200);
  const kern={PA:-.075,AU:-.02,UL:-.005,AN:-.005},WT=qs.has('wt')?+qs.get('wt'):.034,cap=(m.measureText('P').actualBoundingBoxAscent/200||.716)+2*WT;/* WT: how much heavier than bold, in ems on every side. the same shapes on every device, only wider windows */
- const run=s=>{let x=0;const g=[];for(let i=0;i<s.length;i++){const ch=s[i];if(ch===' '){x+=.3;continue}if(i&&s[i-1]!==' ')x+=(kern[s[i-1]+ch]||0)-.03+WT*1.75;const cw=m.measureText(ch).width/200;g.push([ch,x,cw]);x+=cw}return{g,w:x}};
+ const run=s=>{let x=0;const g=[];for(let i=0;i<s.length;i++){const ch=s[i];if(ch===' '){x+=.3;continue}if(i&&s[i-1]!==' ')x+=(kern[s[i-1]+ch]||0)-.03+WT*1.75;const cw=m.measureText(ch).width/200;g.push([ch,x,cw]);x+=cw}const f=m.measureText(s[0]),l=m.measureText(s[s.length-1]),i0=-f.actualBoundingBoxLeft/200-WT,i1=g[g.length-1][1]+l.actualBoundingBoxRight/200+WT;return{g,w:x,i0,iw:i1-i0}};
  let lines,em,yc,blockH,textW;
- if(two){const a=run('PAUL'),b=run('AN');em=Math.min(1.72*asp/a.w,.5);const ch=cap*em,gap=ch*.24;yc=.10;blockH=ch*2+gap;textW=a.w*em;
-  lines=[[a,yc+gap/2],[b,yc-gap/2-ch]]}
- else{const a=run('PAUL AN');em=Math.min(1.84*asp/a.w,.74/cap,1.04);const ch=cap*em;yc=.2;blockH=ch;textW=a.w*em;lines=[[a,yc-ch/2]]}
- const mg=.13,hw=textW/2+mg,hh=blockH/2+mg,CW=two?1024:2048,ppu=CW/(2*hw),CH=Math.ceil(2*hh*ppu);
- c.width=CW;c.height=CH;m.font=FONT(em*ppu);{const h=qs.has('h')?+qs.get('h'):new Date().getHours()+new Date().getMinutes()/60,C=h<5.6||h>18.6?['#33465f','#566a88','#8d8f9b','#1c2f4a','#2a4263']:h<8||h>15.6?['#8d8790','#c98f55','#e0823a','#6f5f63','#8a6d62']:['#7fa6c2','#bccbcd','#eadfc4','#2f5a86','#4b769c'],ez=(two?lines[1][1]:lines[0][1])+cap*em*(two?.38:.3),H=Math.max(.05,Math.min(.95,(yc+hh-ez)/(2*hh))),g=m.createLinearGradient(0,0,0,CH);[[0,0],[H*.6,1],[H-.004,2],[H+.004,3],[1,4]].forEach(([p,i])=>g.addColorStop(p,C[i]));m.fillStyle=g}m.textBaseline='alphabetic';
- m.strokeStyle=m.fillStyle;m.lineWidth=2*WT*em*ppu;m.lineJoin='miter';m.miterLimit=6;for(const[r,yb]of lines)for(const[ch,x]of r.g){const X=(x*em-textW/2+hw)*ppu,Y=(yc+hh-yb-WT*em)*ppu;m.fillText(ch,X,Y);if(WT)m.strokeText(ch,X,Y)}
- const ch=cap*em,bot=lines[lines.length-1][1],ml=lines[0],mg_=ml[0].g.filter(g=>g[0]==='A').pop(),ey0_=bot+ch*(two?.38:.3);
- L.mAz=Math.atan(((mg_[1]+mg_[2]/2)*em-textW/2)/EZ);L.mEl=Math.atan((ml[1]+ch*.8-ey0_)/EZ);
- L.box=[];lines.forEach(([r,yb],li)=>r.g.forEach(([ch,x,cw])=>L.box.push({ch,li,x0:(x-WT*.6)*em-textW/2,x1:(x+cw+WT*.6)*em-textW/2,y0:yb,y1:yb+cap*em})));
+ /* a tall screen: both rows are set to the same width, so AN is the large one, and the sea is in it */
+ if(two){const a=run('PAUL'),b=run('AN'),W=1.82*asp,gap=.05;em=Math.min(W/a.iw,.5);const ch=cap*em,eb=Math.min(a.iw*em/b.iw,(1.02-gap-ch)/cap),cb=cap*eb;blockH=ch+gap+cb;yc=.135;textW=a.iw*em;lines=[[a,yc+blockH/2-ch,em,-textW/2-a.i0*em],[b,yc-blockH/2,eb,-textW/2-b.i0*eb]]}
+ else{const a=run('PAUL AN');em=Math.min(1.84*asp/a.w,.74/cap,1.04);const ch=cap*em;yc=.2;blockH=ch;textW=a.w*em;lines=[[a,yc-ch/2,em,-textW/2]]}
+ const mg=.13,hw=textW/2+mg,hh=blockH/2+mg,CW=two?1400:2048,ppu=CW/(2*hw),CH=Math.ceil(2*hh*ppu);
+ c.width=CW;c.height=CH;m.font=FONT(em*ppu);{const h=qs.has('h')?+qs.get('h'):new Date().getHours()+new Date().getMinutes()/60,C=h<5.6||h>18.6?['#33465f','#566a88','#8d8f9b','#1c2f4a','#2a4263']:h<8||h>15.6?['#8d8790','#c98f55','#e0823a','#6f5f63','#8a6d62']:['#7fa6c2','#bccbcd','#eadfc4','#2f5a86','#4b769c'],last=lines[lines.length-1],HZ=two?.40:.3,ez=last[1]+cap*last[2]*HZ,H=Math.max(.05,Math.min(.95,(yc+hh-ez)/(2*hh))),g=m.createLinearGradient(0,0,0,CH);[[0,0],[H*.6,1],[H-.004,2],[H+.004,3],[1,4]].forEach(([p,i])=>g.addColorStop(p,C[i]));m.fillStyle=g}m.textBaseline='alphabetic';
+ m.strokeStyle=m.fillStyle;m.lineJoin='miter';m.miterLimit=6;for(const[r,yb,em,dx]of lines)for(const[ch,x]of r.g){m.font=FONT(em*ppu);m.lineWidth=2*WT*em*ppu;const X=(x*em+dx+hw)*ppu,Y=(yc+hh-yb-WT*em)*ppu;m.fillText(ch,X,Y);if(WT)m.strokeText(ch,X,Y)}
+ const ch=cap*em,end_=lines[lines.length-1],bot=end_[1],HZ=two?.40:.3,ml=lines[0],mg_=ml[0].g.filter(g=>g[0]==='A').pop(),ey0_=bot+cap*end_[2]*HZ;
+ L.mAz=Math.atan(((mg_[1]+mg_[2]/2)*em+ml[3])/EZ);L.mEl=Math.atan((ml[1]+ch*.8-ey0_)/EZ);
+ L.box=[];lines.forEach(([r,yb,em,dx],li)=>r.g.forEach(([ch,x,cw])=>L.box.push({ch,li,x0:(x-WT*.6)*em+dx,x1:(x+cw+WT*.6)*em+dx,y0:yb,y1:yb+cap*em})));
  {const q=L.box[L.box.length-1],x=q.x0+(q.x1-q.x0)*.165;L.lh=Math.atan(x/EZ)}
- L.bz=two?[Math.atan(-textW/2/EZ),Math.atan((lines[1][0].w*em-textW/2)/EZ)]:[-.5,.5];
- Object.assign(L,{c,m,CW,CH,ppu,asp,two,rect:[0,yc,hw,hh],ey0:bot+ch*(two?.38:.3),yf:two?-.42:-.4,thk:two?.04:.075,key:two+':'+asp.toFixed(3)});
+ L.bz=two?[Math.atan(-textW/2/EZ),Math.atan((lines[1][0].iw*lines[1][2]-textW/2)/EZ)]:[-.5,.5];
+ Object.assign(L,{c,m,CW,CH,ppu,asp,two,rect:[0,yc,hw,hh],ey0:ey0_,yf:two?-.42:-.4,thk:two?.04:.075,key:two+':'+asp.toFixed(3)});
  if(L.ph){const W=VW(),H=VH();if(L.ph.firstChild)L.ph.removeChild(L.ph.firstChild);
   c.id='p';c.style.cssText='left:'+((asp-hw)/(2*asp)*W)+'px;width:'+(hw/asp*W)+'px;top:'+((1-yc-hh)/2*H)+'px;height:'+(hh*H)+'px';L.ph.appendChild(c)}
 }
@@ -982,7 +983,7 @@ function showClock(h){h=((h%24)+24)%24;const d=new Date(2001,0,1,Math.floor(h),M
 let ptx=0,pty=0,lastMove=-1e9,ex_=0,ey_=0;
 const point=e=>{const r=stage.getBoundingClientRect();ptx=(e.clientX-r.left)/r.width*2-1;pty=1-(e.clientY-r.top)/r.height*2;lastMove=performance.now()};
 addEventListener('pointermove',e=>{if(e.pointerType!=='touch')point(e)},{passive:true});
-cv.addEventListener('click',e=>{point(e);if(!RM)life.click(ptx,pty,e.pointerType==='touch'||matchMedia('(pointer:coarse)').matches)});
+cv.addEventListener('click',e=>{point(e);const tap=e.pointerType==='touch'||matchMedia('(pointer:coarse)').matches;if(tap&&!RM&&!film.goal&&!film.t&&!life.reach([ptx*L.asp,pty])&&pty<L.ey0+.02){helm.to(Math.atan((ptx*L.asp-ex_)/EZ))}if(!RM)life.click(ptx,pty,e.pointerType==='touch'||matchMedia('(pointer:coarse)').matches)});
 
 /* ---------- flesh: arms and bodies as real geometry, lit by the same sky, sun and letters as the room ---------- */
 const NS=64,MAXA=10,flesh=(()=>{
@@ -1291,16 +1292,16 @@ const O={on:false,t:0,beam:0,holds:false,n:0,p:[0,60,-330],v:[0,0,0],boat:[0,0,0
   O.p=[bt.x-s*120*O.k,120*O.k,bt.z-40];O.v=[0,0,0];return true},
  /* it leaves at once, and the boat is back on the water */
  cancel(){if(!O.on)return;if(O.holds){O.holds=false;bt.x=O.to[0];bt.z=O.to[2]}O.on=false;O.beam=0},
- step(dt){if(!run&&okFull>0&&T>2)make();if(!O.on)return;O.t+=dt;O.spin+=dt*.8;const t=O.t,say=(k,f)=>{if(O.said<k){O.said=k;f()}},pan=x=>Math.max(-1,Math.min(1,x/180))*.6,H=43*O.k,wob=[Math.sin(t*1.7)*1.6,Math.sin(t*2.3)*.8];
+ step(dt){if(!run&&okFull>0&&T>2)make();if(!O.on)return;O.t+=dt;O.spin+=dt*.8;const t=O.t,say=(k,f)=>{if(O.said<k){O.said=k;f()}},pan=x=>Math.max(-1,Math.min(1,x/180))*.6,H=(L.two?31:43)*O.k,wob=[Math.sin(t*1.7)*1.6,Math.sin(t*2.3)*.8];
   let g,w=3.2;/* where it wants to be, and how eagerly */
-  if(t<4.7)g=[O.holds?O.boat[0]:bt.x,H,(O.holds?O.boat[2]:bt.z)];else if(t<9.0){g=[O.to[0],43,O.to[2]];w=5.4;O.k+=(1-O.k)*(1-Math.exp(-dt*3))}else{g=[O.to[0]+(O.to[0]>0?-1:1)*520,400,O.to[2]-900];w=1.1+(t-9)*2.2}
+  if(t<4.7)g=[O.holds?O.boat[0]:bt.x,H,(O.holds?O.boat[2]:bt.z)];else if(t<9.0){g=[O.to[0],(L.two?31:43),O.to[2]];w=5.4;O.k+=(1-O.k)*(1-Math.exp(-dt*3))}else{g=[O.to[0]+(O.to[0]>0?-1:1)*520,400,O.to[2]-900];w=1.1+(t-9)*2.2}
   for(let i=0;i<3;i++){O.v[i]+=(w*w*(g[i]-O.p[i])-2*w*.82*O.v[i])*dt;O.p[i]+=O.v[i]*dt}O.tilt+=(Math.max(-.6,Math.min(.6,-O.v[0]*.007))-O.tilt)*(1-Math.exp(-dt*6));
   say(1,()=>life.say('ufo_in',{pan:pan(bt.x),dist:.4}));
   const up=sst(1.7,2.1,t)*(1-sst(4.2,4.6,t)),dn=sst(6.0,6.4,t)*(1-sst(8.3,8.8,t));O.beam=Math.max(up,dn);O.dir=dn>up?-1:1;
   if(t>1.7)say(2,()=>life.say('ufo_beam',{pan:pan(bt.x),dist:.35}));
   if(t>2.1&&!O.holds&&O.said<3){O.said=3;O.holds=true;O.boat=[bt.x,0,bt.z];O.yaw=Math.atan2(Math.cos(bt.phi),Math.sin(bt.phi));life.wet(bt.x,bt.z,60,3);life.say('yell',{pan:pan(bt.x),dist:.55,gain:.8})}
   if(O.holds){if(t<4.7){const x=sst(2.1,4.3,t),y=x*x*(H-4);O.boat=[O.boat[0]+(O.p[0]-O.boat[0])*Math.min(1,dt*4*x),y+.6*Math.sin(t*3)*(1-x),O.boat[2]+(O.p[2]-O.boat[2])*Math.min(1,dt*4*x)];O.yaw+=dt*(.5+2.6*x);O.sc=1-.86*sst(.72,1,x)}
-   else if(t<6.4){O.boat=[O.p[0],O.p[1]-4,O.p[2]];O.sc=.14}else{const x=sst(6.4,8.3,t),y=(1-x)*(1-x)*(43-4);O.boat=[O.p[0]+(O.to[0]-O.p[0])*x,y,O.p[2]+(O.to[2]-O.p[2])*x];O.sc=.14+.86*sst(0,.26,x);O.yaw+=dt*2.2*(1-x);
+   else if(t<6.4){O.boat=[O.p[0],O.p[1]-4,O.p[2]];O.sc=.14}else{const x=sst(6.4,8.3,t),y=(1-x)*(1-x)*((L.two?31:43)-4);O.boat=[O.p[0]+(O.to[0]-O.p[0])*x,y,O.p[2]+(O.to[2]-O.p[2])*x];O.sc=.14+.86*sst(0,.26,x);O.yaw+=dt*2.2*(1-x);
     if(x>=.995){O.holds=false;O.sc=1;bt.x=O.to[0];bt.z=O.to[2];bt.phi=O.to[0]>0?Math.PI:0;bt.s=O.to[0]>0?-1:1;bt.v=1;bt.heel=.28;life.wet(bt.x,bt.z,90,4)}}}
   if(t>4.7)say(4,()=>life.say('ufo_zip',{pan:pan(O.to[0]),dist:.45,gain:.7}));if(t>6.0)say(5,()=>life.say('ufo_beam',{down:1,pan:pan(O.to[0]),dist:.35}));
   if(t>9.0)say(6,()=>life.say('ufo_zip',{pan:pan(-O.to[0]),dist:.6}));if(t>9.7)say(7,()=>life.ring());if(t>11.2)O.on=false},
@@ -1315,13 +1316,13 @@ const O={on:false,t:0,beam:0,holds:false,n:0,p:[0,60,-330],v:[0,0,0],boat:[0,0,0
 return O})();
 /* ---------- the helm: WASD or the arrow keys ---------- */
 const helm=(()=>{const K={KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r',KeyW:'u',ArrowUp:'u',KeyS:'d',ArrowDown:'d'},held=new Set();
-const O={at:-1e9,n:0,gust:null,lock:0,get on(){return performance.now()-O.at<6000||held.size>0},get x(){return(held.has('r')?1:0)-(held.has('l')?1:0)},get z(){return(held.has('u')?1:0)-(held.has('d')?1:0)},
+const O={at:-1e9,n:0,gust:null,lock:0,go:null,/* a finger says where: past the edge of the window counts too */to(z){O.go={az:z*1.3,t:8};O.at=performance.now()},get on(){return performance.now()-O.at<6000||held.size>0||!!O.go},get x(){if(!held.size&&O.go){const d=O.go.az-Math.atan2(bt.x,-bt.z);if(Math.abs(d)<.012){O.go=null;return 0}return Math.sign(d)}return(held.has('r')?1:0)-(held.has('l')?1:0)},get z(){return(held.has('u')?1:0)-(held.has('d')?1:0)},
  key(k,down){if(!K[k])return false;if(!down){held.delete(K[k]);return false}if(RM||out||film.t>0||film.goal||scrollY>hoursEnd()-2)return false;
   /* up and down still scroll the page, unless the boat is already being sailed */
-  if((k==='ArrowUp'||k==='ArrowDown')&&performance.now()-O.at>4000)return false;held.add(K[k]);O.at=performance.now();return true},
+  if((k==='ArrowUp'||k==='ArrowDown')&&performance.now()-O.at>4000)return false;O.go=null;held.add(K[k]);O.at=performance.now();return true},
  free(){held.clear()},
  /* sailed too far to be seen: something brings it back */
- edge(){if(ufo.on||cast.on||O.gust||O.lock>0)return;const s=Math.sign(bt.x)||1,r=Math.random();O.n++;O.lock=2.5;if((O.n===1||r<.42)&&ufo.come())return;
+ edge(){if(ufo.on||cast.on||O.gust||O.lock>0)return;O.go=null;const s=Math.sign(bt.x)||1,r=Math.random();O.n++;O.lock=2.5;if((O.n===1||r<.42)&&ufo.come())return;
   if(r>.82&&life.nudge(s))return;
   O.gust={t:0,dir:-s,x:bt.x,z:bt.z};life.say('gust',{pan:s*.6,dist:.3})}};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||''))return;if(O.key(e.code,true))e.preventDefault()});addEventListener('keyup',e=>O.key(e.code,false));addEventListener('blur',O.free);return O})();
@@ -1566,7 +1567,7 @@ const drop_=()=>{Q_.length=0;still=0;deep.path=null;deep.want=0;busy=Math.min(bu
 const O={bell:0,dim:1,
  set sound(f){snd=f},say(n,o){snd(n,o)},jolt(k){shake=Math.max(shake,k)},set eye(m){eyeFx=m;m.on('gone',()=>{busy=2.5;still=0;ser.wait=24;seenEye++})},
  get still(){return still},get busy(){return busy>0||arms.some(a=>a.on)||(eyeFx&&eyeFx.active)},get cover(){return eyeFx?eyeFx.cover:0},
- sd:sdAt,seen:(x,y,z)=>sdAt(toEye(x,y,z))<-.008,back(s){let i=0;while(i<NN-1&&SD[i]<s)i++;const o=((SER*2)*NN+i)*4,A=flesh.spA;return[A[o],A[o+1],A[o+2],A[o+3]]},
+ reach:P=>!!O.aim(P,true),sd:sdAt,seen:(x,y,z)=>sdAt(toEye(x,y,z))<-.008,back(s){let i=0;while(i<NN-1&&SD[i]<s)i++;const o=((SER*2)*NN+i)*4,A=flesh.spA;return[A[o],A[o+1],A[o+2],A[o+3]]},
  /* what the gust tears off the water */
  blow(g,f,dt){if(Math.random()<f*dt*60)for(let i=0;i<5&&spray.length<520;i++)spray.push({x:bt.x-g.dir*(30*Math.random()-6),y:.2+Math.random()*2.5,z:bt.z+(Math.random()-.3)*16,s:.3+Math.pow(Math.random(),3)*1.7,a:.9,k:0,h:Math.random(),v:[g.dir*(26+34*Math.random()),1+4*Math.random(),2*Math.random()],l:.7+Math.random()*.7,t:0,far:1})},
  /* right under the window: a wall of spray, and some of it comes in */
@@ -1575,7 +1576,7 @@ const O={bell:0,dim:1,
  /* the creature of the hour comes up beside the boat, to turn it round */
  nudge(s){if(O.busy||ser.on||kra.on||!flesh.ready)return false;if(night()){kra.come({at:cl((Math.atan2(bt.x,-bt.z)-L.bz[0])/(L.bz[1]-L.bz[0]))});kra.quick=true}else{ser.come({x:bt.x+s*16,dir:-s,tall:1});ser.z=bt.z-14}return true},
  /* the openings are small and everything far moves with the view, so a click reaches for the nearest thing that can be seen */
- aim(P,wide){const e=eyeAt(ex_,ey_),in_=sdAt(P)<.03,R=(wide?.30:.21)*(in_?1:.62),c=[],put=(k,q)=>{const d=Math.hypot(q[0]-P[0],q[1]-P[1]);if(d<R&&sdAt(q)<.045)c.push({k,q,d:k==='boat'||k==='light'?d:d*.6})};
+ aim(P,wide){const e=eyeAt(ex_,ey_),in_=sdAt(P)<.03,R=(L.two?.085:wide?.30:.21)*(in_?1:.62),c=[],put=(k,q)=>{const d=Math.hypot(q[0]-P[0],q[1]-P[1]);if(d<R&&sdAt(q)<.045)c.push({k,q,d:k==='boat'||k==='light'?d:d*.6})};
   put('boat',toEye(bt.x,5,bt.z));put('light',[e[0]+Math.tan(L.lh)*EZ,e[1]+.068]);const s=ser.spot&&ser.spot(P),r=kra.spot&&kra.spot(P);if(s)put('serpent',s);if(r)put('kraken',r);if(ufo.on)c.length=0;c.sort((a,b)=>a.d-b.d);return c[0]||null},
  hit(P,wide){const e=eyeAt(ex_,ey_);for(const a of arms)if(a.on&&a.t>1)for(let i=0;i<40;i+=1){const p=a.x[i];if(p[2]<-.02)continue;const f=EZ/(EZ-p[2]);if(Math.hypot(e[0]+(p[0]-e[0])*f-P[0],e[1]+(p[1]-e[1])*f-P[1])<R0.r[i]*f+.035)return{k:'arm',a}}
   if(P[1]<L.yf)return{k:'floor'};const inn=sdAt(P)<.012;if(eyeFx&&eyeFx.active)return{k:'eye'};{const g=O.aim(P,wide);if(g)return g}
@@ -2208,7 +2209,7 @@ function weather(dt,h){const m=mood(h);if(windS<0){windS=m.w;mistS=m.m}
  const k=1-Math.exp(-dt/1.1);windS+=(m.w-windS)*k;mistS+=(m.m-mistS)*k;Tc+=dt*(.5+2.6*windS);
  // the boat keeps its own course, and leans it slowly toward the side the pointer is on
  let az=Math.atan2(bt.x,-bt.z),D=Math.hypot(bt.x,bt.z);
- helm.lock=Math.max(0,helm.lock-dt);if(ufo.holds||cast.held)return;const hand=helm.on;if(!hand&&performance.now()-lastMove<6000&&!ufo.on){const bw=(L.bz[1]-L.bz[0])/2,want=(L.bz[0]+L.bz[1])/2+Math.max(-1,Math.min(1,ptx*.9))*bw;if(Math.abs(want-az)>bw*.15)bt.s=Math.sign(want-az)}
+ helm.lock=Math.max(0,helm.lock-dt);if(helm.go&&(helm.go.t-=dt)<0)helm.go=null;if(ufo.holds||cast.held)return;const hand=helm.on;if(!hand&&performance.now()-lastMove<6000&&!ufo.on){const bw=(L.bz[1]-L.bz[0])/2,want=(L.bz[0]+L.bz[1])/2+Math.max(-1,Math.min(1,ptx*.9))*bw;if(Math.abs(want-az)>bw*.15)bt.s=Math.sign(want-az)}
  if(az>L.bz[1])bt.s=-1;if(az<L.bz[0])bt.s=1;
  bt.w+=dt;const tilt=Math.max(-.55,Math.min(.55,(D-(320+35*Math.sin(bt.w*.021)))/60));let pd=bt.s>0?tilt:Math.PI-tilt;const hx=hand?helm.x:0,hz=hand?helm.z:0,go=(hx||hz)&&!ufo.on&&!cast.on&&!helm.gust;if(go)pd=Math.atan2(-hz,hx);
  if(helm.gust)pd=helm.gust.dir>0?.1:Math.PI-.1;let da=Math.atan2(Math.sin(pd-bt.phi),Math.cos(pd-bt.phi));const mr=(go?1.9:helm.gust?1.3:hand?.25:.075)*dt;bt.phi+=Math.max(-mr,Math.min(mr,da));
