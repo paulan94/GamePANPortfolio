@@ -1,0 +1,214 @@
+---
+layout: case
+title: Island
+lede: "A colony sim prototype you mostly watch. Villagers find food, water and warmth, then build, trade, feud and pray. I designed and directed it, and built it with AI coding agents."
+description: "Island, a colony sim prototype by Paul An: what the villagers do unprompted, one story traced day by day, and how it was built with AI coding agents and checked."
+permalink: /experiments/island/
+image: /assets/img/island/cliffs.webp
+section: experiments
+back_url: /experiments/
+back_label: Experiments
+css: [island]
+js: [island]
+---
+
+{% include elements/clip.html src="/assets/video/island/first-morning.webm" poster="/assets/img/island/first-morning.webp" ratio="1.6" label="The first morning on the island: three villagers talk by the bushes while a fourth stands thinking about wood for a shelter" caption="The first morning. Cream boxes are speech, blue boxes are thoughts. The panels are my debug interface." %}
+
+{% include elements/glance.html rows="Role=Design and direction, built with AI coding agents|Engine=Unity 6, C#|Dates=October to November 2026|Status=Prototype, stopped. Not released" %}
+
+<h2 id="what">What it is</h2>
+
+<p>Island simulates a couple of dozen people on an island and everything they need. They get hungry, thirsty, cold and lonely, and they deal with it: they gather, build a lean-to, then a room, then a town with a wall around it. Ships arrive to trade or to raid. Storms and earthquakes are foretold by omens. When things get bad enough, people hold rites and pray to the player.</p>
+
+<p>It started as a god game about powers. It moved toward what I actually wanted, which I said out loud on November 10: &ldquo;you can follow a group of people or a person even, and what they say, what they do is very believable within the context of the game.&rdquo; Every island grows from a seed number, and the same seed plays out the same way. The working name is BaoletBots.</p>
+
+<h2 id="moments">Things it does that I didn&rsquo;t script</h2>
+
+<p>All four come from one recorded run on November 12, 2026. The lines in each list are copied from the screen.</p>
+
+<h3>A deer holds a grudge</h3>
+
+<figure class="figure wide">
+  <a href="{{ '/assets/img/island/deer.webp' | relative_url }}"><img src="{{ '/assets/img/island/deer.webp' | relative_url }}" width="1088" height="630" loading="lazy" alt="The inspector panel for a deer named Brierebrook. Her current state reads Looking for food and, in red, Trying to kill Pell. Her memories list Pell hacking at the deer. In the forest below, villagers talk about food running out."></a>
+</figure>
+
+<ol class="log">
+  <li><b>Spring 5, 14:24</b><span>Witnessed: The deer dodged Pell</span></li>
+  <li><b>Spring 5, 14:40</b><span>Witnessed: Pell hacked at the deer</span></li>
+  <li><b>Spring 5, 14:54</b><span>Witnessed: Pell hacked at the deer</span></li>
+  <li><b>Spring 5, 15:06</b><span>Witnessed: Pell hacked at the deer</span></li>
+  <li><b>Spring 5, 15:21</b><span>Witnessed: Pell hacked at the deer</span></li>
+  <li class="now"><b>Spring 6, 08:56</b><span>Looking for food. Because it&rsquo;s time for a bite. Said: BELLOWS. Trying to kill Pell.</span></li>
+</ol>
+
+<p>This is the inspector for a deer named Brierebrook. Her memories are an hour of Pell hacking at a deer and not finishing. The next morning her health bar is mostly empty and she has two things to do. Under &ldquo;Of you,&rdquo; meaning me, the panel says &ldquo;doesn&rsquo;t know you exist.&rdquo;</p>
+
+<p>Nobody wrote a revenge quest for deer. Animals keep memories the way people do, and hers are all about Pell. Later in the same run a leader named Teodor has &ldquo;a grudge against the deer over a blow&rdquo; on his mind, so it goes both ways.</p>
+
+<h3>A trader sets up under a hurricane warning</h3>
+
+<figure class="figure wide">
+  <a href="{{ '/assets/img/island/trader.webp' | relative_url }}"><img src="{{ '/assets/img/island/trader.webp' | relative_url }}" width="776" height="630" loading="lazy" alt="A trading ship pulled up on a beach beside a blue stall and an orange tent. A speech box reads Fair prices today, friend! The panels above warn that a hurricane strikes in about 2.2 days."></a>
+</figure>
+
+<ol class="log">
+  <li><b>Summer 10, 12:31</b><span>A great storm gathers to the south of an unnamed island. The animals grew restless, and the deer ran from the woods.</span></li>
+  <li><b>Summer 10, 16:02</b><span>Hurricane: strikes in about 2.2 days. On the beach: &ldquo;Fair prices today, friend!&rdquo;</span></li>
+  <li><b>Autumn 1, 22:06</b><span>Wind: gale. The traders&rsquo; stall holds 57 things, worth about 102 gold: iron nails, bean seed, glass beads, a dried shark fin.</span></li>
+  <li><b>Autumn 2, 20:33</b><span>The hurricane has reached an unnamed island.</span></li>
+  <li class="now"><b>Autumn 4, 11:03</b><span>Trade so far: 2 deals, 4 gold in, 4 out.</span></li>
+</ol>
+
+<p>Trade ships and disasters are separate systems with separate dice. A ship comes every 11 to 18 days and camps for one to three. A hurricane is announced two to four days ahead. So now and then a trader lays out a stall while the deer are running from the woods, and stays cheerful about it.</p>
+
+<h3>Apples everywhere, nothing in the pot</h3>
+
+<figure class="figure wide">
+  <a href="{{ '/assets/img/island/pot.webp' | relative_url }}"><img src="{{ '/assets/img/island/pot.webp' | relative_url }}" width="1120" height="630" loading="lazy" alt="The island from high up at dusk. Three speech boxes: Is there anything left in the pot, Yara? Somebody has to bring food in, Dag. There's next to nothing left. I know. I'll bring something back. The storeroom panel shows 0 of 30 filled."></a>
+</figure>
+
+<ol class="log">
+  <li><b>Spring 5, 05:00</b><span>Notice to me: 332 apples lie rotting on the home island, far more than its 45 mouths can eat. Bugs and rot follow.</span></li>
+  <li><b>Spring 6, 08:56</b><span>&ldquo;Somebody has to bring food in, Dag. There&rsquo;s next to nothing left.&rdquo; Another villager, thinking: &ldquo;Mmm, apple. My favourite.&rdquo;</span></li>
+  <li class="now"><b>Spring 8, 16:56</b><span>&ldquo;Is there anything left in the pot, Yara?&rdquo; Storeroom: 0 of 30 filled. Town: &ldquo;Food: 0 days for 12; wanted 3.&rdquo;</span></li>
+</ol>
+
+<p>Both things are true. The island has more fruit than it can eat, and the town has no food put away. The same panel gives the town&rsquo;s goal: &ldquo;set on a roof over every head.&rdquo; So the town is building roofs first, and nobody is stocking the pot.</p>
+
+<h3>A storeroom that says why it&rsquo;s stuck</h3>
+
+<figure class="figure wide">
+  <a href="{{ '/assets/img/island/storeroom.webp' | relative_url }}"><img src="{{ '/assets/img/island/storeroom.webp' | relative_url }}" width="1132" height="630" loading="lazy" alt="Two villagers talk beside a half-built storeroom labelled roofing 78 percent. One says Soaked again on the way into the room, Mabry. The other answers Aye. A roof over the door would do it. The inspector reads Idle 2 days with its makings in, nobody raising it. Sela: busy."></a>
+</figure>
+
+<ol class="log">
+  <li><b>Autumn 3, 13:21</b><span>&ldquo;Soaked again on the way into the room, Mabry.&rdquo; &ldquo;Aye. A roof over the door would do it.&rdquo;</span></li>
+  <li class="now"><b>Same moment</b><span>Storeroom, roofing at 78%. Idle 2 days with its makings in, nobody raising it. Sela: busy.</span></li>
+</ol>
+
+<p>Two people complain about getting soaked, a few steps from a roof that has stood unfinished for two days. The materials are all there. Sela is busy.</p>
+
+<p>That last line is there on purpose. Stalled building sites were a bug that kept coming back, so every site now records what it&rsquo;s waiting for and who isn&rsquo;t coming. The next section is the same question asked by hand.</p>
+
+<h2 id="story">One story, traced: why did one room take five days?</h2>
+
+<p>On November 9 I played seed 290587 and watched a band of five take five days to finish one room. I asked why, and whether their lean-tos had held it up.</p>
+
+<p>The answer came from the run&rsquo;s own log. The same seed was replayed an hour at a time, recording what every person was doing and what the room still lacked. The replay matched my play at every daily check, so this is the game I watched. Hours below are person-hours.</p>
+
+<div class="trace" data-trace>
+  <table class="trace-table">
+    <caption class="sr">Brinmoor, island 290587, days 0 to 7: what the band did each day and what the room was waiting for</caption>
+    <thead>
+      <tr><th scope="col">Day</th><th scope="col">What the band did</th><th scope="col">The room</th><th scope="col">Waiting for</th><th scope="col">Built</th></tr>
+    </thead>
+    <tbody>
+      <tr data-state="before" data-span="3" data-short="0–2" data-pct="0">
+        <th scope="row">Days 0 to 2</th>
+        <td data-label="What the band did">Each of the five built a lean-to of their own: 104 hours in all. Tor&rsquo;s took 39.</td>
+        <td data-label="The room">Rowan staked it by the pond at 17:00 on day 2.</td>
+        <td data-label="Waiting for">3 logs, 4 branches and 1 fibre, still to bring.</td>
+        <td data-label="Built">0%</td>
+      </tr>
+      <tr data-state="idle" data-short="3" data-pct="0">
+        <th scope="row">Day 3</th>
+        <td data-label="What the band did">Sigrun chopped a pine, and the logs were in by 09:00. Then stones, fibre, crafting and music. Esk set up a leatherworks.</td>
+        <td data-label="The room">No wall work all day.</td>
+        <td data-label="Waiting for">Somebody to start. The logs were there.</td>
+        <td data-label="Built">0%</td>
+      </tr>
+      <tr data-state="build" data-short="4" data-pct="28">
+        <th scope="row">Day 4</th>
+        <td data-label="What the band did">Runa (8 hours) and Sigrun (4 hours) raised the walls from 10:00 to 17:00.</td>
+        <td data-label="The room">Walls up. Then it stopped.</td>
+        <td data-label="Waiting for">4 branches and a fibre for the roof.</td>
+        <td data-label="Built">28%</td>
+      </tr>
+      <tr data-state="wait" data-short="5" data-pct="28">
+        <th scope="row">Day 5</th>
+        <td data-label="What the band did">48 hours of gathering. Esk&rsquo;s branches went to his leatherworks at 07:20. Rowan gathered branches all day but kept them.</td>
+        <td data-label="The room">No work.</td>
+        <td data-label="Waiting for">The same 4 branches.</td>
+        <td data-label="Built">28%</td>
+      </tr>
+      <tr data-state="build" data-short="6" data-pct="68">
+        <th scope="row">Day 6</th>
+        <td data-label="What the band did">Rowan carried the branches in at 06:45. A wolf had mauled Tor the night before, which cost 26 hours of tending and fleeing.</td>
+        <td data-label="The room">30 hours of building.</td>
+        <td data-label="Waiting for">Nothing. It&rsquo;s going up.</td>
+        <td data-label="Built">68%</td>
+      </tr>
+      <tr data-state="build" data-short="7" data-pct="100">
+        <th scope="row">Day 7</th>
+        <td data-label="What the band did">Building, then Rowan founded Brinmoor.</td>
+        <td data-label="The room">30 hours of building. Finished at 16:00. Rowan, Sigrun and Esk moved in. Runa and Tor stayed in their lean-tos.</td>
+        <td data-label="Waiting for">Nothing. It&rsquo;s done.</td>
+        <td data-label="Built">100%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>So the lean-tos didn&rsquo;t hold the room up once it was staked. The last of them was finished early on day 3. The five days were about two days of building, one day before anyone started, and a day and a half waiting for 4 branches the band was gathering for other things.</p>
+
+<p>Three things read wrong to me:</p>
+
+<ul>
+  <li>Five people built five separate lean-tos.</li>
+  <li>A whole day passed with the logs in and nobody building.</li>
+  <li>The band&rsquo;s own room waited on branches while one member&rsquo;s leatherworks got them first, and while the person holding the rest kept gathering.</li>
+</ul>
+
+<p>None of this is a crash. The simulation did what its rules said, and the rules read wrong. The third matched a pattern already logged in my tracker as &ldquo;one person does it all.&rdquo; This is how I find design problems in a simulation: pick one thing that felt off, replay it, and ask what it was waiting for at each step.</p>
+
+<h2 id="systems">Systems</h2>
+
+<ul>
+  <li><strong>People:</strong> hunger, thirst, warmth, energy, company and fun. Mood, traits, skills, roles, memories, family and grudges.</li>
+  <li><strong>The island:</strong> weather, tides, seasons, plants, herds, wolves, fish and birds, with a census that reins in whatever is overgrowing.</li>
+  <li><strong>Building:</strong> lean-tos, rooms, storerooms, workshops and walls, raised in stages from materials people carry to the site.</li>
+  <li><strong>Society:</strong> households, bands, towns with their own goals, factions, feuds and wars.</li>
+  <li><strong>Visitors:</strong> trade ships and raiders, gold, and a treasurer who keeps it.</li>
+  <li><strong>Faith:</strong> rites, prayers with requests, and god powers that cost faith.</li>
+  <li><strong>Disasters:</strong> earthquakes and hurricanes, with warnings.</li>
+</ul>
+
+<p>For each system I said what I wanted, and the agents measured it in test runs. Four results, as my roadmap notes recorded them when each phase merged:</p>
+
+<ul class="jobs measured">
+  <li><span>Raids</span><div><b>81% of 26 forced raids won by the islanders</b><p>I had asked for raiders sized to how ready the island is, &ldquo;so islanders win about 80&ndash;90 % of the time.&rdquo; Cost of those 26 raids: 5 islanders and 8 raiders killed, 4 kidnapped.</p></div></li>
+  <li><span>Survival</span><div><b>21 deaths down to 4 in the audit run</b><p>After the first pass on ecology limits and survival bugs. My rule for that pass: everything that can grow needs something that consumes it and something that regulates it.</p></div></li>
+  <li><span>Prayer</span><div><b>One rite per 120 days, or one per 15</b><p>Measured over 60 days on 3 to 4 seeds. An ordinary village holds one rite per 120 days. In a forced famine it&rsquo;s one per 22 days, and in a forced drought one per 15. People pray when life is hard, which was the point.</p></div></li>
+  <li><span>Speed</span><div><b>18.6 down to 8.5 microseconds per decision</b><p>On one test island over 100 days. The other went from 15.1 to 5.8. The target was about 3 times cheaper, and these are 2.2 and 2.6 times.</p></div></li>
+</ul>
+
+<h2 id="made">How it was made</h2>
+
+<p>I directed this project and AI coding agents wrote the C#. I used Claude Code. That only works if the checks around it are good, so here they are.</p>
+
+<p><strong>The simulation doesn&rsquo;t know Unity exists.</strong> It&rsquo;s 460 plain C# files with no Unity code in them, so it runs from the command line. A test can live through 30 days on an island without opening the editor. Unity only draws the result.</p>
+
+<p><strong>Same seed, same island.</strong> Every play writes a log. When I reported something odd, the agent replayed my run and found the cause before it changed code. One of my islands was replayed and matched my play at 14 of 14 checkpoints.</p>
+
+<p><strong>One gate before every merge.</strong> A single script, about ten minutes. It builds the simulation, runs about 1,500 tests, then simulates six islands for 30 days each and grades them pass, warn or fail. The six seeds change daily, so nothing can be tuned to one island. The last line it prints is <code>GATE GREEN</code> or <code>GATE RED</code> and the reason. Known bugs are fenced off and counted, 59 at last count, and that number is only allowed to go down.</p>
+
+<p><strong>The rules are my own words.</strong> One file holds how I&rsquo;ve said the game should behave, quoted and dated, never paraphrased. A rule marked pass or fail blocks a merge when it breaks. Each new system got a written spec first, with a section titled &ldquo;Won&rsquo;t break.&rdquo;</p>
+
+<p><strong>I played every change.</strong> Each merged change arrived in a tracker with steps for me to test. I played it and pressed one of two buttons.</p>
+
+<figure class="figure wide">
+  <a href="{{ '/assets/img/island/tracker.webp' | relative_url }}"><img src="{{ '/assets/img/island/tracker.webp' | relative_url }}" width="1186" height="634" loading="lazy" alt="The project tracker. Tabs read Now 63, To play 7, Backlog 201. One item, The wall ring runs from building to building, lists three How to test steps and has two buttons: Works: done, and Still broken."></a>
+  <figcaption>The tracker on November 12: 63 items in progress, 7 waiting for me to play, 201 in the backlog.</figcaption>
+</figure>
+
+<p><strong>When the gate was green and the game wasn&rsquo;t.</strong> In early November the gate was green while the island I played had 3 rooms for 24 people on day 12. I asked why. The gate graded islands I never played. Its room checks could warn but never fail. And 67 changes had merged in 8 days while I played about once a day, so when a run went wrong nobody could say which change did it. Two rules date from that week. One big change at a time, played before the next. And a kind of bug that shows up three times gets one fix for the whole kind, not a fourth patch.</p>
+
+<p><strong>Who does what.</strong> I decided what the game is, what counts as believable, what got built next and whether a change worked. Agents wrote the code and the tests, traced bugs through replays, and ended every report with what they didn&rsquo;t do. They were also told to push back when doing what I said would cost more than it was worth.</p>
+
+<p><strong>What isn&rsquo;t AI.</strong> The design, the rules and every call on whether something looks right. The villagers don&rsquo;t run on a language model: their behavior is ordinary game code, scored choices and seeded dice. A small language model on my own PC rewords the chronicle and the villagers&rsquo; lines. Its output is checked and falls back to the written line. It never changes the simulation, and the game runs without it. Models and animations come from third-party asset packs.</p>
+
+<p>I did try to make my own animations. I set up a local pipeline that turns a sentence into a movement, and twenty of them went into a gallery scene. Hands passed through bodies and the loops hitched. I had all twenty deleted.</p>
+
+<p><strong>What&rsquo;s rough.</strong> This is a prototype, and I&rsquo;ve stopped working on it. It was in feature freeze from October 26, 2026, working through what was already logged. Rooms and bases kept breaking in new ways, the interface is debug panels, and there&rsquo;s no release build. The simulation is about 140,000 lines of code, which is more than I can read. That&rsquo;s why the checks above exist.</p>
+
+<p>I stopped working on it at the end of November 2026, with base-building fixes still open in the tracker.</p>

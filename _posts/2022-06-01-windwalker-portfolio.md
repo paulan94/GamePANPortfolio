@@ -4,7 +4,10 @@ title: Windwalker
 lede: "A turn-based monster-collector RPG for PC, with more than 300,000 procedurally generated items and creatures. I founded the studio, and designed and programmed the game."
 description: "Windwalker, a turn-based RPG released on Steam in 2023, designed and programmed by Paul An."
 image: /assets/img/windwalker/combat.webp
+share: /assets/img/share/windwalker.jpg
 section: work
+css: [bench]
+js: [bench]
 ---
 
 {% include elements/figure.html image="/assets/img/windwalker/combat.webp" alt="Windwalker combat: a knight and a mage face four creatures in a desert, with skill buttons along the bottom" caption="Turn-based combat, with the debug buttons I used for balancing" %}
@@ -34,5 +37,11 @@ Enemies chose their action from the state of the fight plus some randomness that
 ## Testing without playing every fight
 
 I had been logging fights by hand. To go faster, I let the AI play the player's side too, and wrote each result to a spreadsheet. The first small runs showed level 25 mages losing far more often than warriors and rangers, which told me where to look next.
+
+Here's a small version of that test. It opens on a first run, and the mage is behind again. Change a rule, run it again, and compare.
+
+{% include elements/bench.html %}
+
+{% include elements/youtube.html id="PY4WNLQtw6g" title="Windwalker automated combat testing" label="Play video" caption="The real test running in Unity, from my devlog in March 2023" %}
 
 [More on automated combat testing]({{ '/blog/automated-testing' | relative_url }}) · [Windwalker on Steam](https://store.steampowered.com/app/2377890/Windwalker/)

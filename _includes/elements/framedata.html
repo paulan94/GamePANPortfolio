@@ -1,8 +1,36 @@
-<figure class="figure">
-  <div class="fdp" role="img" aria-label="Schematic timeline on block. The attacker's recovery outlasts the defender's blockstun. A light attack started after blockstun lands before recovery ends, so it punishes. A medium lands after recovery ends, so it does not.">
-    <span class="fdp-k">Attacker</span><span class="fdp-t"><i class="rec" style="width:100%">recovery</i></span>
-    <span class="fdp-k">Light</span><span class="fdp-t"><i class="stun" style="width:44%">blockstun</i><i class="hit" style="width:34%">startup</i><em class="ok">punishes</em></span>
-    <span class="fdp-k">Medium</span><span class="fdp-t"><i class="stun" style="width:44%">blockstun</i><i class="miss" style="width:72%">startup</i><em class="no">too slow</em></span>
-  </div>
-  <figcaption>A blocked light ender: punishable by a light, not by a medium. Schematic of the rule, not to scale.</figcaption>
+{%- comment -%}
+  The frame timeline on the DCKO page. What is written here is the rule at rest, so it shows without
+  JavaScript. assets/js/framedata.js adds the playhead, the two answer buttons and the slider.
+  The figure brings its own stylesheet and script, so the page needs nothing in its front matter.
+  Every number is made up for the picture: frames at 60 a second, none of them the game's.
+  Columns: six frames of the ender before the block (the sixth is frame 0, the block), then frames 1 to 30.
+{%- endcomment -%}
+{%- assign ver = site.github.build_revision | default: site.time | date: '%s' -%}
+{%- assign block = 12 -%}{%- assign rec = 20 -%}{%- assign light = 6 -%}{%- assign medium = 12 -%}
+{%- assign gap = rec | minus: block -%}
+{%- assign lhit = block | plus: light -%}{%- assign lby = rec | minus: lhit -%}
+{%- assign mhit = block | plus: medium -%}{%- assign mby = mhit | minus: rec -%}
+<figure class="figure fd wide" id="framedata" data-block="{{ block }}" data-rec="{{ rec }}" data-light="{{ light }}" data-medium="{{ medium }}" style="--r:{{ rec }}">
+<link rel="stylesheet" href="{{ '/assets/css/framedata.css' | relative_url }}?v={{ ver }}">
+<div class="fd-chart" role="img" aria-label="Frame timeline of a blocked light ender, at 60 frames a second. The defender is in blockstun for {{ block }} frames. The attacker is in recovery for {{ rec }} frames, so the ender is minus {{ gap }} on block. A light with {{ light }} frames of startup lands on frame {{ lhit }} and punishes with {{ lby }} frames to spare. A medium with {{ medium }} frames of startup lands on frame {{ mhit }}, {{ mby }} frames too late to punish.">
+<div class="fd-row fd-ax"><span class="fd-h">Frames<span class="fd-n"> after the block</span></span><span class="fd-t">{% for i in (1..36) %}{% assign f = i | minus: 6 %}{% assign m = f | modulo: 5 %}<i{% if f < 0 %} class="pre"{% elsif m == 0 %} class="m"{% endif %}>{% if f >= 0 and m == 0 %}<b>{{ f }}</b>{% endif %}</i>{% endfor %}</span><span class="fd-v">60 a second</span></div>
+<div class="fd-row" data-row="atk"><span class="fd-h">Attacker</span><span class="fd-t"><i class="fd-wind" style="grid-column:1 / 6">ender</i><i class="fd-con" style="grid-column:6 / 7"></i><i class="fd-rec" style="grid-column:7 / {{ rec | plus: 7 }}"><span class="fd-w">recovery </span>{{ rec }}</i></span><span class="fd-v">−{{ gap }} on block</span></div>
+<div class="fd-row" data-row="light"><span class="fd-h">Light<span class="fd-n"> startup {{ light }}</span></span><span class="fd-t"><i class="fd-who" style="grid-column:1 / 7">defender</i><i class="fd-stun" style="grid-column:7 / {{ block | plus: 7 }}"><span class="fd-w">blockstun </span>{{ block }}</i><i class="fd-su ok" style="grid-column:{{ block | plus: 7 }} / {{ lhit | plus: 7 }};--n:{{ light }}"><span class="fd-x"><span class="fd-w">startup </span>{{ light }}</span></i><i class="fd-press" hidden></i></span><span class="fd-v ok">Punishes, {{ lby }} frames to spare</span></div>
+<div class="fd-row" data-row="medium"><span class="fd-h">Medium<span class="fd-n"> startup {{ medium }}</span></span><span class="fd-t"><i class="fd-who" style="grid-column:1 / 7">defender</i><i class="fd-stun" style="grid-column:7 / {{ block | plus: 7 }}"><span class="fd-w">blockstun </span>{{ block }}</i><i class="fd-su" style="grid-column:{{ block | plus: 7 }} / {{ mhit | plus: 7 }};--n:{{ medium }}"><span class="fd-x"><span class="fd-w">startup </span>{{ medium }}</span></i><i class="fd-press" hidden></i></span><span class="fd-v">Too slow by {{ mby }} frames</span></div>
+</div>
+<p class="fd-say">Minus {{ gap }} on block means the defender can act {{ gap }} frames before the attacker can block again.</p>
+<div class="fd-ctl js">
+<div class="fd-g fd-watch" role="group" aria-labelledby="fd-l1"><span class="fd-l" id="fd-l1">Watch it</span>
+<div class="fd-btns"><button class="fd-go" type="button">Play</button><span class="fd-seg"><label><input type="radio" name="fd-speed" checked><span>Slow</span></label><label><input class="fd-real" type="radio" name="fd-speed"><span>Real speed</span></label></span></div></div>
+<div class="fd-g fd-ans" role="group" aria-labelledby="fd-l2"><span class="fd-l" id="fd-l2">Answer the block</span>
+<div class="fd-btns"><button class="fd-key" type="button" data-key="light" aria-keyshortcuts="J">Light<kbd>J</kbd></button><button class="fd-key" type="button" data-key="medium" aria-keyshortcuts="K">Medium<kbd>K</kbd></button></div></div>
+<div class="fd-g fd-tune"><span class="fd-top"><label class="fd-l" for="fd-rec">Tune it: the ender's recovery on block</label><output class="fd-out" for="fd-rec">{{ rec }} frames</output></span>
+<input class="fd-range" id="fd-rec" type="range" min="10" max="28" step="1" value="{{ rec }}">
+<div class="fd-zones" aria-hidden="true"><span data-zone="plus">plus</span><span data-zone="safe">safe</span><span data-zone="light" class="now">light only</span><span data-zone="both">medium too</span></div>
+<p class="fd-why">Light punishes, medium doesn't. Blocking is rewarded, but only with the small punish.</p>
+<button class="fd-reset" type="button" tabindex="-1">Reset to the rule</button></div>
+</div>
+<p class="fd-live sr" role="status" aria-live="polite"></p>
+<figcaption>A blocked light ender: punishable by a light, not by a medium. Illustrative numbers, not the game's. Startup includes the frame that hits.<span class="js"> Input timing in a browser is approximate.</span></figcaption>
+<script src="{{ '/assets/js/framedata.js' | relative_url }}?v={{ ver }}" defer></script>
 </figure>

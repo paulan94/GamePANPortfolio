@@ -1,0 +1,54 @@
+{%- comment -%}
+  The test bench on the Windwalker page. The table below is the first run, written here from
+  _data/bench.json so it shows without JavaScript. assets/js/bench.js brings the rest to life.
+  The page needs "css: [bench]" and "js: [bench]" in its front matter.
+{%- endcomment -%}
+{%- assign b = site.data.bench -%}
+<section class="bench wide" id="bench" aria-labelledby="bench-h">
+<div class="b-top">
+<div class="b-res">
+<h3 id="bench-h">The test bench</h3>
+<p class="b-what">Three classes fight the same {{ b.fights }} encounters: the player, a random pet and three generated monsters, every one of them played by the AI.</p>
+<table class="b-table">
+<caption class="b-cap">Run 1 · {{ b.fights }} fights per class · seed {{ b.seed }}</caption>
+<thead><tr><th scope="col">Class</th><th scope="col">Win rate</th><th scope="col">Turns</th><th scope="col">Health left</th></tr></thead>
+<tbody>
+{%- for r in b.rows %}
+<tr data-cls="{{ r.cls }}" data-win="{{ r.win }}" data-turns="{{ r.turns }}" data-hp="{{ r.hp }}"><th scope="row">{{ r.name }}</th><td class="b-win"><b>{{ r.win }}%</b><small></small><span class="b-bar" aria-hidden="true"><i class="b-now" style="width:{{ r.win }}%"></i><i class="b-was"></i></span></td><td><b>{{ r.turns_text }}</b><small></small></td><td><b>{{ r.hp }}%</b><small></small></td></tr>
+{%- endfor %}
+</tbody>
+</table>
+<p class="b-note">Turns and health are averages. Health left is the player's own, counting a dead player as zero.</p>
+<div class="b-act js">
+<button class="b-go" type="button">Run {{ b.fights }} fights</button>
+<p class="b-status" role="status" aria-live="polite"></p>
+</div>
+<p class="b-try js">Something to try: set Level to 20 and run it again. The Bandwagon hits hard and physical, and it only appears from level 21. The mage's gear here is mostly Int, mana and magic defense.</p>
+</div>
+<form class="b-tune js" aria-labelledby="bench-t">
+<h4 id="bench-t">Change one thing, then run it again</h4>
+<div class="b-ctl" data-k="level"><label for="b-level">Level</label><output for="b-level">Level 25</output><input id="b-level" name="level" type="range" min="5" max="60" step="1" value="25"><p>Player, pet and monsters. Sets every power level budget. <span class="b-from"></span></p></div>
+<div class="b-ctl" data-k="def"><label for="b-def">Defense</label><output for="b-def">1×</output><input id="b-def" name="def" type="range" min="0.5" max="3" step="0.25" value="1"><p>How much defense takes off a hit. <span class="b-from"></span></p></div>
+<div class="b-ctl" data-k="aoe"><label for="b-aoe">Target-all damage</label><output for="b-aoe">50%</output><input id="b-aoe" name="aoe" type="range" min="25" max="150" step="5" value="50"><p>Each hit of a target-all skill, next to a single-target skill. <span class="b-from"></span></p></div>
+<fieldset class="b-ctl" data-k="dexDodge"><legend>Dodge rule</legend><div class="b-seg"><label><input type="radio" name="dodge" value="0" checked><span>Flat 33%</span></label><label><input type="radio" name="dodge" value="1"><span>Eased by DEX</span></label></div><p>Everyone dodges a third of all hits, or the attacker's DEX cuts that down. <span class="b-from"></span></p></fieldset>
+<div class="b-ctl" data-k="basic"><label for="b-basic">Enemy basic attacks</label><output for="b-basic">35%</output><input id="b-basic" name="basic" type="range" min="0" max="90" step="5" value="35"><p>How often an enemy just hits, without checking its spells. <span class="b-from"></span></p></div>
+<button class="b-link b-reset" type="button">Reset to my first test</button>
+</form>
+</div>
+<div class="b-fight js">
+<div class="b-stage">
+<h4>Watch one fight <span class="b-no"></span></h4>
+<div class="b-bar2">
+<fieldset class="b-seg b-who"><legend class="sr">Class to watch</legend><label><input type="radio" name="b-who" value="warrior"><span>Warrior</span></label><label><input type="radio" name="b-who" value="mage" checked><span>Mage</span></label><label><input type="radio" name="b-who" value="ranger"><span>Ranger</span></label></fieldset>
+<div class="b-btns"><button class="b-btn b-next" type="button">Next turn</button><button class="b-btn b-play" type="button">Play</button><button class="b-btn b-new" type="button">New fight</button></div>
+</div>
+<div class="b-field"></div>
+<p class="b-order"></p>
+</div>
+<div class="b-read">
+<div class="b-turn" aria-live="polite"></div>
+<ol class="b-log" tabindex="0" aria-label="Earlier turns, newest first"></ol>
+</div>
+</div>
+<p class="b-fine">A small model rebuilt for this page from the rules in my devlogs, in plain JavaScript. It isn't the game's code, and the numbers are illustrative. <noscript>With JavaScript off, this is the first run only. </noscript><a href="{{ '/blog/automated-testing' | relative_url }}">How the real test worked</a></p>
+</section>

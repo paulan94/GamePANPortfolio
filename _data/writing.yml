@@ -12,27 +12,7 @@
   title: Balancing combat through power level
   about: One number for the strength of items, players and monsters.
   when: January 2023
-- slug: combat-balancing
-  title: First combat tests
-  about: Finding the fun, and the debug tools that made testing quick.
-  when: December 2022
-- slug: compelling-gameloops
-  title: Building a game loop on a small budget
-  about: Tying combat, loot and exploration together without extra content.
-  when: September 2022
-- slug: machinations-economy-flow
-  title: Simulating levels and economy
-  about: Modelling rewards per fight before building them.
-  when: September 2022
 - slug: game-balancing
   title: Balancing stats, skills and items
   about: Setting a budget for every stat, then spending it.
   when: August 2022
-- slug: enemy-boss-behaviours
-  title: Enemy and boss behaviour
-  about: How enemies choose their moves in two of my games.
-  when: July 2022
-- slug: windwalker-economy-balancing
-  title: Pricing items and gold
-  about: Working out what an item is worth at each level.
-  when: June 2022

@@ -20,3 +20,6 @@
 - when: 2017 to 2018
   title: Software Engineer, Boeing
   about: Networking code for US Navy audio data, in Python and C++.
+- when: "2017"
+  title: B.S. Computer Science, University of California, Irvine
+  about: Dean's List.

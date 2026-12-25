@@ -73,6 +73,8 @@ main:focus { outline: none; }
 .game:hover .go { text-decoration-thickness: 2px; }
 .game-meta { margin-top: 10px; color: var(--dim); }
 .game-blurb { margin-top: 14px; color: var(--soft); }
+.game-also { position: relative; z-index: 1; margin-top: 6px; color: var(--soft); }
+.game-also a { display: inline-flex; align-items: center; min-height: 44px; }
 .rows-title { margin-top: clamp(72px, 11vh, 120px); font-size: clamp(24px, 2.4vw, 32px); }
 .rows-note { margin-top: 8px; color: var(--dim); }
 .rows { margin-top: 24px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -143,12 +145,6 @@ figcaption, .clips-note { margin-top: 10px; font-size: 15px; line-height: 1.5; c
 .roster, .kits { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 20px 16px; }
 .prose .roster img, .prose .kits img { width: 100%; height: auto; aspect-ratio: 3 / 4; max-height: none; object-fit: cover; object-position: 50% 12%; background: var(--panel); }
 .roster figcaption, .kits figcaption { margin-top: 8px; color: var(--soft); }
-.fdp { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; font-size: 15px; }
-.fdp-k { color: var(--soft); }
-.fdp-t { display: flex; align-items: center; gap: 3px; }
-.fdp-t i { display: flex; align-items: center; justify-content: center; height: 34px; padding: 0 8px; font-style: normal; font-size: 14px; white-space: nowrap; overflow: hidden; }
-.fdp .rec { background: #5a5a5a; } .fdp .stun { background: #2e2e2e; } .fdp .hit { background: #fff; color: #000; } .fdp .miss { border: 1px solid #8a8a8a; }
-.fdp em { padding-left: 8px; font-style: normal; white-space: nowrap; color: var(--soft); }
 
 /* ---------- about ---------- */
 .jobs { max-width: 900px; margin-top: 24px; padding: 0; list-style: none; border-top: 1px solid var(--line); }

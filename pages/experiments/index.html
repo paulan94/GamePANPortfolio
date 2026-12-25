@@ -2,21 +2,30 @@
 layout: default
 title: Experiments
 permalink: /experiments/
-description: Things I make to try out an idea, outside my game work.
+description: Prototypes and small interactive pieces Paul An designs and builds outside his game work, each with a note on how it was made.
 ---
 {%- assign looks = site.pages | where: 'layout', 'experiment' -%}
 <div class="wrap">
   <header class="head">
     <h1>Experiments</h1>
-    <p class="lede">Things I make to try out an idea, outside my game work.</p>
+    <p class="lede">Prototypes and small interactive pieces I design and build myself, outside my game work. Each one says how it was made.</p>
   </header>
   <ul class="games">
+    <li class="game">
+      <div class="game-art"><img src="{{ '/assets/img/island/thumb.webp' | relative_url }}" alt="" width="960" height="540"></div>
+      <div>
+        <h2><a href="{{ '/experiments/island/' | relative_url }}">Island</a></h2>
+        <p class="game-blurb">A colony sim prototype you mostly watch. Villagers find food, water and warmth, then build, trade, feud and pray. Built with AI coding agents, and checked by playing it.</p>
+        <span class="go" aria-hidden="true">Read about it</span>
+      </div>
+    </li>
     <li class="game">
       <div class="game-art"><img src="{{ '/assets/img/experiments/window.webp' | relative_url }}" alt="" width="960" height="540"></div>
       <div>
         <h2><a href="{{ '/experiments/window/' | relative_url }}">Window</a></h2>
         <p class="game-blurb">My name cut through a wall, with a living sea on the other side. Scrolling moves time, and clicking things has consequences.</p>
         <span class="go" aria-hidden="true">Open it</span>
+        <p class="game-also"><a href="{{ '/experiments/how-it-was-made/' | relative_url }}">How it and the homepage intro were made</a></p>
       </div>
     </li>
   </ul>

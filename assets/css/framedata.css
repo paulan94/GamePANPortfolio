@@ -1,0 +1,133 @@
+/* The frame timeline on the DCKO page (_includes/elements/framedata.html, assets/js/framedata.js).
+   Linked from the figure itself. Same black page and plain type as site.css; no colour but white and greys.
+   The layout follows the figure's own width, not the window's: stacked rows when narrow, three columns when wide. */
+.fd { container-type: inline-size; font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.fd:not(.on) .js, .fd [hidden] { display: none !important; }
+
+/* ---------- the timeline: 36 columns, one per frame ---------- */
+.fd-chart { display: grid; gap: 9px; }
+.fd-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: baseline; }
+.fd-h { grid-area: 1 / 1; color: #fff; }
+.fd-n { color: var(--dim); }
+.fd-v { grid-area: 1 / 2; color: var(--soft); text-align: right; white-space: nowrap; }
+.fd-v.ok { color: #fff; font-weight: 700; }
+.fd-t { position: relative; grid-area: 2 / 1 / 3 / -1; display: grid; grid-template-columns: repeat(36, minmax(0, 1fr)); height: 30px; }
+.fd-t > i { grid-row: 1; display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; font-style: normal; font-size: 13px; white-space: nowrap; }
+.fd-w { display: none; }                                  /* the words in the bars need room */
+.fd-rec .fd-w, .fd-stun .fd-w { display: inline; white-space: pre; }
+.fd-wind { border: 1px solid #4a4a4a; border-right: 0; color: var(--dim); }
+.fd-who { justify-content: flex-start !important; color: #8a8a8a; }
+.fd-rec { background: #5a5a5a; color: #fff; }
+.fd-stun { background: #2e2e2e; color: var(--soft); }
+
+/* an attack: its startup, ending on the frame that hits. Solid if it lands, hollow and struck through if it is blocked. */
+.fd-su, .fd-con { position: relative; border: 1px solid #8a8a8a; color: var(--soft); }
+.fd-su { padding-right: calc(100% / var(--n, 6)); }
+.fd-x { position: relative; z-index: 3; padding: 0 4px; background: #000; }   /* the label sits over the dashed line */
+.fd-su.ok .fd-x { background: #fff; }
+.fd-su::after, .fd-con::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: calc(100% / var(--n, 1)); border-left: 1px solid #8a8a8a; background: linear-gradient(to top right, transparent calc(50% - .6px), #8a8a8a calc(50% - .6px), #8a8a8a calc(50% + .6px), transparent calc(50% + .6px)); }
+.fd-con::after { border-left: 0; }
+.fd-su.ok { border-color: #fff; background: #fff; color: #000; }
+.fd-su.ok::after { border-left-color: #000; background: linear-gradient(#000, #000) center / 6px 6px no-repeat; }
+.fd-su.cut::after { display: none; }
+.fd-su.cut { padding-right: 0; border-right-style: dashed; }
+.fd-press { position: relative; overflow: visible !important; }
+.fd-press::before { content: ""; position: absolute; left: 50%; top: -7px; margin-left: -5px; border: 5px solid transparent; border-top: 7px solid #fff; border-bottom: 0; }
+.fd-row.off { opacity: .35; }
+
+/* the frame the attacker can block again, and the playhead */
+.fd-row:not(.fd-ax) .fd-t::before { content: ""; position: absolute; z-index: 2; top: -5px; bottom: -5px; left: calc((6 + var(--r)) / 36 * 100%); border-left: 1px dashed #d0d0d0; }
+.fd.run .fd-t::after { content: ""; position: absolute; z-index: 5; top: -5px; bottom: -5px; right: 0; left: calc(var(--p, 0) / 36 * 100%); border-left: 2px solid #fff; background: rgba(0, 0, 0, .6); }
+.fd.run .fd-ax .fd-t::after { top: auto; height: 12px; bottom: -5px; background: none; }
+
+/* the scale: a tick each frame, a number every five */
+.fd-ax .fd-t { height: 26px; align-items: end; }
+.fd-ax .fd-t > i { position: relative; overflow: visible; height: 5px; border-right: 1px solid #555; }
+.fd-ax .fd-t > i.pre { border: 0; }
+.fd-ax .fd-t > i.m { height: 9px; border-right-color: #cfcfcf; }
+.fd-ax b { position: absolute; right: 0; bottom: 11px; transform: translateX(50%); font-size: 12px; font-weight: 400; color: var(--dim); }
+.fd-ax .fd-h, .fd-ax .fd-v { font-size: 13px; color: var(--dim); }
+
+.fd .fd-say { min-height: 2.8em; margin: 14px 0 0; font-size: 15px; color: var(--soft); }
+.fd.run .fd-say, .fd.done .fd-say { color: #fff; }
+
+/* ---------- controls ---------- */
+.fd-ctl { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 36px; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.fd-g { display: grid; gap: 8px; min-width: 0; }
+.fd-l { font-size: 14px; color: var(--dim); }
+.fd-btns { display: flex; gap: 8px; }
+.fd-watch .fd-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* Play says it */
+.fd-ans { flex: 1 1 100%; }
+.fd-ans .fd-key { flex: 1 1 0; min-height: 56px; }
+.fd button { cursor: pointer; border-radius: 0; touch-action: manipulation; }
+.fd-go { min-width: 84px; min-height: 48px; padding: 0 18px; border: 0; background: #fff; color: #000; font-size: 16px; font-weight: 700; }
+.fd-go:hover { background: #e4e4e4; }
+.fd-seg { display: flex; }
+.fd-seg label { position: relative; }
+.fd-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fd-seg span { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border: 1px solid #6a6a6a; font-size: 15px; color: #fff; white-space: nowrap; }
+.fd-seg label + label span { border-left: 0; }
+.fd-seg input:checked + span { border-color: #fff; box-shadow: inset 0 -3px 0 #fff; font-weight: 700; }
+.fd-seg input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+.fd-key { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 108px; min-height: 48px; padding: 0 14px; border: 1px solid #6a6a6a; background: none; color: #fff; font-size: 16px; font-weight: 700; -webkit-user-select: none; user-select: none; }
+.fd-key:hover { border-color: #fff; }
+.fd-key kbd { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border: 1px solid currentColor; font: 400 12px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; opacity: .75; }
+.fd.armed .fd-key { border-color: #fff; background: #fff; color: #000; }           /* blocked: answer now */
+.fd-key:active, .fd-key.tap { background: #8a8a8a; color: #000; }
+@media (hover: none) and (pointer: coarse) { .fd-key kbd { display: none; } }
+
+/* the slider, with the band the rule lives in marked under it */
+.fd-tune { flex: 1 1 300px; grid-template-columns: 1fr auto; gap: 0 16px; align-items: baseline; }
+.fd-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; grid-column: 1 / -1; }
+.fd-out { color: #fff; font-weight: 700; }
+.fd-range { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 40px; margin: 0; background: none; cursor: pointer; }
+.fd-range::-webkit-slider-runnable-track { height: 2px; background: #6a6a6a; }
+.fd-range::-moz-range-track { height: 2px; background: #6a6a6a; }
+.fd-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #000; }
+.fd-range::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #000; }
+.fd-range:focus-visible { outline: none; }
+.fd-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #000, 0 0 0 5px #fff; }
+.fd-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #000, 0 0 0 5px #fff; }
+@media (pointer: coarse) { .fd-range { height: 48px; } }
+.fd-zones { grid-column: 1 / -1; display: grid; grid-template-columns: 2.5fr 5fr 6fr 4.5fr; margin: -6px 11px 0; font-size: 13px; line-height: 1.2; color: #8a8a8a; text-align: center; }
+.fd-zones span { position: relative; padding-top: 7px; border-top: 1px solid #3a3a3a; white-space: nowrap; }
+.fd-zones span + span { border-left: 1px solid #000; }
+.fd-zones [data-zone=light] { border-top: 3px solid #fff; padding-top: 5px; }
+.fd-zones [data-zone=light]::before { content: ""; position: absolute; left: calc(var(--rule, .4167) * 100%); top: -9px; height: 6px; border-left: 1px solid #fff; }   /* the rule itself */
+.fd-zones .now { color: #fff; }
+.fd .fd-why { grid-column: 1 / -1; min-height: 2.8em; margin: 12px 0 0; font-size: 15px; color: #fff; }
+.fd-reset { display: none; grid-column: 1 / -1; justify-self: start; min-height: 44px; margin-top: 2px; padding: 0; border: 0; background: none; color: #fff; font-size: 15px; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.fd-reset.show { display: block; }
+.fd-reset:hover { text-decoration-thickness: 2px; }
+.fd figcaption { margin-top: 14px; }
+
+/* ---------- room to spare: names on the left, verdicts on the right, words in the bars ---------- */
+@container (min-width: 760px) {
+  .fd-chart { gap: 10px; }
+  .fd-row { grid-template-columns: 76px minmax(0, 1fr) 204px; gap: 0 16px; align-items: center; }
+  .fd-h, .fd-v, .fd-t { grid-area: auto; }
+  .fd-t > i { font-size: 14px; }
+  .fd-v { text-align: left; }
+  .fd-n { display: none; }
+  .fd-w { display: inline; white-space: pre; }
+  .fd-ax .fd-h, .fd-ax .fd-v { align-self: end; }
+  .fd .fd-say { min-height: 1.4em; }
+  .fd-su.ok::after { background-size: 8px 8px; }
+  .fd-ctl { flex-wrap: nowrap; }
+  .fd-watch .fd-l { position: static; width: auto; height: auto; clip-path: none; }
+  .fd-ans { flex: none; }
+  .fd-ans .fd-key { flex: none; min-height: 48px; }
+  .fd .fd-why { grid-column: 1; }
+  .fd-reset { display: block; visibility: hidden; grid-column: 2; justify-self: end; align-self: start; }
+  .fd-reset.show { visibility: visible; }
+}
+
+/* ---------- what moves ---------- */
+@keyframes fd-pop { from { box-shadow: 0 0 0 7px rgba(255, 255, 255, .85); } to { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
+@keyframes fd-hurt { 0% { transform: translateX(0); } 25% { transform: translateX(7px); } 60% { transform: translateX(-3px); } 100% { transform: translateX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .fd-su.pop, .fd-con.pop { z-index: 4; animation: fd-pop .4s ease-out; }
+  .fd-con.pop { overflow: visible; }
+  .fd-su.pop { overflow: visible; }
+  .fd-rec.hurt { animation: fd-hurt .22s ease-out; }
+}

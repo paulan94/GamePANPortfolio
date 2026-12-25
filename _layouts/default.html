@@ -10,5 +10,8 @@
   </main>
   {% include footer.html %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ ver }}" defer></script>
+  {%- for name in page.js %}
+  <script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}?v={{ ver }}" defer></script>
+  {%- endfor %}
 </body>
 </html>

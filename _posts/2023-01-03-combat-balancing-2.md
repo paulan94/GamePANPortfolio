@@ -1,5 +1,5 @@
 ---
-title: Combat Balancing Part 2
+title: "Balancing combat through power level"
 tags: [Balancing, Combat]
 style: fill
 color: danger

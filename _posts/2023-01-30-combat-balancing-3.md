@@ -1,5 +1,5 @@
 ---
-title: Combat Balancing Part 3
+title: "Tuning combat from playtest logs"
 tags: [Balancing, Combat]
 style: fill
 color: warning

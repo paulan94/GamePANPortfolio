@@ -1,5 +1,5 @@
 ---
-title: Balancing Stats, Skills, Items
+title: "Balancing stats, skills and items"
 tags: [Balancing]
 style: fill
 color: danger

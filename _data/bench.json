@@ -1,0 +1,31 @@
+{
+  "seed": 20230311,
+  "fights": 500,
+  "level": 25,
+  "rows": [
+    {
+      "cls": "warrior",
+      "name": "Warrior",
+      "win": 78,
+      "turns": 23,
+      "hp": 53,
+      "turns_text": "23.0"
+    },
+    {
+      "cls": "mage",
+      "name": "Mage",
+      "win": 55,
+      "turns": 23.7,
+      "hp": 31,
+      "turns_text": "23.7"
+    },
+    {
+      "cls": "ranger",
+      "name": "Ranger",
+      "win": 79,
+      "turns": 18.2,
+      "hp": 56,
+      "turns_text": "18.2"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 ---
-title: Automated Combat Testing
+title: "Automated combat testing"
 tags: [combat, design]
 style: fill
 color: light

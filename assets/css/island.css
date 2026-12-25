@@ -1,0 +1,73 @@
+/* Island, the god sim page (/experiments/island/). Only that page loads this file. */
+
+/* stills open full size when pressed; no link styling around a picture */
+.prose .figure a { display: block; width: fit-content; max-width: 100%; }
+.prose .figure a:focus-visible { outline-offset: 3px; }
+
+/* what the screen said, in order */
+.prose .log { max-width: var(--read); padding: 0; list-style: none; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
+.prose .log li { display: grid; grid-template-columns: 9.6em minmax(0, 1fr); gap: 2px 20px; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--soft); }
+.log b { font-weight: 400; color: var(--dim); font-variant-numeric: tabular-nums; }
+.prose .log .now { color: #fff; }
+@media (max-width: 480px) { .prose .log li { grid-template-columns: 1fr; } }
+
+/* ---------- the room, day by day ---------- */
+.trace { margin-top: 1.9em; margin-bottom: 1.9em; }
+.trace table[hidden] { display: none; }
+.trace-days { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.trace-day { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-height: 68px; padding: 8px 9px; border: 1px solid transparent; background: #2e2e2e; color: #fff; text-align: left; line-height: 1.1; cursor: pointer; }
+.trace-day span { font-size: 13px; }
+.trace-day b { font-size: 22px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.trace-day.is-before { background: #1a1a1a; color: var(--soft); }
+.trace-day.is-idle { background: none; border: 1px dashed #8a8a8a; }
+.trace-day.is-wait { background: repeating-linear-gradient(135deg, #454545 0 5px, #1e1e1e 5px 10px); }
+.trace-day.is-build { background: #fff; color: #000; }
+.trace-day[aria-pressed="true"]::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -10px; height: 4px; background: #fff; }
+.trace-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 22px; padding: 0; list-style: none; font-size: 15px; color: var(--dim); }
+.prose .trace-key { padding: 0; }
+.prose .trace-key li { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--dim); }
+.trace-key i { width: 14px; height: 14px; border: 1px solid transparent; }
+.trace-key .is-before { background: #1a1a1a; border-color: #333; }
+.trace-key .is-idle { border: 1px dashed #8a8a8a; }
+.trace-key .is-wait { background: repeating-linear-gradient(135deg, #454545 0 3px, #1e1e1e 3px 6px); }
+.trace-key .is-build { background: #fff; }
+
+.trace-panel { margin-top: 22px; padding: 22px 0 6px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.prose .trace-title { margin: 0; font-size: 22px; }
+.trace-title span { margin-left: 10px; font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--dim); }
+.trace-meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; margin-top: 16px; }
+.trace-bar { height: 12px; border: 1px solid #555; }
+.trace-fill { width: 0; height: 100%; background: #fff; transition: width .4s ease; }
+.trace-pct { min-width: 9.5ch; font-size: 15px; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.trace-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 28px; margin: 18px 0 0; }
+.trace-facts dt { font-size: 15px; color: var(--dim); }
+.trace-facts dd { margin: 3px 0 0; font-size: 17px; line-height: 1.45; color: #e2e2e2; }
+.trace-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; margin-top: 10px; }
+.trace-nav button { min-height: 44px; padding: 0; border: 0; background: none; color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; cursor: pointer; }
+.trace-nav button:hover { text-decoration-thickness: 2px; }
+.trace-nav button[aria-disabled="true"] { color: #6f6f6f; text-decoration: none; cursor: default; }
+.trace-nav span { margin-left: auto; font-size: 15px; color: var(--dim); font-variant-numeric: tabular-nums; }
+@media (min-width: 1000px) { .prose .trace { width: min(calc(100vw - var(--gut-l) - var(--gut-r) - 20px), 860px); } }
+@media (max-width: 700px) {
+  .trace-facts { grid-template-columns: 1fr; }
+  .trace-day { min-height: 60px; padding: 7px 6px; }
+  .trace-day span { font-size: 12px; }
+  .trace-day b { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .trace-fill { transition: none; } }
+
+/* measured results: the About page's rows, a little tighter */
+.prose .measured { margin-top: 1.4em; }
+.prose .measured li { color: inherit; }
+.measured b { display: block; line-height: 1.3; }
+
+/* JavaScript off, narrow screen: the table becomes one block per day */
+@media (max-width: 700px) {
+  .prose .trace-table, .trace-table tbody, .trace-table tr, .trace-table th, .trace-table td { display: block; }
+  .trace-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .trace-table tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .prose .trace-table th, .prose .trace-table td { padding: 0; border: 0; }
+  .trace-table tbody th { font-size: 19px; }
+  .prose .trace-table td { margin-top: 10px; }
+  .trace-table td::before { content: attr(data-label); display: block; font-size: 15px; color: var(--dim); }
+}
